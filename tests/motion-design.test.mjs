@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 
 const html = readFileSync(new URL("../dist/index.html", import.meta.url), "utf8");
 const app = readFileSync(new URL("../dist/app.js", import.meta.url), "utf8");
-const sculpture = readFileSync(new URL("../dist/sculpture.js", import.meta.url), "utf8");
+const graphite = readFileSync(new URL("../dist/graphite.js", import.meta.url), "utf8");
 const styles = readFileSync(new URL("../dist/style.css", import.meta.url), "utf8");
 
 test("the new three-stage method route is navigable and accessible", () => {
@@ -15,12 +15,11 @@ test("the new three-stage method route is navigable and accessible", () => {
   assert.match(app, /methodDetail\.querySelector\("p"\)\.textContent = copy/);
 });
 
-test("the hero sculpture and reflected light follow the pointer across the hero", () => {
-  assert.match(sculpture, /hero\.addEventListener\("pointermove"/);
-  assert.match(sculpture, /currentX \* 0\.9/);
-  assert.match(sculpture, /currentY \* 0\.62/);
-  assert.match(sculpture, /pointerLightLocation/);
-  assert.match(sculpture, /model\[13\].*= Math\.sin/);
+test("the graphite wordmark uses pointer velocity and a smoothed light", () => {
+  assert.match(graphite, /quickTo\(light, "x"/);
+  assert.match(graphite, /pointer\.vx\*\.68/);
+  assert.match(graphite, /portfolio:motion/);
+  assert.match(graphite, /IntersectionObserver/);
 });
 
 test("scroll progress and reduced-motion-aware visual refinements exist", () => {

@@ -1,6 +1,6 @@
 # Gustavo Fidelis — Portfólio
 
-Portfólio autoral, estático e responsivo, com escultura 3D procedural em WebGL, coreografia de entrada e efeitos ligados à rolagem. Interface em HTML, CSS e JavaScript nativo; a assistente Laís usa o SDK oficial ElevenLabs carregado sob demanda.
+Portfólio autoral, estático e responsivo, com identidade em preto e branco, tipografia de partículas em relevo e efeitos ligados à rolagem. Interface em HTML, CSS e JavaScript nativo; a assistente Laís usa o SDK oficial ElevenLabs carregado sob demanda.
 
 ## Executar
 
@@ -17,7 +17,8 @@ Abra http://127.0.0.1:4173. A pasta `dist` contém a versão pré-compilada e po
 - `dist/index.html`: página e conteúdo principal; os seis projetos e onze certificados já constam no HTML.
 - `dist/style.css`: identidade visual, layouts responsivos e preferências de movimento reduzido.
 - `dist/app.js`: estudos de caso, certificados, navegação, checkout demonstrativo e envio do formulário.
-- `dist/sculpture.js`: malha de nó toroidal, shaders de reflexo de estúdio e ciclo de renderização WebGL.
+- `dist/graphite.js` e `dist/graphite.css`: abertura monocromática, tipografia de partículas e layout.
+- `dist/vendor/gsap.min.js`: GSAP 3.13.0, usado para suavizar o movimento da luz ([licença](https://gsap.com/standard-license/)).
 - `dist/content.js`: projetos, decisões técnicas, situação de cada entrega e links de validação dos certificados.
 - `dist/assets`: foto, marcas, certificados e currículo originais.
 - `render-content.mjs`: gera a apresentação estática de projetos e certificados; execute `npm run build` após editar seus dados.
@@ -32,13 +33,13 @@ As informações foram extraídas do repositório público `Fidelisss07/Portifol
 
 Os seis projetos têm prévias independentes com controles +/−, estado anunciado e conteúdo recolhido fora da navegação por teclado. Os dois destaques começam abertos. Visitar o site e ler o estudo de caso são ações separadas. Sem JavaScript, todas as prévias permanecem disponíveis.
 
-O seletor “Tema” no cabeçalho oferece oito paletas. Azul mantém a escultura original; cada outra cor usa uma forma procedural própria, com transição de malha e preferência salva no navegador.
+A direção visual é monocromática. O nome continua acessível em HTML; o canvas acrescenta grãos em relevo que acompanham o gesto e se reorganizam nas letras.
 
 A frase da abordagem é revelada linha por linha pela rolagem. O sistema orbital possui partículas em trajetórias elípticas, reflexo no núcleo e resposta ao ponteiro; para fora da tela, em aba oculta ou com movimento reduzido/pausado. Os estilos destas interações ficam em `dist/interactions.css`.
 
 Modais nativos com fechamento por Escape, contenção de foco e devolução de foco ao acionador. Navegação por âncoras, link para pular conteúdo, controles com rótulos e respeito a `prefers-reduced-motion`. Imagens têm dimensões reservadas e carregamento adiado quando fora da abertura.
 
-O objeto 3D responde ao ponteiro e à rolagem. A renderização é limitada a aproximadamente 30 quadros por segundo e a densidade de pixels a 1,5; para quando o objeto sai da tela, a aba fica oculta ou o movimento é pausado. Há fallback tipográfico quando WebGL não está disponível. O botão na abertura permite pausar os efeitos, e a preferência de movimento reduzido do dispositivo é respeitada automaticamente.
+A abertura limita a densidade de pixels a 1,6 e para de atualizar quando o movimento se acalma, quando sai da tela ou quando a aba é ocultada. Há fallback tipográfico, controle de pausa e respeito à preferência por movimento reduzido.
 
 As capas de DebugArena e AMXWatch usam imagens dos próprios projetos. A imagem da AMXWatch é entregue em WebP otimizado. A foto pessoal foi preservada e recebe tratamento monocromático apenas por CSS.
 

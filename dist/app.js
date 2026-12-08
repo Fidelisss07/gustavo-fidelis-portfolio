@@ -10,48 +10,6 @@ function updateTime() {
 updateTime();
 setInterval(updateTime, 60000);
 
-const themeOptions = [
-  ["blue", "Azul", "escultura original"],
-  ["purple", "Violeta", "prisma"],
-  ["red", "Vermelho", "fita torcida"],
-  ["pink", "Rosa", "flor de luz"],
-  ["orange", "Laranja", "anel ondulado"],
-  ["cyan", "Ciano", "toróide ripado"],
-  ["yellow", "Amarelo", "astro facetado"],
-  ["green", "Verde", "forma foliar"],
-];
-const themePicker = document.querySelector("#theme-picker");
-const themeButtons = [...document.querySelectorAll("[data-theme-select]")];
-const themeName = document.querySelector("#theme-current-name");
-const themeStatus = document.querySelector("#theme-status");
-const themesById = new Map(themeOptions.map(([id, name, shape]) => [id, { id, name, shape }]));
-function applyTheme(id, persist = true) {
-  const theme = themesById.get(id) || themesById.get("blue");
-  document.body.dataset.theme = theme.id;
-  themeName.textContent = theme.name;
-  themeStatus.textContent = `${theme.name} · ${theme.shape}`;
-  themeButtons.forEach((button) => {
-    button.setAttribute("aria-pressed", String(button.dataset.themeSelect === theme.id));
-  });
-  if (persist) {
-    try { localStorage.setItem("gustavo-portfolio-theme", theme.id); } catch {}
-  }
-  document.dispatchEvent(new CustomEvent("portfolio:themechange", { detail: { id: theme.id } }));
-}
-let savedTheme = "blue";
-try { savedTheme = localStorage.getItem("gustavo-portfolio-theme") || "blue"; } catch {}
-applyTheme(savedTheme, false);
-themeButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    applyTheme(button.dataset.themeSelect);
-    themePicker.open = false;
-    themePicker.querySelector("summary").focus();
-  });
-});
-document.addEventListener("click", (event) => {
-  if (themePicker.open && !themePicker.contains(event.target)) themePicker.open = false;
-});
-
 const { projects, certificates } = window.portfolioContent;
 const escapeHTML = (value) =>
   String(value).replace(
@@ -271,8 +229,6 @@ if ("IntersectionObserver" in window) {
     observer.observe(element);
   });
 }
-const heroCopy = document.querySelector(".hero-content");
-const hero = document.querySelector(".hero");
 const projectImages = [...document.querySelectorAll(".project-surface > img")];
 const system = document.querySelector(".system-visual");
 const orbits = [...document.querySelectorAll(".system-orbit")];
@@ -479,7 +435,6 @@ function updateScroll() {
     line.style.setProperty("--line-rotation", (1 - eased) * 12 + "deg");
     line.style.setProperty("--line-blur", (1 - eased) * 7 + "px");
   }
-  const heroProgress = Math.min(scrollY / hero.offsetHeight, 1);
   const pageLength = document.documentElement.scrollHeight - innerHeight || 1;
   pageProgress.style.transform =
     "scaleX(" + clamp(scrollY / pageLength) + ")";
@@ -492,12 +447,6 @@ function updateScroll() {
     if (rect.top <= innerHeight * 0.56 && rect.bottom >= innerHeight * 0.28) activeMilestone = index;
   });
   timelineItems.forEach((item, index) => item.classList.toggle("timeline-active", index === activeMilestone));
-  heroCopy.style.transform = paused
-    ? ""
-    : "translate3d(0," + heroProgress * 100 + "px,0)";
-  heroCopy.style.opacity = paused
-    ? "1"
-    : String(Math.max(0, 1 - heroProgress * 1.35));
   for (const img of projectImages) {
     const r = img.parentElement.getBoundingClientRect();
     if (r.bottom < 0 || r.top > innerHeight) continue;

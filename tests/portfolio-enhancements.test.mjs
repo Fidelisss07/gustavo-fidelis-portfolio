@@ -3,14 +3,14 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const app = readFileSync(new URL("../dist/app.js", import.meta.url), "utf8");
-const sculpture = readFileSync(new URL("../dist/sculpture.js", import.meta.url), "utf8");
+const graphite = readFileSync(new URL("../dist/graphite.js", import.meta.url), "utf8");
 const styles = readFileSync(new URL("../dist/interactions.css", import.meta.url), "utf8");
 
-test("portfolio motion adds an accessible pointer accent and theme transition", () => {
+test("portfolio motion adds an accessible pointer accent and reduced-motion typography", () => {
   assert.match(app, /cursor-signal/);
   assert.match(app, /\(hover: hover\) and \(pointer: fine\)/);
-  assert.match(sculpture, /theme-changing/);
-  assert.match(sculpture, /hero-pointer-y/);
+  assert.match(graphite, /prefers-reduced-motion: reduce/);
+  assert.match(graphite, /portfolio:motion/);
   assert.match(styles, /prefers-reduced-motion: reduce/);
 });
 

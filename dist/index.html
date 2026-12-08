@@ -3,12 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Gustavo Fidelis — Código. Forma. Experiência.</title>
+    <title>Gustavo Fidelis | Desenvolvedor Full Stack</title>
     <meta
       name="description"
       content="Gustavo Fidelis. Desenvolvimento web com sensibilidade para design. Projetos, decisões de engenharia e experiências digitais com React, Next.js e TypeScript."
     />
-    <meta name="theme-color" content="#08090c" />
+    <meta name="theme-color" content="#090909" />
     <link
       rel="icon"
       type="image/svg+xml"
@@ -23,128 +23,56 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="interactions.css" />
     <link rel="stylesheet" href="lais.css" />
+    <link rel="stylesheet" href="graphite.css" />
     <script type="module" src="lais/lais.js"></script>
     <script src="content.js" defer></script>
-    <script src="sculpture.js" defer></script>
+    <script src="vendor/gsap.min.js" defer></script>
+    <script src="graphite.js" defer></script>
     <script src="app.js" defer></script>
   </head>
-  <body data-theme="blue">
+  <body data-theme="mono">
     <a class="skip-link" href="#main">Pular para o conteúdo</a>
     <header class="navigation">
       <a class="signature" href="#inicio" aria-label="Gustavo Fidelis, início"
         >gf<span>.</span></a
       >
       <nav aria-label="Navegação principal">
-        <a href="#projetos">Trabalho</a><a href="#sobre">Sobre</a
+        <a href="#projetos">Projetos</a><a href="#sobre">Sobre</a
         ><a href="#trajetoria">Trajetória</a><a href="#inclub">INCLUB</a>
       </nav>
-      <details class="theme-picker" id="theme-picker">
-        <summary aria-label="Escolher cor do tema">
-          <span class="theme-trigger-swatch" aria-hidden="true"></span>
-          <span class="theme-trigger-copy">Tema <span id="theme-current-name">Azul</span></span>
-          <span class="theme-trigger-chevron" aria-hidden="true">⌄</span>
-        </summary>
-        <div class="theme-menu">
-          <p class="theme-menu-kicker">UMA COR, OUTRA FORMA</p>
-          <div class="theme-options" role="group" aria-label="Paletas de cor">
-            <button class="theme-option" type="button" data-theme-select="blue" aria-pressed="true" aria-label="Azul — escultura original"><span class="theme-swatch swatch-blue" aria-hidden="true"></span><span>Azul</span></button>
-            <button class="theme-option" type="button" data-theme-select="purple" aria-pressed="false" aria-label="Violeta — prisma"><span class="theme-swatch swatch-purple" aria-hidden="true"></span><span>Violeta</span></button>
-            <button class="theme-option" type="button" data-theme-select="red" aria-pressed="false" aria-label="Vermelho — fita torcida"><span class="theme-swatch swatch-red" aria-hidden="true"></span><span>Vermelho</span></button>
-            <button class="theme-option" type="button" data-theme-select="pink" aria-pressed="false" aria-label="Rosa — flor de luz"><span class="theme-swatch swatch-pink" aria-hidden="true"></span><span>Rosa</span></button>
-            <button class="theme-option" type="button" data-theme-select="orange" aria-pressed="false" aria-label="Laranja — anel ondulado"><span class="theme-swatch swatch-orange" aria-hidden="true"></span><span>Laranja</span></button>
-            <button class="theme-option" type="button" data-theme-select="cyan" aria-pressed="false" aria-label="Ciano — toróide ripado"><span class="theme-swatch swatch-cyan" aria-hidden="true"></span><span>Ciano</span></button>
-            <button class="theme-option" type="button" data-theme-select="yellow" aria-pressed="false" aria-label="Amarelo — astro facetado"><span class="theme-swatch swatch-yellow" aria-hidden="true"></span><span>Amarelo</span></button>
-            <button class="theme-option" type="button" data-theme-select="green" aria-pressed="false" aria-label="Verde — forma foliar"><span class="theme-swatch swatch-green" aria-hidden="true"></span><span>Verde</span></button>
-          </div>
-          <p class="theme-menu-status" id="theme-status" role="status" aria-live="polite">Azul · escultura original</p>
-        </div>
-      </details>
-      <a class="nav-contact" href="#contato">Vamos conversar <span>↗</span></a>
+      <a class="nav-contact" href="#contato">Vamos conversar</a>
     </header>
     <div class="page-progress" aria-hidden="true"><span></span></div>
     <main id="main">
-      <section class="hero" id="inicio" aria-labelledby="hero-title">
-        <div class="hero-ambient" aria-hidden="true"></div>
-        <div class="sculpture-stage" aria-hidden="true">
-          <div class="sculpture-fallback">gf.</div>
-          <canvas id="sculpture"></canvas
-          ><span class="object-label">IDEIAS EM MOVIMENTO</span>
-        </div>
-        <div class="hero-content">
-          <p class="hero-intro">
-            <span></span> DESENVOLVIMENTO WEB & EXPERIÊNCIAS DIGITAIS
-          </p>
-          <h1 id="hero-title">
-            <span class="title-line"><span>Gustavo</span></span
-            ><span class="title-line"
-              ><span>Fidelis<span class="title-period">.</span></span></span
-            >
-          </h1>
-          <div class="hero-description">
-            <p>Olhar de quem cria.<br />Precisão de quem desenvolve.</p>
-            <a class="hero-cta" href="#projetos"
-              >Conheça meu trabalho <span>↗</span></a
-            >
+      <section class="hero graphite-hero" id="inicio" aria-labelledby="hero-title">
+        <div class="section-shell graphite-shell">
+          <div class="graphite-index">
+            <span><i aria-hidden="true"></i> DISPONÍVEL PARA ESTÁGIO</span>
+            <span>SÃO PAULO, BR <span id="local-time"></span></span>
           </div>
-        </div>
-        <div class="hero-bottom">
-          <span>SÃO PAULO, BR <span id="local-time"></span></span
-          ><a href="#manifesto"
-            ><span class="scroll-track" aria-hidden="true"></span>EXPLORE</a
-          ><span>FIAP / CIÊNCIA DA COMPUTAÇÃO</span>
-        </div>
-        <button
-          class="motion-toggle"
-          id="motion-toggle"
-          type="button"
-          aria-pressed="false"
-          aria-label="Pausar animações"
-        >
-          Ⅱ
-        </button>
-      </section>
-      <section class="method section-shell" id="metodo" aria-labelledby="method-title">
-        <div class="method-heading">
-          <p class="section-kicker">UM BOM PRODUTO NÃO ACONTECE POR ACASO</p>
-          <h2 id="method-title">Da primeira pergunta<br /><span>ao último detalhe.</span></h2>
-          <p>Um jeito de trabalhar que conecta intenção, decisões técnicas e a experiência que chega às pessoas.</p>
-        </div>
-        <div class="method-route" style="--route-progress: 0" role="group" aria-label="Etapas de desenvolvimento de um produto">
-          <svg class="desktop-route" viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true">
-            <path class="route-track" pathLength="1" d="M32 112 C185 10 296 10 366 80 S558 153 660 80 S828 8 968 84" />
-            <path class="route-active" pathLength="1" d="M32 112 C185 10 296 10 366 80 S558 153 660 80 S828 8 968 84" />
-          </svg>
-          <svg class="mobile-route" viewBox="0 0 100 400" preserveAspectRatio="none" aria-hidden="true">
-            <path class="route-track" pathLength="1" d="M22 8 C70 48 70 68 34 118 S75 178 48 202 S24 253 62 288 S56 350 26 392" />
-            <path class="route-active" pathLength="1" d="M22 8 C70 48 70 68 34 118 S75 178 48 202 S24 253 62 288 S56 350 26 392" />
-          </svg>
-          <button class="method-stop is-active" type="button" data-method-step="0" aria-pressed="true" aria-controls="method-detail"><span>01</span><strong>Entender</strong><small>Contexto antes do código</small></button>
-          <button class="method-stop" type="button" data-method-step="1" aria-pressed="false" aria-controls="method-detail"><span>02</span><strong>Construir</strong><small>Forma com intenção</small></button>
-          <button class="method-stop" type="button" data-method-step="2" aria-pressed="false" aria-controls="method-detail"><span>03</span><strong>Refinar</strong><small>Pronto para pessoas</small></button>
-        </div>
-        <article class="method-detail" id="method-detail" aria-live="polite" aria-atomic="true">
-          <span class="method-detail-index">01 / O CONTEXTO</span>
-          <p>Começo entendendo para quem a experiência existe e qual problema precisa desaparecer — antes de escolher a ferramenta.</p>
-          <span class="method-detail-mark" aria-hidden="true">↗</span>
-        </article>
-      </section>
-      <section
-        class="manifesto section-shell"
-        id="manifesto"
-        aria-labelledby="manifesto-title"
-      >
-        <p class="section-kicker">PENSADO. DESENVOLVIDO. ENTREGUE.</p>
-        <h2 class="statement" id="manifesto-title">
-          <span class="statement-line"><span>Uma boa experiência</span></span>
-          <span class="statement-line"><span>parece simples.</span></span>
-          <span class="statement-line statement-accent"><span>O cuidado está em tudo.</span></span>
-        </h2>
-        <div class="manifesto-foot">
-          <span class="mini-index">01 — ABORDAGEM</span>
-          <p>
-            Da interface à lógica que ninguém vê.<br />Construo para conectar as
-            duas.
-          </p>
+          <div class="graphite-grid">
+            <div class="graphite-type">
+              <div class="graphite-plate" id="graphite-plate">
+                <h1 id="hero-title"><span>Gustavo</span> <span>Fidelis<span class="graphite-period">.</span></span></h1>
+                <canvas id="graphite-canvas" aria-hidden="true"></canvas>
+              </div>
+              <div class="graphite-caption">
+                <span class="graphite-hint" aria-hidden="true">MOVA O CURSOR PELAS LETRAS</span>
+                <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" aria-label="Pausar animações">Ⅱ</button>
+              </div>
+            </div>
+            <div class="graphite-profile">
+              <span class="graphite-label">PORTFÓLIO / DESENVOLVIMENTO</span>
+              <p class="graphite-role">Desenvolvedor<br> Full Stack</p>
+              <p class="graphite-bio">Ciência da Computação na FIAP. Construo aplicações web de ponta a ponta, do código à entrega.</p>
+              <div class="graphite-actions">
+                <a class="graphite-primary" href="#projetos">Ver projetos</a>
+                <a href="assets/curriculo_gustavo_fidelis_final.pdf">Currículo</a>
+                <a href="https://github.com/Fidelisss07">GitHub</a>
+              </div>
+            </div>
+          </div>
+          <div class="graphite-strip"><span>REACT / NEXT.JS / TYPESCRIPT / NODE.JS</span><a href="#projetos">PROJETOS SELECIONADOS <span aria-hidden="true">↓</span></a></div>
         </div>
       </section>
       <section
@@ -154,12 +82,11 @@
       >
         <div class="section-top">
           <div>
-            <p class="section-kicker">TRABALHO SELECIONADO / 2026</p>
-            <h2 id="work-title">Feito para<br /><span>acontecer.</span></h2>
+            <p class="section-kicker">PORTFÓLIO / TRABALHO SELECIONADO</p>
+            <h2 id="work-title">Projetos.</h2>
           </div>
           <p>
-            Projetos reais. Decisões com contexto.<br />Entre para conhecer o
-            processo.
+            Demos, código e decisões técnicas de projetos que construí.
           </p>
         </div>
         <!-- PROJECTS:START --><article class="feature-project project-debugarena project-disclosure is-expanded" id="projeto-debugarena">
@@ -271,6 +198,50 @@
       </div></div>
     </div>
   </article></div></div><!-- PROJECTS:END -->
+      </section>
+      <section class="method section-shell" id="metodo" aria-labelledby="method-title">
+        <div class="method-heading">
+          <p class="section-kicker">UM BOM PRODUTO NÃO ACONTECE POR ACASO</p>
+          <h2 id="method-title">Da primeira pergunta<br /><span>ao último detalhe.</span></h2>
+          <p>Um jeito de trabalhar que conecta intenção, decisões técnicas e a experiência que chega às pessoas.</p>
+        </div>
+        <div class="method-route" style="--route-progress: 0" role="group" aria-label="Etapas de desenvolvimento de um produto">
+          <svg class="desktop-route" viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true">
+            <path class="route-track" pathLength="1" d="M32 112 C185 10 296 10 366 80 S558 153 660 80 S828 8 968 84" />
+            <path class="route-active" pathLength="1" d="M32 112 C185 10 296 10 366 80 S558 153 660 80 S828 8 968 84" />
+          </svg>
+          <svg class="mobile-route" viewBox="0 0 100 400" preserveAspectRatio="none" aria-hidden="true">
+            <path class="route-track" pathLength="1" d="M22 8 C70 48 70 68 34 118 S75 178 48 202 S24 253 62 288 S56 350 26 392" />
+            <path class="route-active" pathLength="1" d="M22 8 C70 48 70 68 34 118 S75 178 48 202 S24 253 62 288 S56 350 26 392" />
+          </svg>
+          <button class="method-stop is-active" type="button" data-method-step="0" aria-pressed="true" aria-controls="method-detail"><span>01</span><strong>Entender</strong><small>Contexto antes do código</small></button>
+          <button class="method-stop" type="button" data-method-step="1" aria-pressed="false" aria-controls="method-detail"><span>02</span><strong>Construir</strong><small>Forma com intenção</small></button>
+          <button class="method-stop" type="button" data-method-step="2" aria-pressed="false" aria-controls="method-detail"><span>03</span><strong>Refinar</strong><small>Pronto para pessoas</small></button>
+        </div>
+        <article class="method-detail" id="method-detail" aria-live="polite" aria-atomic="true">
+          <span class="method-detail-index">01 / O CONTEXTO</span>
+          <p>Começo entendendo para quem a experiência existe e qual problema precisa desaparecer — antes de escolher a ferramenta.</p>
+          <span class="method-detail-mark" aria-hidden="true">↗</span>
+        </article>
+      </section>
+      <section
+        class="manifesto section-shell"
+        id="manifesto"
+        aria-labelledby="manifesto-title"
+      >
+        <p class="section-kicker">PENSADO. DESENVOLVIDO. ENTREGUE.</p>
+        <h2 class="statement" id="manifesto-title">
+          <span class="statement-line"><span>Uma boa experiência</span></span>
+          <span class="statement-line"><span>parece simples.</span></span>
+          <span class="statement-line statement-accent"><span>O cuidado está em tudo.</span></span>
+        </h2>
+        <div class="manifesto-foot">
+          <span class="mini-index">01 — ABORDAGEM</span>
+          <p>
+            Da interface à lógica que ninguém vê.<br />Construo para conectar as
+            duas.
+          </p>
+        </div>
       </section>
       <section class="inclub-section section-shell" id="inclub" aria-labelledby="inclub-title">
         <div class="inclub-heading"><p class="section-kicker">INCLUB / PROJETO EM SOCIEDADE</p><span>TECNOLOGIA ENCONTRA VIDA NOTURNA</span></div>
