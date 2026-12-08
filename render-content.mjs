@@ -1,116 +1,51 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import vm from "node:vm";
-const ctx = { window: {} };
-vm.createContext(ctx);
-vm.runInContext(readFileSync("dist/content.js", "utf8"), ctx);
-const { projects, certificates } = ctx.window.portfolioContent;
-const escape = (s) =>
-  String(s).replace(
-    /[&<>"']/g,
-    (c) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
-        c
-      ],
-  );
-const featured = [
-  {
-    id: "debugarena",
-    image: "debugarena-scene.jpg",
-    category: "EDTECH / OPEN SOURCE",
-    caption: "Aprender a programar.<br>Investigando o que deu errado.",
-    note: "24 investigações · Avaliação no servidor",
-  },
-  {
-    id: "amx",
-    image: "amxwatch-scene.webp",
-    category: "E-COMMERCE / PRODUTO",
-    caption: "Uma experiência de compra.<br>Conectada em cada detalhe.",
-    note: "Catálogo · Pagamentos · Frete",
-  },
-];
-const explorations = [
-  {
-    id: "balu",
-    image: "balu3d-logo.webp",
-    logo: true,
-    category: "E-COMMERCE / IMPRESSÃO 3D",
-    caption: "Da ideia ao objeto.<br>Da vitrine ao checkout.",
-    note: "Catálogo · Checkout · Administração",
-  },
-  {
-    id: "acf",
-    image: "acf-scene.webp",
-    category: "AUTOMOTIVO / PERFORMANCE",
-    caption: "Performance na pista.<br>Precisão na interface.",
-    note: "11 páginas · Catálogo · Orçamento",
-  },
-  {
-    id: "milecar",
-    image: "milecar-scene.webp",
-    category: "AUTOMOTIVO / EXPERIÊNCIA DIGITAL",
-    caption: "Uma nova perspectiva.<br>Para encontrar o próximo carro.",
-    note: "Identidade · Catálogo · Experiência",
-  },
-  {
-    id: "tcar",
-    image: "tcar-logo.webp",
-    logo: true,
-    category: "AUTOMOTIVO / CATÁLOGO",
-    caption: "O próximo destino.<br>Começa com uma boa escolha.",
-    note: "Busca · Filtros · Integrações",
-  },
-];
-function renderProject(f, i, expanded) {
-  const p = projects.find((project) => project.id === f.id);
-  const name = escape(p.name);
-  const panelId = `preview-${p.id}`;
-  return `<article class="feature-project project-${p.id} project-disclosure${expanded ? " is-expanded" : ""}" id="projeto-${p.id}">
-    <div class="project-row">
-      <span class="project-row-index">0${i + 1}</span>
-      <h3><button data-toggle-project="${p.id}" aria-expanded="${expanded}" aria-controls="${panelId}">${name}</button></h3>
-      <p>${p.tags.slice(0, 3).map(escape).join(" / ")}</p>
-      <div class="row-actions"><a href="${p.url}" target="_blank" rel="noopener">Visitar ↗</a><button class="project-toggle" data-toggle-project="${p.id}" data-project-name="${name}" aria-expanded="${expanded}" aria-controls="${panelId}" aria-label="${expanded ? "Ocultar" : "Expandir"} prévia de ${name}"><span aria-hidden="true">${expanded ? "−" : "+"}</span></button></div>
-    </div>
-    <div class="project-panel" id="${panelId}" role="region" aria-label="Prévia de ${name}">
-      <div class="project-panel-clip"><div class="project-panel-content">
-        <div class="project-surface${f.logo ? " brand-surface" : ""}">
-          <img src="assets/${f.image}" alt="${f.logo ? "Marca" : "Imagem de apresentação"} do projeto ${name}" width="1536" height="1024" loading="lazy">
-          <span class="project-overline">0${i + 1} / ${f.category}</span>
-          <div class="project-cover-copy"><h3>${name}</h3><p>${f.caption}</p><span class="cover-tags">${p.tags
-            .slice(0, 3)
-            .map((t) => `<span>${escape(t)}</span>`)
-            .join("")}</span></div>
-          <button class="surface-open" data-project="${p.id}" aria-label="Explorar estudo de caso de ${name}"><span class="project-open" aria-hidden="true">↗</span></button>
-        </div>
-        <div class="project-bottom"><button data-project="${p.id}">Explorar estudo de caso <span>↗</span></button><span>${f.note}</span><a href="${p.url}" target="_blank" rel="noopener">Abrir projeto ↗</a></div>
-      </div></div>
-    </div>
+
+const sandbox = { window: {} };
+vm.runInNewContext(readFileSync("dist/content.js", "utf8"), sandbox);
+const { projects, certificates } = sandbox.window.portfolioContent;
+const esc = value => String(value).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[c]);
+const spotlight = {
+  debugarena: ["Plataforma de estudo", "Investigue bugs e valide correções com testes.", "debugarena-scene.jpg", "Testar demo"],
+  amx: ["E-commerce", "Checkout, catálogo e cálculo de frete em tempo real para uma loja de relógios.", "amxwatch-scene.webp", "Visitar loja"],
+  balu: ["Freelance", "Loja de impressão 3D com checkout no PIX e cartão e painel de pedidos.", "balu3d-logo.webp", "Visitar loja"],
+  acf: ["Redesign automotivo", "Site com catálogo filtrável e orçamento pelo WhatsApp.", "acf-scene.webp", "Ver site"],
+  milecar: ["Vitrine automotiva", "Vitrine digital de carros com foco na apresentação do estoque.", "milecar-scene.webp", "Ver site"],
+  tcar: ["Redesign automotivo", "Redesign com catálogo e uma navegação clara por veículos.", "tcar-logo.webp", "Ver site"],
+  inclub: ["Produto em sociedade", "Descoberta de eventos, listas VIP e reservas na vida noturna de São Paulo.", "inclub-logo.png", "Ver site"],
+  goat: ["Aplicativo Windows", "Ajuste de intensidade de cores com perfis por jogo e restauração das configurações ao sair.", null, "Ver site"],
+};
+const extras = {
+  inclub: {id:"inclub", name:"INCLUB", url:"https://inclubs.com.br/", tags:["Next.js","Supabase"], blocks:[
+    {title:"O produto",text:"Projeto desenvolvido com meus sócios para conectar pessoas à vida noturna de São Paulo."},
+    {title:"Experiência",text:"A proposta reúne descoberta de eventos, listas VIP, reservas de camarotes e um sistema de comissão para promoters."},
+  ]},
+  goat: {id:"goat", name:"Goat Filter", url:"https://www.goatfilter.xyz/", repo:"https://github.com/Fidelisss07/GOAT-FILTER-", tags:["Windows","Perfis de cor"], blocks:[
+    {title:"O que construí",text:"Permite definir intensidade de cor por jogo e restaura as configurações originais quando você fecha o app."},
+  ]},
+};
+function project(p,i) {
+  const [category, summary, image, label] = spotlight[p.id];
+  const title = esc(p.name);
+  const thumb = image ? `<img src="assets/${esc(image)}" alt="" loading="lazy" width="280" height="176">` : `<svg viewBox="0 0 280 176" aria-hidden="true"><path d="M33 123c38-73 57-73 94-11 30 51 72-75 119-62M33 131c38-66 61-75 99-11 34 54 72-79 114-58M33 138c38-59 65-77 104-11 37 57 70-83 109-53" fill="none" stroke="#ddd" stroke-width="2"/></svg>`;
+  const blocks=p.blocks.map(b=>`<section><h4>${esc(b.title)}</h4><p>${esc(b.text)}</p></section>`).join("");
+  return `<article class="case" id="caso-${p.id}">
+    <div class="case-top"><div class="case-index mono">${String(i+1).padStart(2,"0")}</div>
+    <div class="case-thumb${p.id==="inclub"?" thumb-club":""}" aria-hidden="true">${thumb}</div>
+    <div class="case-info"><p class="mono case-category">${esc(category)}</p><h3>${title}</h3><p>${esc(summary)}</p><ul class="case-taglist">${p.tags.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>
+    <div class="case-links"><a class="text-link" href="${esc(p.url)}">${esc(label)}</a>${p.repo?`<a class="text-link" href="${esc(p.repo)}">Código</a>`:""}</div></div>
+    <details class="case-details"><summary>Estudo de caso: ${title}</summary><div class="case-detail-grid">${blocks}</div>${p.status?`<p class="case-state"><strong>Situação:</strong> ${esc(p.status)}</p>`:""}</details>
   </article>`;
 }
-const projectHTML =
-  featured.map((f, i) => renderProject(f, i, true)).join("") +
-  `<div class="other-work"><div class="other-work-heading"><span>OUTRAS EXPLORAÇÕES</span><span>04 PROJETOS</span></div><div class="project-list">${explorations.map((f, i) => renderProject(f, i + 2, false)).join("")}</div></div>`;
-const certificateHTML = ["FIAP", "DEV CLUB"]
-  .map((issuer) => {
-    const group = certificates.map((c, i) => ({ c, i })).filter(({ c }) => c.meta.includes(issuer));
-    return `<div class="certificate-group-heading"><h4>${issuer}</h4><span>${String(group.length).padStart(2, "0")} certificados</span></div>` + group.map(({ c, i }, position) =>
-      `<a class="certificate credential-card" href="assets/${c.image}" data-certificate="${i}" aria-label="Abrir certificado: ${escape(c.name)}"><span class="credential-document" aria-hidden="true"><img src="assets/${c.image}" alt="" loading="lazy" width="320" height="180"><span class="credential-index">${String(position + 1).padStart(2, "0")} / ${String(group.length).padStart(2, "0")}</span></span><span class="credential-copy"><strong>${escape(c.name)}</strong><small>${escape(c.meta)}</small></span><span class="credential-footer"><span>Ver certificado completo</span><span class="credential-open" aria-hidden="true">↗</span></span></a>`
-    ).join("");
-  })
-  .join("");
-let html = readFileSync("dist/index.html", "utf8");
-html = html
-  .replace(
-    /<!-- PROJECTS:START -->[\s\S]*?<!-- PROJECTS:END -->/,
-    `<!-- PROJECTS:START -->${projectHTML}<!-- PROJECTS:END -->`,
-  )
-  .replace(
-    /<!-- CERTIFICATES:START -->[\s\S]*?<!-- CERTIFICATES:END -->/,
-    `<!-- CERTIFICATES:START -->${certificateHTML}<!-- CERTIFICATES:END -->`,
-  )
-  .replace(
-    /<!-- CERTIFICATE-COUNT -->\d+ CERTIFICADOS/,
-    `<!-- CERTIFICATE-COUNT -->${String(certificates.length).padStart(2, "0")} CERTIFICADOS`,
-  );
-writeFileSync("dist/index.html", html);
-console.log(`Rendered ${projects.length} projects and ${certificates.length} certificates into HTML.`);
+const listed = ["debugarena","amx","inclub","goat","balu","acf","milecar","tcar"].map(id=>extras[id]??projects.find(p=>p.id===id));
+const cases=listed.map(project).join("\n");
+const credentials=["FIAP","DEV CLUB"].map(issuer=>{
+  const group=certificates.filter(c=>c.meta.includes(issuer));
+  return `<section><h3>${issuer}</h3><ul>${group.map(c=>`<li><a href="assets/${esc(c.image)}"><span>${esc(c.name)}</span><small>${esc(c.meta)}</small></a></li>`).join("")}</ul></section>`;
+}).join("");
+const file="dist/index.html";
+const html=readFileSync(file,"utf8").replace(/<!-- PROJECTS:START -->[\s\S]*?<!-- PROJECTS:END -->/, `<!-- PROJECTS:START -->\n${cases}\n<!-- PROJECTS:END -->`)
+  .replace(/<!-- CERTIFICATES:START -->[\s\S]*?<!-- CERTIFICATES:END -->/,`<!-- CERTIFICATES:START -->${credentials}<!-- CERTIFICATES:END -->`)
+  .replace(/<!-- CERTIFICATE-COUNT -->\d+ CERTIFICADOS/,`<!-- CERTIFICATE-COUNT -->${certificates.length} CERTIFICADOS`);
+writeFileSync(file,html);
+console.log(`Rendered ${listed.length} projects and ${certificates.length} certificates.`);

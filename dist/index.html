@@ -1,573 +1,147 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Gustavo Fidelis | Desenvolvedor Full Stack</title>
-    <meta
-      name="description"
-      content="Gustavo Fidelis. Desenvolvimento web com sensibilidade para design. Projetos, decisões de engenharia e experiências digitais com React, Next.js e TypeScript."
-    />
-    <meta name="theme-color" content="#090909" />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2308090c'/%3E%3Ctext x='10' y='43' font-family='Arial' font-size='31' font-weight='700' fill='white'%3Egf%3C/text%3E%3C/svg%3E"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;650;700;750;800&family=IBM+Plex+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="interactions.css" />
-    <link rel="stylesheet" href="lais.css" />
-    <link rel="stylesheet" href="graphite.css" />
-    <script type="module" src="lais/lais.js"></script>
-    <script src="content.js" defer></script>
-    <script src="vendor/gsap.min.js" defer></script>
-    <script src="graphite.js" defer></script>
-    <script src="app.js" defer></script>
-  </head>
-  <body data-theme="mono">
-    <a class="skip-link" href="#main">Pular para o conteúdo</a>
-    <header class="navigation">
-      <a class="signature" href="#inicio" aria-label="Gustavo Fidelis, início"
-        >gf<span>.</span></a
-      >
-      <nav aria-label="Navegação principal">
-        <a href="#projetos">Projetos</a><a href="#sobre">Sobre</a
-        ><a href="#trajetoria">Trajetória</a><a href="#inclub">INCLUB</a>
-      </nav>
-      <a class="nav-contact" href="#contato">Vamos conversar</a>
-    </header>
-    <div class="page-progress" aria-hidden="true"><span></span></div>
-    <main id="main">
-      <section class="hero graphite-hero" id="inicio" aria-labelledby="hero-title">
-        <div class="section-shell graphite-shell">
-          <div class="graphite-index">
-            <span><i aria-hidden="true"></i> DISPONÍVEL PARA ESTÁGIO</span>
-            <span>SÃO PAULO, BR <span id="local-time"></span></span>
-          </div>
-          <div class="graphite-grid">
-            <div class="graphite-type">
-              <div class="graphite-plate" id="graphite-plate">
-                <h1 id="hero-title"><span>Gustavo</span> <span>Fidelis<span class="graphite-period">.</span></span></h1>
-                <canvas id="graphite-canvas" aria-hidden="true"></canvas>
-              </div>
-              <div class="graphite-caption">
-                <span class="graphite-hint" aria-hidden="true">MOVA O CURSOR PELAS LETRAS</span>
-                <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" aria-label="Pausar animações">Ⅱ</button>
-              </div>
-            </div>
-            <div class="graphite-profile">
-              <span class="graphite-label">PORTFÓLIO / DESENVOLVIMENTO</span>
-              <p class="graphite-role">Desenvolvedor<br> Full Stack</p>
-              <p class="graphite-bio">Ciência da Computação na FIAP. Construo aplicações web de ponta a ponta, do código à entrega.</p>
-              <div class="graphite-actions">
-                <a class="graphite-primary" href="#projetos">Ver projetos</a>
-                <a href="assets/curriculo_gustavo_fidelis_final.pdf">Currículo</a>
-                <a href="https://github.com/Fidelisss07">GitHub</a>
-              </div>
-            </div>
-          </div>
-          <div class="graphite-strip"><span>REACT / NEXT.JS / TYPESCRIPT / NODE.JS</span><a href="#projetos">PROJETOS SELECIONADOS <span aria-hidden="true">↓</span></a></div>
-        </div>
-      </section>
-      <section
-        class="work section-shell"
-        id="projetos"
-        aria-labelledby="work-title"
-      >
-        <div class="section-top">
-          <div>
-            <p class="section-kicker">PORTFÓLIO / TRABALHO SELECIONADO</p>
-            <h2 id="work-title">Projetos.</h2>
-          </div>
-          <p>
-            Demos, código e decisões técnicas de projetos que construí.
-          </p>
-        </div>
-        <!-- PROJECTS:START --><article class="feature-project project-debugarena project-disclosure is-expanded" id="projeto-debugarena">
-    <div class="project-row">
-      <span class="project-row-index">01</span>
-      <h3><button data-toggle-project="debugarena" aria-expanded="true" aria-controls="preview-debugarena">DebugArena</button></h3>
-      <p>React / TypeScript / Tailwind</p>
-      <div class="row-actions"><a href="https://debugarena-omega.vercel.app" target="_blank" rel="noopener">Visitar ↗</a><button class="project-toggle" data-toggle-project="debugarena" data-project-name="DebugArena" aria-expanded="true" aria-controls="preview-debugarena" aria-label="Ocultar prévia de DebugArena"><span aria-hidden="true">−</span></button></div>
-    </div>
-    <div class="project-panel" id="preview-debugarena" role="region" aria-label="Prévia de DebugArena">
-      <div class="project-panel-clip"><div class="project-panel-content">
-        <div class="project-surface">
-          <img src="assets/debugarena-scene.jpg" alt="Imagem de apresentação do projeto DebugArena" width="1536" height="1024" loading="lazy">
-          <span class="project-overline">01 / EDTECH / OPEN SOURCE</span>
-          <div class="project-cover-copy"><h3>DebugArena</h3><p>Aprender a programar.<br>Investigando o que deu errado.</p><span class="cover-tags"><span>React</span><span>TypeScript</span><span>Tailwind</span></span></div>
-          <button class="surface-open" data-project="debugarena" aria-label="Explorar estudo de caso de DebugArena"><span class="project-open" aria-hidden="true">↗</span></button>
-        </div>
-        <div class="project-bottom"><button data-project="debugarena">Explorar estudo de caso <span>↗</span></button><span>24 investigações · Avaliação no servidor</span><a href="https://debugarena-omega.vercel.app" target="_blank" rel="noopener">Abrir projeto ↗</a></div>
-      </div></div>
-    </div>
-  </article><article class="feature-project project-amx project-disclosure is-expanded" id="projeto-amx">
-    <div class="project-row">
-      <span class="project-row-index">02</span>
-      <h3><button data-toggle-project="amx" aria-expanded="true" aria-controls="preview-amx">AMXWatch</button></h3>
-      <p>Next.js / TypeScript / Supabase</p>
-      <div class="row-actions"><a href="https://amxwatch.com.br" target="_blank" rel="noopener">Visitar ↗</a><button class="project-toggle" data-toggle-project="amx" data-project-name="AMXWatch" aria-expanded="true" aria-controls="preview-amx" aria-label="Ocultar prévia de AMXWatch"><span aria-hidden="true">−</span></button></div>
-    </div>
-    <div class="project-panel" id="preview-amx" role="region" aria-label="Prévia de AMXWatch">
-      <div class="project-panel-clip"><div class="project-panel-content">
-        <div class="project-surface">
-          <img src="assets/amxwatch-scene.webp" alt="Imagem de apresentação do projeto AMXWatch" width="1536" height="1024" loading="lazy">
-          <span class="project-overline">02 / E-COMMERCE / PRODUTO</span>
-          <div class="project-cover-copy"><h3>AMXWatch</h3><p>Uma experiência de compra.<br>Conectada em cada detalhe.</p><span class="cover-tags"><span>Next.js</span><span>TypeScript</span><span>Supabase</span></span></div>
-          <button class="surface-open" data-project="amx" aria-label="Explorar estudo de caso de AMXWatch"><span class="project-open" aria-hidden="true">↗</span></button>
-        </div>
-        <div class="project-bottom"><button data-project="amx">Explorar estudo de caso <span>↗</span></button><span>Catálogo · Pagamentos · Frete</span><a href="https://amxwatch.com.br" target="_blank" rel="noopener">Abrir projeto ↗</a></div>
-      </div></div>
-    </div>
-  </article><div class="other-work"><div class="other-work-heading"><span>OUTRAS EXPLORAÇÕES</span><span>04 PROJETOS</span></div><div class="project-list"><article class="feature-project project-balu project-disclosure" id="projeto-balu">
-    <div class="project-row">
-      <span class="project-row-index">03</span>
-      <h3><button data-toggle-project="balu" aria-expanded="false" aria-controls="preview-balu">BaLu 3D</button></h3>
-      <p>Next.js / TypeScript / Firebase</p>
-      <div class="row-actions"><a href="https://balu3d.com.br" target="_blank" rel="noopener">Visitar ↗</a><button class="project-toggle" data-toggle-project="balu" data-project-name="BaLu 3D" aria-expanded="false" aria-controls="preview-balu" aria-label="Expandir prévia de BaLu 3D"><span aria-hidden="true">+</span></button></div>
-    </div>
-    <div class="project-panel" id="preview-balu" role="region" aria-label="Prévia de BaLu 3D">
-      <div class="project-panel-clip"><div class="project-panel-content">
-        <div class="project-surface brand-surface">
-          <img src="assets/balu3d-logo.webp" alt="Marca do projeto BaLu 3D" width="1536" height="1024" loading="lazy">
-          <span class="project-overline">03 / E-COMMERCE / IMPRESSÃO 3D</span>
-          <div class="project-cover-copy"><h3>BaLu 3D</h3><p>Da ideia ao objeto.<br>Da vitrine ao checkout.</p><span class="cover-tags"><span>Next.js</span><span>TypeScript</span><span>Firebase</span></span></div>
-          <button class="surface-open" data-project="balu" aria-label="Explorar estudo de caso de BaLu 3D"><span class="project-open" aria-hidden="true">↗</span></button>
-        </div>
-        <div class="project-bottom"><button data-project="balu">Explorar estudo de caso <span>↗</span></button><span>Catálogo · Checkout · Administração</span><a href="https://balu3d.com.br" target="_blank" rel="noopener">Abrir projeto ↗</a></div>
-      </div></div>
-    </div>
-  </article><article class="feature-project project-acf project-disclosure" id="projeto-acf">
-    <div class="project-row">
-      <span class="project-row-index">04</span>
-      <h3><button data-toggle-project="acf" aria-expanded="false" aria-controls="preview-acf">ACF Performance</button></h3>
-      <p>HTML / CSS / JavaScript</p>
-      <div class="row-actions"><a href="https://acf-reebranding-sage.vercel.app" target="_blank" rel="noopener">Visitar ↗</a><button class="project-toggle" data-toggle-project="acf" data-project-name="ACF Performance" aria-expanded="false" aria-controls="preview-acf" aria-label="Expandir prévia de ACF Performance"><span aria-hidden="true">+</span></button></div>
-    </div>
-    <div class="project-panel" id="preview-acf" role="region" aria-label="Prévia de ACF Performance">
-      <div class="project-panel-clip"><div class="project-panel-content">
-        <div class="project-surface">
-          <img src="assets/acf-scene.webp" alt="Imagem de apresentação do projeto ACF Performance" width="1536" height="1024" loading="lazy">
-          <span class="project-overline">04 / AUTOMOTIVO / PERFORMANCE</span>
-          <div class="project-cover-copy"><h3>ACF Performance</h3><p>Performance na pista.<br>Precisão na interface.</p><span class="cover-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></span></div>
-          <button class="surface-open" data-project="acf" aria-label="Explorar estudo de caso de ACF Performance"><span class="project-open" aria-hidden="true">↗</span></button>
-        </div>
-        <div class="project-bottom"><button data-project="acf">Explorar estudo de caso <span>↗</span></button><span>11 páginas · Catálogo · Orçamento</span><a href="https://acf-reebranding-sage.vercel.app" target="_blank" rel="noopener">Abrir projeto ↗</a></div>
-      </div></div>
-    </div>
-  </article><article class="feature-project project-milecar project-disclosure" id="projeto-milecar">
-    <div class="project-row">
-      <span class="project-row-index">05</span>
-      <h3><button data-toggle-project="milecar" aria-expanded="false" aria-controls="preview-milecar">Milé Car Motors</button></h3>
-      <p>HTML / CSS / JavaScript</p>
-      <div class="row-actions"><a href="https://milecar.vercel.app" target="_blank" rel="noopener">Visitar ↗</a><button class="project-toggle" data-toggle-project="milecar" data-project-name="Milé Car Motors" aria-expanded="false" aria-controls="preview-milecar" aria-label="Expandir prévia de Milé Car Motors"><span aria-hidden="true">+</span></button></div>
-    </div>
-    <div class="project-panel" id="preview-milecar" role="region" aria-label="Prévia de Milé Car Motors">
-      <div class="project-panel-clip"><div class="project-panel-content">
-        <div class="project-surface">
-          <img src="assets/milecar-scene.webp" alt="Imagem de apresentação do projeto Milé Car Motors" width="1536" height="1024" loading="lazy">
-          <span class="project-overline">05 / AUTOMOTIVO / EXPERIÊNCIA DIGITAL</span>
-          <div class="project-cover-copy"><h3>Milé Car Motors</h3><p>Uma nova perspectiva.<br>Para encontrar o próximo carro.</p><span class="cover-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></span></div>
-          <button class="surface-open" data-project="milecar" aria-label="Explorar estudo de caso de Milé Car Motors"><span class="project-open" aria-hidden="true">↗</span></button>
-        </div>
-        <div class="project-bottom"><button data-project="milecar">Explorar estudo de caso <span>↗</span></button><span>Identidade · Catálogo · Experiência</span><a href="https://milecar.vercel.app" target="_blank" rel="noopener">Abrir projeto ↗</a></div>
-      </div></div>
-    </div>
-  </article><article class="feature-project project-tcar project-disclosure" id="projeto-tcar">
-    <div class="project-row">
-      <span class="project-row-index">06</span>
-      <h3><button data-toggle-project="tcar" aria-expanded="false" aria-controls="preview-tcar">T-CAR Imports</button></h3>
-      <p>React / TypeScript / Vite</p>
-      <div class="row-actions"><a href="https://tcar-rho.vercel.app" target="_blank" rel="noopener">Visitar ↗</a><button class="project-toggle" data-toggle-project="tcar" data-project-name="T-CAR Imports" aria-expanded="false" aria-controls="preview-tcar" aria-label="Expandir prévia de T-CAR Imports"><span aria-hidden="true">+</span></button></div>
-    </div>
-    <div class="project-panel" id="preview-tcar" role="region" aria-label="Prévia de T-CAR Imports">
-      <div class="project-panel-clip"><div class="project-panel-content">
-        <div class="project-surface brand-surface">
-          <img src="assets/tcar-logo.webp" alt="Marca do projeto T-CAR Imports" width="1536" height="1024" loading="lazy">
-          <span class="project-overline">06 / AUTOMOTIVO / CATÁLOGO</span>
-          <div class="project-cover-copy"><h3>T-CAR Imports</h3><p>O próximo destino.<br>Começa com uma boa escolha.</p><span class="cover-tags"><span>React</span><span>TypeScript</span><span>Vite</span></span></div>
-          <button class="surface-open" data-project="tcar" aria-label="Explorar estudo de caso de T-CAR Imports"><span class="project-open" aria-hidden="true">↗</span></button>
-        </div>
-        <div class="project-bottom"><button data-project="tcar">Explorar estudo de caso <span>↗</span></button><span>Busca · Filtros · Integrações</span><a href="https://tcar-rho.vercel.app" target="_blank" rel="noopener">Abrir projeto ↗</a></div>
-      </div></div>
-    </div>
-  </article></div></div><!-- PROJECTS:END -->
-      </section>
-      <section class="method section-shell" id="metodo" aria-labelledby="method-title">
-        <div class="method-heading">
-          <p class="section-kicker">UM BOM PRODUTO NÃO ACONTECE POR ACASO</p>
-          <h2 id="method-title">Da primeira pergunta<br /><span>ao último detalhe.</span></h2>
-          <p>Um jeito de trabalhar que conecta intenção, decisões técnicas e a experiência que chega às pessoas.</p>
-        </div>
-        <div class="method-route" style="--route-progress: 0" role="group" aria-label="Etapas de desenvolvimento de um produto">
-          <svg class="desktop-route" viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true">
-            <path class="route-track" pathLength="1" d="M32 112 C185 10 296 10 366 80 S558 153 660 80 S828 8 968 84" />
-            <path class="route-active" pathLength="1" d="M32 112 C185 10 296 10 366 80 S558 153 660 80 S828 8 968 84" />
-          </svg>
-          <svg class="mobile-route" viewBox="0 0 100 400" preserveAspectRatio="none" aria-hidden="true">
-            <path class="route-track" pathLength="1" d="M22 8 C70 48 70 68 34 118 S75 178 48 202 S24 253 62 288 S56 350 26 392" />
-            <path class="route-active" pathLength="1" d="M22 8 C70 48 70 68 34 118 S75 178 48 202 S24 253 62 288 S56 350 26 392" />
-          </svg>
-          <button class="method-stop is-active" type="button" data-method-step="0" aria-pressed="true" aria-controls="method-detail"><span>01</span><strong>Entender</strong><small>Contexto antes do código</small></button>
-          <button class="method-stop" type="button" data-method-step="1" aria-pressed="false" aria-controls="method-detail"><span>02</span><strong>Construir</strong><small>Forma com intenção</small></button>
-          <button class="method-stop" type="button" data-method-step="2" aria-pressed="false" aria-controls="method-detail"><span>03</span><strong>Refinar</strong><small>Pronto para pessoas</small></button>
-        </div>
-        <article class="method-detail" id="method-detail" aria-live="polite" aria-atomic="true">
-          <span class="method-detail-index">01 / O CONTEXTO</span>
-          <p>Começo entendendo para quem a experiência existe e qual problema precisa desaparecer — antes de escolher a ferramenta.</p>
-          <span class="method-detail-mark" aria-hidden="true">↗</span>
-        </article>
-      </section>
-      <section
-        class="manifesto section-shell"
-        id="manifesto"
-        aria-labelledby="manifesto-title"
-      >
-        <p class="section-kicker">PENSADO. DESENVOLVIDO. ENTREGUE.</p>
-        <h2 class="statement" id="manifesto-title">
-          <span class="statement-line"><span>Uma boa experiência</span></span>
-          <span class="statement-line"><span>parece simples.</span></span>
-          <span class="statement-line statement-accent"><span>O cuidado está em tudo.</span></span>
-        </h2>
-        <div class="manifesto-foot">
-          <span class="mini-index">01 — ABORDAGEM</span>
-          <p>
-            Da interface à lógica que ninguém vê.<br />Construo para conectar as
-            duas.
-          </p>
-        </div>
-      </section>
-      <section class="inclub-section section-shell" id="inclub" aria-labelledby="inclub-title">
-        <div class="inclub-heading"><p class="section-kicker">INCLUB / PROJETO EM SOCIEDADE</p><span>TECNOLOGIA ENCONTRA VIDA NOTURNA</span></div>
-        <div class="inclub-layout">
-          <div class="inclub-copy">
-            <h2 id="inclub-title">A próxima noite<br />começa <em>aqui.</em></h2>
-            <p class="inclub-intro">Um produto que desenvolvo com meus sócios para conectar pessoas à vida noturna de São Paulo.</p>
-            <p class="inclub-description">A proposta reúne descoberta, listas VIP, reservas de camarotes e um sistema de promoters com comissão por venda. Uma experiência pensada para quem sai, quem organiza e quem faz a noite acontecer.</p>
-            <a class="inclub-link" href="https://inclubs.com.br" target="_blank" rel="noopener">Conhecer o INCLUB <span aria-hidden="true">↗</span></a>
-            <div class="inclub-tech"><span>Next.js</span><span>Supabase</span><span>Site + aplicativo</span></div>
-          </div>
-          <div class="inclub-poster" aria-label="INCLUB: pessoas, experiências e conexões em São Paulo">
-            <div class="inclub-poster-top"><span>SÃO PAULO, BR</span><span>DEPOIS DO ÚLTIMO COMPROMISSO.</span></div>
-            <div class="inclub-brand"><img src="assets/inclub-logo.png" alt="INCLUB" width="1066" height="834" loading="lazy" /></div>
-            <p class="inclub-poster-tagline">Pessoas. Experiências.<br />Novas conexões.</p>
-            <div class="inclub-poster-bottom"><span>UMA IDEIA COMPARTILHADA.</span><span>UM PRODUTO EM CONJUNTO.</span></div>
-          </div>
-        </div>
-        <div class="inclub-pillars">
-          <article><span>01 / EXPERIÊNCIA</span><h3>Encontre sua noite.</h3><p>Listas VIP e reservas de camarotes reunidas na proposta de um só produto.</p></article>
-          <article><span>02 / CONEXÕES</span><h3>Quem conecta também participa.</h3><p>Um sistema pensado para promoters, com comissão por venda.</p></article>
-          <article><span>03 / CONSTRUÇÃO</span><h3>Desenvolver em sociedade.</h3><p>Meu trabalho no INCLUB conecta desenvolvimento de software e construção de produto com meus sócios.</p></article>
-        </div>
-      </section>
-      <section
-        class="engineering"
-        id="processo"
-        aria-labelledby="engineering-title"
-      >
-        <div class="section-shell">
-          <div class="engineering-heading">
-            <p class="section-kicker">DEBAIXO DA SUPERFÍCIE</p>
-            <h2 id="engineering-title">
-              O que você vê.<br /><span>O que faz funcionar.</span>
-            </h2>
-            <p>
-              Interface, dados e integrações.<br />Cada camada tem uma razão
-              para existir.
-            </p>
-          </div>
-          <div class="system-visual" aria-hidden="true">
-            <div class="system-aura"></div>
-            <div class="system-orbit orbit-one"><i class="orbital-spark"></i><i class="orbital-spark spark-echo"></i></div>
-            <div class="system-orbit orbit-two"><i class="orbital-spark"></i><i class="orbital-spark spark-echo"></i></div>
-            <span class="system-node node-a">INTERFACE</span
-            ><span class="system-node node-b">LÓGICA</span
-            ><span class="system-node node-c">DADOS</span>
-            <div class="system-core">gf<span>.</span></div>
-            <span class="system-caption">DA INTERAÇÃO À ENTREGA</span>
-          </div>
-          <div class="engineering-columns">
-            <article>
-              <span>01 / ESCOLHER</span>
-              <h3>Tecnologia com motivo.</h3>
-              <p>
-                Firebase para reunir serviços na BaLu 3D. PostgreSQL no Supabase
-                quando catálogo e pedidos precisam de relações, como na
-                AMXWatch.
-              </p>
-            </article>
-            <article>
-              <span>02 / CUIDAR</span>
-              <h3>O detalhe é parte do produto.</h3>
-              <p>
-                Memória, carregamento e movimento reduzido no DebugArena.
-                Estados de erro, cache e validação no T-CAR. A experiência vai
-                além da primeira tela.
-              </p>
-            </article>
-            <article>
-              <span>03 / EVOLUIR</span>
-              <h3>IA. Critério. Autoria.</h3>
-              <p>
-                Claude Code participa do meu fluxo de implementação e revisão.
-                Eu organizo o contexto, avalio as propostas e assumo as decisões
-                técnicas.
-              </p>
-            </article>
-          </div>
-          <div class="stack-line">
-            <span>React</span><span>Next.js</span><span>TypeScript</span
-            ><span>Node.js</span><span>Supabase</span><span>Firebase</span>
-          </div>
-          <details class="lab-disclosure">
-            <summary>
-              Uma interação vale mais que uma descrição.
-              <span>EXPERIMENTAR CHECKOUT <b>+</b></span>
-            </summary>
-            <div class="lab">
-              <div>
-                <p class="section-kicker">DEMONSTRAÇÃO LOCAL</p>
-                <h3>Pequenos estados.<br />Uma compra inteira.</h3>
-                <p>
-                  Explore quantidade, pagamento e desconto PIX em uma
-                  demonstração simplificada do fluxo da BaLu 3D.
-                </p>
-                <small
-                  >Não processa pagamentos nem solicita dados bancários. Frete
-                  não incluído.</small
-                >
-              </div>
-              <form id="checkout" class="checkout">
-                <div class="checkout-row">
-                  <span>Miniatura em resina 8K</span><span>R$ 149,90</span>
-                </div>
-                <div class="checkout-row">
-                  <label for="quantity">Quantidade</label>
-                  <div class="quantity-control">
-                    <button
-                      id="minus"
-                      type="button"
-                      aria-label="Diminuir quantidade"
-                    >
-                      −</button
-                    ><output id="quantity">1</output
-                    ><button
-                      id="plus"
-                      type="button"
-                      aria-label="Aumentar quantidade"
-                    >
-                      +
-                    </button>
-                  </div>
-                </div>
-                <fieldset>
-                  <legend>Pagamento</legend>
-                  <label
-                    ><input type="radio" name="payment" value="pix" checked />
-                    PIX <small>−5%</small></label
-                  ><label
-                    ><input type="radio" name="payment" value="card" />
-                    Cartão</label
-                  >
-                </fieldset>
-                <div class="checkout-row total-row">
-                  <span>Total</span
-                  ><output id="checkout-total" aria-live="polite"
-                    >R$ 142,41</output
-                  >
-                </div>
-                <button class="button-primary" type="submit">
-                  Simular pedido <span>↗</span>
-                </button>
-                <p id="checkout-status" role="status"></p>
-              </form>
-            </div>
-          </details>
-        </div>
-      </section>
-      <section
-        class="about section-shell"
-        id="sobre"
-        aria-labelledby="about-title"
-      >
-        <div class="about-photo">
-          <img
-            src="assets/foto-gustavo.webp"
-            alt="Gustavo Fidelis"
-            width="800"
-            height="800"
-            loading="lazy"
-          />
-          <div class="photo-caption">
-            <span>GUSTAVO FIDELIS</span><span>SÃO PAULO, BR</span>
-          </div>
-        </div>
-        <div class="about-text">
-          <p class="section-kicker">A PESSOA POR TRÁS DO CÓDIGO</p>
-          <h2 id="about-title">
-            Curioso por natureza.<br /><span
-              >Desenvolvedor<br />por escolha.</span
-            >
-          </h2>
-          <p>
-            Sou estudante de Ciência da Computação na FIAP. Gosto de entender
-            como as coisas funcionam e transformar esse entendimento em algo que
-            as pessoas possam usar.
-          </p>
-          <p>
-            Já desenvolvi duas lojas virtuais completas, incluindo um freelance
-            para uma cliente externa. Minha experiência também passa pela
-            montagem e manutenção de computadores de alta performance para
-            eventos — onde cuidado e prazo precisam andar juntos.
-          </p>
-          <a
-            class="inline-link"
-            href="assets/curriculo_gustavo_fidelis_final.pdf"
-            target="_blank"
-            rel="noopener"
-            >Conheça meu currículo <span>↗</span></a
-          >
-        </div>
-      </section>
-      <section
-        class="trajectory section-shell"
-        id="trajetoria"
-        aria-labelledby="trajectory-title"
-      >
-        <div class="trajectory-header">
-          <p class="section-kicker">APRENDER É UM TRABALHO CONTÍNUO.</p>
-          <h2 id="trajectory-title">A próxima versão<br />começa aqui.</h2>
-        </div>
-        <div class="timeline">
-          <article>
-            <time>2026 — 2030</time>
-            <div>
-              <h3>Ciência da Computação</h3>
-              <p>FIAP · Graduação em andamento</p>
-            </div>
-            <p>
-              Início em agosto de 2026.<br />Conclusão prevista para julho de
-              2030.
-            </p>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0b">
+  <meta name="description" content="Gustavo Fidelis, desenvolvedor full stack e estudante de Ciência da Computação na FIAP. Projetos, estudos de caso e currículo.">
+  <title>Gustavo Fidelis | Portfólio de desenvolvimento</title>
+  <link rel="icon" href="assets/portfolio-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="lais.css">
+  <link rel="stylesheet" href="portfolio.css">
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="content.js" defer></script>
+  <script src="portfolio.js" defer></script>
+  <script type="module" src="lais/lais.js"></script>
+</head>
+<body data-motion="on">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="mast site-width">
+    <a class="identity" href="#inicio"><img src="assets/portfolio-mark.svg" alt="" width="30" height="30"><span>Gustavo Fidelis</span></a>
+    <nav aria-label="Navegação principal"><a href="#projetos">Projetos</a><a href="#trajetoria">Trajetória</a><a href="#contato">Contato</a></nav>
+    <a class="top-resume" href="assets/curriculo_gustavo_fidelis_final.pdf">Currículo</a>
+  </header>
+  <main id="conteudo" class="site-width">
+    <section id="inicio" class="opening" aria-labelledby="opening-title">
+      <div class="intro">
+        <p class="availability"><span></span> Disponível para estágio</p>
+        <h1 id="opening-title">Desenvolvedor<br> full stack<span>.</span></h1>
+        <p class="intro-copy">Estudo Ciência da Computação na FIAP e construo aplicações web de ponta a ponta. De plataformas de estudo a lojas com checkout e frete.</p>
+        <div class="intro-actions"><a class="button button-white" href="#projetos">Ver projetos</a><a class="text-link" href="https://github.com/Fidelisss07">GitHub</a></div>
+      </div>
+      <section class="showcase" aria-label="Vitrine de projetos">
+        <div class="showcase-top"><span class="mono">Projetos em foco</span><button class="mode" id="portfolio-motion" type="button" aria-pressed="false" hidden>Pausar animação</button></div>
+        <div class="screen" id="project-screen">
+          <article class="scene scene-debug" data-scene="debugarena">
+            <img class="scene-art" src="assets/debugarena-scene.jpg" alt="" width="1536" height="1024" fetchpriority="high">
+            <div class="scene-body"><p class="mono">01 / Projeto autoral</p><h2>DebugArena</h2><p>Investigue bugs e confira suas correções rodando testes.</p><a class="scene-link" href="https://debugarena-omega.vercel.app">Testar a demo</a></div>
           </article>
-          <article>
-            <time>2026 — 2027</time>
-            <div>
-              <h3>Jovem Aprendiz</h3>
-              <p>Associação de Ensino Social Profissionalizante</p>
-            </div>
-            <p>
-              Gestão, qualidade, atendimento e serviços.<br />Contrato de abril
-              de 2026 a agosto de 2027.
-            </p>
+          <article class="scene scene-amx" data-scene="amx" hidden>
+            <img class="scene-art" src="assets/amxwatch-scene.webp" alt="" width="1536" height="1024" loading="lazy">
+            <div class="scene-body"><p class="mono">02 / E-commerce</p><h2>AMXWatch</h2><p>Loja de relógios com checkout, catálogo e frete em tempo real.</p><a class="scene-link" href="https://amxwatch.com.br">Visitar a loja</a></div>
           </article>
-          <article>
-            <time>2025</time>
-            <div>
-              <h3>Técnico de Informática</h3>
-              <p>SNE Eventos · Agosto a outubro</p>
-            </div>
-            <p>
-              Configuração e manutenção de computadores<br />de alta performance
-              para eventos.
-            </p>
+          <article class="scene scene-club" data-scene="inclub" hidden>
+            <div class="scene-art club-art"><img src="assets/inclub-logo.png" alt="" width="1066" height="834" loading="lazy"></div>
+            <div class="scene-body"><p class="mono">03 / Produto em sociedade</p><h2>INCLUB</h2><p>Descoberta de eventos, listas VIP e reservas na noite paulistana.</p><a class="scene-link" href="https://inclubs.com.br">Conhecer o INCLUB</a></div>
           </article>
+          <div class="screen-glint" aria-hidden="true"></div>
         </div>
-        <div class="cert-heading">
-          <h3>Conhecimento em construção.</h3>
-          <span><!-- CERTIFICATE-COUNT -->11 CERTIFICADOS</span>
-        </div>
-        <div class="certificates">
-          <!-- CERTIFICATES:START --><div class="certificate-group-heading"><h4>FIAP</h4><span>03 certificados</span></div><a class="certificate credential-card" href="assets/cert-fiap-sustentabilidade.webp" data-certificate="0" aria-label="Abrir certificado: Formação Social e Sustentabilidade"><span class="credential-document" aria-hidden="true"><img src="assets/cert-fiap-sustentabilidade.webp" alt="" loading="lazy" width="320" height="180"><span class="credential-index">01 / 03</span></span><span class="credential-copy"><strong>Formação Social e Sustentabilidade</strong><small>FIAP · 80 HORAS · 2026</small></span><span class="credential-footer"><span>Ver certificado completo</span><span class="credential-open" aria-hidden="true">↗</span></span></a><a class="certificate credential-card" href="assets/cert-talent-summit-itau.jpg" data-certificate="9" aria-label="Abrir certificado: Talk Itaú — Inteligência Artificial: construindo o futuro do mercado financeiro com GenAI"><span class="credential-document" aria-hidden="true"><img src="assets/cert-talent-summit-itau.jpg" alt="" loading="lazy" width="320" height="180"><span class="credential-index">02 / 03</span></span><span class="credential-copy"><strong>Talk Itaú — Inteligência Artificial: construindo o futuro do mercado financeiro com GenAI</strong><small>TALENT SUMMIT · FIAP · 1 HORA · 30/09/2026</small></span><span class="credential-footer"><span>Ver certificado completo</span><span class="credential-open" aria-hidden="true">↗</span></span></a><a class="certificate credential-card" href="assets/cert-talent-summit-totvs.jpg" data-certificate="10" aria-label="Abrir certificado: Talk TOTVS — Agentes inteligentes: como IA está redesenhando a eficiência operacional"><span class="credential-document" aria-hidden="true"><img src="assets/cert-talent-summit-totvs.jpg" alt="" loading="lazy" width="320" height="180"><span class="credential-index">03 / 03</span></span><span class="credential-copy"><strong>Talk TOTVS — Agentes inteligentes: como IA está redesenhando a eficiência operacional</strong><small>TALENT SUMMIT · FIAP · 1 HORA · 30/09/2026</small></span><span class="credential-footer"><span>Ver certificado completo</span><span class="credential-open" aria-hidden="true">↗</span></span></a><div class="certificate-group-heading"><h4>DEV CLUB</h4><span>08 certificados</span></div><a class="certificate credential-card" href="assets/cert-react.webp" data-certificate="1" aria-label="Abrir certificado: React"><span class="credential-document" aria-hidden="true"><img src="assets/cert-react.webp" alt="" loading="lazy" width="320" height="180"><span class="credential-index">01 / 08</span></span><span class="credential-copy"><strong>React</strong><small>DEV CLUB · 2026</small></span><span class="credential-footer"><span>Ver certificado completo</span><span class="credential-open" aria-hidden="true">↗</span></span></a><a class="certificate credential-card" href="assets/cert-node.webp" data-certificate="2" aria-label="Abrir certificado: Node.js"><span class="credential-document" aria-hidden="true"><img src="assets/cert-node.webp" alt="" loading="lazy" width="320" height="180"><span class="credential-index">02 / 08</span></span><span class="credential-copy"><strong>Node.js</strong><small>DEV CLUB · 2026</small></span><span class="credential-footer"><span>Ver certificado completo</span><span class="credential-open" aria-hidden="true">↗</span></span></a><a class="certificate credential-card" href="assets/cert-typescript.webp" data-certificate="3" aria-label="Abrir certificado: TypeScript — Back-end"><span class="credential-document" aria-hidden="true"><img src="assets/cert-typescript.webp" alt="" loading="lazy" width="320" height="180"><span class="credential-index">03 / 08</span></span><span class="credential-copy"><strong>TypeScript — Back-end</strong><small>DEV CLUB · 2026</small></span><span class="credential-footer"><span>Ver certificado completo</span><span class="credential-open" aria-hidden="true">↗</span></span></a><a class="certificate credential-card" href="assets/cert-js-async.webp" data-certificate="4" aria-label="Abrir certificado: JavaScript pt. VI — Async/Await"><span class="credential-document" aria-hidden="true"><img src="assets/cert-js-async.webp" alt="" loading="lazy" width="320" height="180"><span class="credential-index">04 / 08</span></span><span class="credential-copy"><strong>JavaScript pt. VI — Async/Await</strong><small>DEV CLUB · 2026</small></span><span class="credential-footer"><span>Ver certificado completo</span><span class="credential-open" aria-hidden="true">↗</span></span></a><a class="certificate credential-card" href="assets/cert-css-grid.webp" data-certificate="5" aria-label="Abrir certificado: CSS — Display Grid"><span class="credential-document" aria-hidden="true"><img src="assets/cert-css-grid.webp" alt="" loading="lazy" width="320" height="180"><span class="credential-index">05 / 08</span></span><span class="credential-copy"><strong>CSS — Display Grid</strong><small>DEV CLUB · 2026</small></span><span class="credential-footer"><span>Ver certificado completo</span><span class="credential-open" aria-hidden="true">↗</span></span></a><a class="certificate credential-card" href="assets/cert-javascript.webp" data-certificate="6" aria-label="Abrir certificado: JavaScript pt. V — A Nova Ordem de Dados"><span class="credential-document" aria-hidden="true"><img src="assets/cert-javascript.webp" alt="" loading="lazy" width="320" height="180"><span class="credential-index">06 / 08</span></span><span class="credential-copy"><strong>JavaScript pt. V — A Nova Ordem de Dados</strong><small>DEV CLUB · 2026</small></span><span class="credential-footer"><span>Ver certificado completo</span><span class="credential-open" aria-hidden="true">↗</span></span></a><a class="certificate credential-card" href="assets/cert-css.webp" data-certificate="7" aria-label="Abrir certificado: CSS Intermediário"><span class="credential-document" aria-hidden="true"><img src="assets/cert-css.webp" alt="" loading="lazy" width="320" height="180"><span class="credential-index">07 / 08</span></span><span class="credential-copy"><strong>CSS Intermediário</strong><small>DEV CLUB · 2025</small></span><span class="credential-footer"><span>Ver certificado completo</span><span class="credential-open" aria-hidden="true">↗</span></span></a><a class="certificate credential-card" href="assets/cert-git.webp" data-certificate="8" aria-label="Abrir certificado: Git &amp; GitHub"><span class="credential-document" aria-hidden="true"><img src="assets/cert-git.webp" alt="" loading="lazy" width="320" height="180"><span class="credential-index">08 / 08</span></span><span class="credential-copy"><strong>Git &amp; GitHub</strong><small>DEV CLUB · 2025</small></span><span class="credential-footer"><span>Ver certificado completo</span><span class="credential-open" aria-hidden="true">↗</span></span></a><!-- CERTIFICATES:END -->
-        </div>
+        <nav class="showcase-picks" aria-label="Escolher projeto em foco">
+          <a data-case-pick="debugarena" aria-current="true" href="#caso-debugarena"><span>01</span> DebugArena</a>
+          <a data-case-pick="amx" href="#caso-amx"><span>02</span> AMXWatch</a>
+          <a data-case-pick="inclub" href="#caso-inclub"><span>03</span> INCLUB</a>
+        </nav>
+        <p id="showcase-status" class="sr-only" role="status"></p>
       </section>
-      <section class="contact" id="contato" aria-labelledby="contact-title">
-        <div class="section-shell">
-          <div class="contact-top">
-            <p class="section-kicker">ABERTO A OPORTUNIDADES E COLABORAÇÕES</p>
-            <span>SÃO PAULO ↗ MUNDO</span>
-          </div>
-          <h2 id="contact-title">
-            Vamos criar<br /><a href="mailto:gufidelis116@gmail.com"
-              >o próximo<span>↗</span></a
-            >
-          </h2>
-          <div class="contact-row">
-            <a class="email-link" href="mailto:gufidelis116@gmail.com"
-              >gufidelis116@gmail.com</a
-            >
-            <div>
-              <a
-                href="https://www.linkedin.com/in/gustavo-fidelis-b17051387/"
-                target="_blank"
-                rel="noopener"
-                >LinkedIn ↗</a
-              ><a
-                href="https://github.com/Fidelisss07"
-                target="_blank"
-                rel="noopener"
-                >GitHub ↗</a
-              ><a href="tel:+5511970684205">Telefone ↗</a>
-            </div>
-          </div>
-          <details class="contact-form-disclosure">
-            <summary>Ou deixe uma mensagem por aqui. <span>+</span></summary>
-            <form
-              id="contact-form"
-              action="https://formspree.io/f/mwvzoyro"
-              method="POST"
-            >
-              <div class="form-pair">
-                <label
-                  >Seu nome<input
-                    name="nome"
-                    autocomplete="name"
-                    required
-                    maxlength="120" /></label
-                ><label
-                  >E-mail<input
-                    name="email"
-                    type="email"
-                    autocomplete="email"
-                    required
-                    maxlength="254"
-                /></label>
-              </div>
-              <label
-                >Mensagem<textarea
-                  name="mensagem"
-                  rows="3"
-                  required
-                  maxlength="5000"
-                ></textarea>
-              </label>
-              <div class="form-footer">
-                <small>Mensagem encaminhada pelo Formspree.</small
-                ><button class="button-primary" type="submit">
-                  Enviar mensagem ↗
-                </button>
-              </div>
-              <p id="form-status" role="status"></p>
-            </form>
-          </details>
-          <footer>
-            <a class="signature" href="#inicio" aria-label="Voltar ao início"
-              >gf.</a
-            ><span>© 2026 GUSTAVO FIDELIS</span
-            ><a href="#inicio">VOLTAR AO TOPO ↑</a>
-          </footer>
+    </section>
+    <div class="skill-strip"><span class="mono">São Paulo, BR</span><p aria-label="Tecnologias principais">React <span>·</span> Next.js <span>·</span> TypeScript <span>·</span> Node.js</p><a href="#trajetoria">Formação na FIAP</a></div>
+    <section id="projetos" class="page-section work" aria-labelledby="work-title">
+      <header class="section-lead"><div><p class="mono eyebrow">01 / Projetos</p><h2 id="work-title">Projetos selecionados.</h2></div><p>Demos, código aberto quando disponível e as decisões por trás de cada projeto.</p></header>
+      <div class="project-ledger">
+        <!-- PROJECTS:START -->
+<article class="case" id="caso-debugarena">
+    <div class="case-top"><div class="case-index mono">01</div>
+    <div class="case-thumb" aria-hidden="true"><img src="assets/debugarena-scene.jpg" alt="" loading="lazy" width="280" height="176"></div>
+    <div class="case-info"><p class="mono case-category">Plataforma de estudo</p><h3>DebugArena</h3><p>Investigue bugs e valide correções com testes.</p><ul class="case-taglist"><li>React</li><li>TypeScript</li><li>Tailwind</li><li>Supabase</li><li>Canvas</li></ul></div>
+    <div class="case-links"><a class="text-link" href="https://debugarena-omega.vercel.app">Testar demo</a><a class="text-link" href="https://github.com/Fidelisss07/DebugArena">Código</a></div></div>
+    <details class="case-details"><summary>Estudo de caso: DebugArena</summary><div class="case-detail-grid"><section><h4>O contexto</h4><p>Curso ensina a escrever código; ninguém ensina a ler código quebrado. Mas na vaga real o dia começa com um bug que já está no ar, e é essa a habilidade que falta em quem está entrando.</p></section><section><h4>O que construí</h4><p>Investigações em dois níveis. Cada uma entrega o código, a evidência do erro e o que era esperado; quem investiga pode abrir pistas aos poucos antes de responder. A correção acontece no servidor — o gabarito nunca é enviado ao navegador, senão bastava abrir o DevTools para vencer.</p></section><section><h4>Por que essa stack</h4><p>React com TypeScript e Tailwind pela velocidade de montar interface. Supabase porque a avaliação precisa de Postgres: gabarito e tentativa ficam em tabelas privadas, com a conferência dentro do banco. As fontes são servidas do próprio domínio, sem depender do Google.</p></section><section><h4>O desafio</h4><p>A home monta o mascote em 240 quadros conforme você rola. Baixar 240 imagens seria inviável, então elas vêm num pacote só, com no máximo quatro decodificando por vez e 32 quadros vivos na memória. Quem pede movimento reduzido ou economia de dados recebe uma imagem estática no lugar.</p></section></div><p class="case-state"><strong>Situação:</strong> Em construção. As investigações já funcionam sem cadastro; login e progresso salvo estão prontos no código, esperando o banco ser ligado.</p></details>
+  </article>
+<article class="case" id="caso-amx">
+    <div class="case-top"><div class="case-index mono">02</div>
+    <div class="case-thumb" aria-hidden="true"><img src="assets/amxwatch-scene.webp" alt="" loading="lazy" width="280" height="176"></div>
+    <div class="case-info"><p class="mono case-category">E-commerce</p><h3>AMXWatch</h3><p>Checkout, catálogo e cálculo de frete em tempo real para uma loja de relógios.</p><ul class="case-taglist"><li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>GSAP</li><li>Melhor Envio</li></ul></div>
+    <div class="case-links"><a class="text-link" href="https://amxwatch.com.br">Visitar loja</a></div></div>
+    <details class="case-details"><summary>Estudo de caso: AMXWatch</summary><div class="case-detail-grid"><section><h4>O contexto</h4><p>E-commerce completo para uma loja de relógios em fase de abertura, com necessidade de vender e enviar para todo o Brasil desde o primeiro dia.</p></section><section><h4>O que construí</h4><p>Catálogo, checkout, painel administrativo com produtos, pedidos e cupons, sistema de avaliações e favoritos, fluxos de consentimento exigidos pela LGPD e otimização de SEO técnico.</p></section><section><h4>Por que essa stack</h4><p>Supabase por dar PostgreSQL de verdade com autenticação embutida — diferente do BaLu 3D, aqui as consultas de catálogo e pedido pediam relação entre tabelas. GSAP para as animações de interface sem pesar o carregamento.</p></section><section><h4>O desafio</h4><p>Frete em tempo real: a API do Melhor Envio precisa responder dentro do checkout, sem travar a compra se demorar ou falhar. Foram quatro serviços externos conversando no mesmo fluxo.</p></section></div><p class="case-state"><strong>Situação:</strong> Em produção. A loja está em fase de abertura.</p></details>
+  </article>
+<article class="case" id="caso-inclub">
+    <div class="case-top"><div class="case-index mono">03</div>
+    <div class="case-thumb thumb-club" aria-hidden="true"><img src="assets/inclub-logo.png" alt="" loading="lazy" width="280" height="176"></div>
+    <div class="case-info"><p class="mono case-category">Produto em sociedade</p><h3>INCLUB</h3><p>Descoberta de eventos, listas VIP e reservas na vida noturna de São Paulo.</p><ul class="case-taglist"><li>Next.js</li><li>Supabase</li></ul></div>
+    <div class="case-links"><a class="text-link" href="https://inclubs.com.br/">Ver site</a></div></div>
+    <details class="case-details"><summary>Estudo de caso: INCLUB</summary><div class="case-detail-grid"><section><h4>O produto</h4><p>Projeto desenvolvido com meus sócios para conectar pessoas à vida noturna de São Paulo.</p></section><section><h4>Experiência</h4><p>A proposta reúne descoberta de eventos, listas VIP, reservas de camarotes e um sistema de comissão para promoters.</p></section></div></details>
+  </article>
+<article class="case" id="caso-goat">
+    <div class="case-top"><div class="case-index mono">04</div>
+    <div class="case-thumb" aria-hidden="true"><svg viewBox="0 0 280 176" aria-hidden="true"><path d="M33 123c38-73 57-73 94-11 30 51 72-75 119-62M33 131c38-66 61-75 99-11 34 54 72-79 114-58M33 138c38-59 65-77 104-11 37 57 70-83 109-53" fill="none" stroke="#ddd" stroke-width="2"/></svg></div>
+    <div class="case-info"><p class="mono case-category">Aplicativo Windows</p><h3>Goat Filter</h3><p>Ajuste de intensidade de cores com perfis por jogo e restauração das configurações ao sair.</p><ul class="case-taglist"><li>Windows</li><li>Perfis de cor</li></ul></div>
+    <div class="case-links"><a class="text-link" href="https://www.goatfilter.xyz/">Ver site</a><a class="text-link" href="https://github.com/Fidelisss07/GOAT-FILTER-">Código</a></div></div>
+    <details class="case-details"><summary>Estudo de caso: Goat Filter</summary><div class="case-detail-grid"><section><h4>O que construí</h4><p>Permite definir intensidade de cor por jogo e restaura as configurações originais quando você fecha o app.</p></section></div></details>
+  </article>
+<article class="case" id="caso-balu">
+    <div class="case-top"><div class="case-index mono">05</div>
+    <div class="case-thumb" aria-hidden="true"><img src="assets/balu3d-logo.webp" alt="" loading="lazy" width="280" height="176"></div>
+    <div class="case-info"><p class="mono case-category">Freelance</p><h3>BaLu 3D</h3><p>Loja de impressão 3D com checkout no PIX e cartão e painel de pedidos.</p><ul class="case-taglist"><li>Next.js</li><li>TypeScript</li><li>Firebase</li><li>Stripe</li><li>Cloudinary</li></ul></div>
+    <div class="case-links"><a class="text-link" href="https://balu3d.com.br">Visitar loja</a></div></div>
+    <details class="case-details"><summary>Estudo de caso: BaLu 3D</summary><div class="case-detail-grid"><section><h4>O contexto</h4><p>Primeiro projeto freelance pago: uma loja virtual de impressão 3D encomendada por uma cliente externa, construída do zero até o ar.</p></section><section><h4>O que construí</h4><p>Catálogo de produtos, checkout com dois meios de pagamento, painel administrativo para gerir produtos e pedidos, upload com otimização de imagens e disparo de e-mails de confirmação.</p></section><section><h4>Por que essa stack</h4><p>Firebase para não manter servidor próprio — Firestore, Auth e Storage num só lugar, adequado ao orçamento de um projeto pequeno. Stripe para cartão, Cloudinary para servir imagem leve, já que loja de produto vive de foto.</p></section><section><h4>O desafio</h4><p>Checkout duplo: PIX e cartão têm fluxos de confirmação diferentes. O cartão retorna na hora; o PIX depende de conciliação. Os dois precisam terminar no mesmo estado de pedido.</p></section></div><p class="case-state"><strong>Situação:</strong> Entregue e no ar. O catálogo nunca foi populado pela cliente e o projeto está sem manutenção ativa.</p></details>
+  </article>
+<article class="case" id="caso-acf">
+    <div class="case-top"><div class="case-index mono">06</div>
+    <div class="case-thumb" aria-hidden="true"><img src="assets/acf-scene.webp" alt="" loading="lazy" width="280" height="176"></div>
+    <div class="case-info"><p class="mono case-category">Redesign automotivo</p><h3>ACF Performance</h3><p>Site com catálogo filtrável e orçamento pelo WhatsApp.</p><ul class="case-taglist"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Python</li><li>Schema.org</li></ul></div>
+    <div class="case-links"><a class="text-link" href="https://acf-reebranding-sage.vercel.app">Ver site</a><a class="text-link" href="https://github.com/Fidelisss07/ACF-Reebranding">Código</a></div></div>
+    <details class="case-details"><summary>Estudo de caso: ACF Performance</summary><div class="case-detail-grid"><section><h4>O contexto</h4><p>Preparadora de motores em São Paulo que vende pacotes de performance, reprogramação de ECU e cursos. Três frentes de negócio muito diferentes tendo que caber no mesmo site sem virar confusão.</p></section><section><h4>O que construí</h4><p>Onze páginas, catálogo com filtros e formulário que monta a mensagem do WhatsApp sem guardar dado nenhum. SEO com títulos, descrições e dados estruturados de oficina e de curso, para os dois tipos de conteúdo aparecerem certo na busca.</p></section><section><h4>Por que essa stack</h4><p>Escrevi um gerador em Python que monta o HTML a partir dos templates. O que vai para o ar é estático puro: sem framework, sem dependência de JavaScript e sem build no servidor. Carrega rápido e não quebra porque uma biblioteca mudou.</p></section><section><h4>O desafio</h4><p>O catálogo vem do sistema que a oficina já usa. Em vez de consultar a API em tempo real, coletei uma vez e versionei o JSON — assim a página não fica refém de um serviço que não controlo, e cada atualização passa por revisão antes de ir ao ar.</p></section></div><p class="case-state"><strong>Situação:</strong> Prévia no ar com noindex. Ainda há conteúdo comercial a aprovar antes de publicar no domínio final.</p></details>
+  </article>
+<article class="case" id="caso-milecar">
+    <div class="case-top"><div class="case-index mono">07</div>
+    <div class="case-thumb" aria-hidden="true"><img src="assets/milecar-scene.webp" alt="" loading="lazy" width="280" height="176"></div>
+    <div class="case-info"><p class="mono case-category">Vitrine automotiva</p><h3>Milé Car Motors</h3><p>Vitrine digital de carros com foco na apresentação do estoque.</p><ul class="case-taglist"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>ES Modules</li></ul></div>
+    <div class="case-links"><a class="text-link" href="https://milecar.vercel.app">Ver site</a><a class="text-link" href="https://github.com/Fidelisss07/milecar">Código</a></div></div>
+    <details class="case-details"><summary>Estudo de caso: Milé Car Motors</summary><div class="case-detail-grid"><section><h4>O contexto</h4><p>Revenda de carros 0 km e seminovos em São Paulo. A direção de arte pedia preto com dourado e o carro como protagonista — o oposto do template genérico de concessionária.</p></section><section><h4>O que construí</h4><p>Home, estoque, 0 km, seminovos, venda seu carro, financiamento, sobre e contato. Busca e filtros no estoque, formulários validados e imagens em WebP para as fotos não pesarem, já que revenda vive de foto.</p></section><section><h4>Por que essa stack</h4><p>Módulos ES nativos, sem etapa de build: o que está no repositório é exatamente o que o navegador recebe. Roda em qualquer hospedagem estática, na raiz do domínio ou numa subpasta, e não exige que ninguém instale nada para dar manutenção.</p></section><section><h4>O desafio</h4><p>Os mockups traziam preços, anos e versões só para ilustrar. Mantive o layout fiel, mas isolei os dados numa camada separada, para que preço e estoque venham da fonte real em vez de ficarem escritos no HTML — informação comercial muda toda semana.</p></section></div><p class="case-state"><strong>Situação:</strong> Redesign no ar como prévia. O site oficial da Milé Car continua sendo o milecarmotors.com.br.</p></details>
+  </article>
+<article class="case" id="caso-tcar">
+    <div class="case-top"><div class="case-index mono">08</div>
+    <div class="case-thumb" aria-hidden="true"><img src="assets/tcar-logo.webp" alt="" loading="lazy" width="280" height="176"></div>
+    <div class="case-info"><p class="mono case-category">Redesign automotivo</p><h3>T-CAR Imports</h3><p>Redesign com catálogo e uma navegação clara por veículos.</p><ul class="case-taglist"><li>React</li><li>TypeScript</li><li>Vite</li><li>TanStack Query</li><li>Zod</li></ul></div>
+    <div class="case-links"><a class="text-link" href="https://tcar-rho.vercel.app">Ver site</a><a class="text-link" href="https://github.com/Fidelisss07/T-CAR">Código</a></div></div>
+    <details class="case-details"><summary>Estudo de caso: T-CAR Imports</summary><div class="case-detail-grid"><section><h4>O contexto</h4><p>Importadora de carros premium com site já em produção. Redesign completo, com a condição de que a versão nova conseguisse conversar com o back-end que já existe — refazer só a aparência não resolveria nada.</p></section><section><h4>O que construí</h4><p>Front-end em React com as rotas carregadas sob demanda, TanStack Query cuidando de cache, carregamento e erro, e validação com Zod usando o mesmo esquema no cliente e no servidor. Testes cobrindo filtros, formatação e validação.</p></section><section><h4>Por que essa stack</h4><p>CSS puro com tokens em vez de framework de interface, e as fontes servidas do próprio domínio. O visual é autoral e a página não carrega o peso de uma biblioteca de componentes que eu usaria em dez por cento.</p></section><section><h4>O desafio</h4><p>Descobrir como falar com a API existente sem ter acesso a ela. Li o JavaScript público do site atual até entender o contrato e escrevi um servidor local que o reproduz. O front roda hoje contra esse servidor e aponta para a API real trocando uma variável de ambiente.</p></section></div><p class="case-state"><strong>Situação:</strong> Front-end no ar. Os campos ainda precisam ser confirmados com o back-end, e a newsletter do rodapé depende de um endpoint que a API atual não tem.</p></details>
+  </article>
+<!-- PROJECTS:END -->
+      </div>
+    </section>
+    <section id="trajetoria" class="page-section career" aria-labelledby="career-title">
+      <header class="section-lead"><div><p class="mono eyebrow">02 / Trajetória</p><h2 id="career-title">Formação e experiência.</h2></div><a class="text-link" href="assets/curriculo_gustavo_fidelis_final.pdf">Ver currículo completo</a></header>
+      <div class="career-grid">
+        <figure class="portrait"><img src="assets/foto-gustavo.webp" alt="Gustavo Fidelis" width="800" height="1000" loading="lazy"><figcaption>Gustavo Fidelis <span>São Paulo, SP</span></figcaption></figure>
+        <div class="career-facts">
+          <article><span class="mono">2026 a 2030 · Em andamento</span><h3>Ciência da Computação</h3><p>FIAP. Graduação iniciada em agosto de 2026, com conclusão prevista para 2030.</p></article>
+          <article><span class="mono">2026 a 2027 · Aprendizagem</span><h3>Jovem aprendiz, Santillana Brasil</h3><p>Via Espro. Apoio rotinas de gestão, qualidade e atendimento.</p></article>
+          <article><span class="mono">2025 · Experiência técnica</span><h3>Técnico de informática, SNE Eventos</h3><p>Montagem e manutenção de computadores de alta performance para eventos.</p></article>
         </div>
-      </section>
-    </main>
-    <button class="lais-launcher" id="lais-launcher" aria-haspopup="dialog" aria-controls="lais-dialog" aria-expanded="false">
-      <span class="lais-mini-orb" aria-hidden="true"></span><span>Converse com a Laís<small>Assistente virtual · IA</small></span>
-    </button>
+      </div>
+      <details class="credentials">
+        <summary><span>Certificados</span><span class="mono"><!-- CERTIFICATE-COUNT -->11 CERTIFICADOS</span></summary>
+        <div class="credential-grid"><!-- CERTIFICATES:START --><section><h3>FIAP</h3><ul><li><a href="assets/cert-fiap-sustentabilidade.webp"><span>Formação Social e Sustentabilidade</span><small>FIAP · 80 HORAS · 2026</small></a></li><li><a href="assets/cert-talent-summit-itau.jpg"><span>Talk Itaú — Inteligência Artificial: construindo o futuro do mercado financeiro com GenAI</span><small>TALENT SUMMIT · FIAP · 1 HORA · 30/09/2026</small></a></li><li><a href="assets/cert-talent-summit-totvs.jpg"><span>Talk TOTVS — Agentes inteligentes: como IA está redesenhando a eficiência operacional</span><small>TALENT SUMMIT · FIAP · 1 HORA · 30/09/2026</small></a></li></ul></section><section><h3>DEV CLUB</h3><ul><li><a href="assets/cert-react.webp"><span>React</span><small>DEV CLUB · 2026</small></a></li><li><a href="assets/cert-node.webp"><span>Node.js</span><small>DEV CLUB · 2026</small></a></li><li><a href="assets/cert-typescript.webp"><span>TypeScript — Back-end</span><small>DEV CLUB · 2026</small></a></li><li><a href="assets/cert-js-async.webp"><span>JavaScript pt. VI — Async/Await</span><small>DEV CLUB · 2026</small></a></li><li><a href="assets/cert-css-grid.webp"><span>CSS — Display Grid</span><small>DEV CLUB · 2026</small></a></li><li><a href="assets/cert-javascript.webp"><span>JavaScript pt. V — A Nova Ordem de Dados</span><small>DEV CLUB · 2026</small></a></li><li><a href="assets/cert-css.webp"><span>CSS Intermediário</span><small>DEV CLUB · 2025</small></a></li><li><a href="assets/cert-git.webp"><span>Git &amp; GitHub</span><small>DEV CLUB · 2025</small></a></li></ul></section><!-- CERTIFICATES:END --></div>
+      </details>
+    </section>
+    <footer id="contato" class="page-section contact" aria-labelledby="contact-title">
+      <div><p class="mono eyebrow">03 / Contato</p><h2 id="contact-title">Vamos conversar.</h2><p>Disponível para estágio em desenvolvimento de software.</p></div>
+      <div class="contact-links"><a href="mailto:gufidelis116@gmail.com">E-mail</a><a href="https://www.linkedin.com/in/gustavo-fidelis-b17051387/">LinkedIn</a><a href="https://github.com/Fidelisss07">GitHub</a><a href="tel:+5511970684205">Telefone</a><button id="lais-launcher" type="button" aria-haspopup="dialog" aria-controls="lais-dialog" aria-expanded="false">Converse com a Laís</button></div>
+      <div class="footer-line"><span>Gustavo Fidelis</span><a href="#inicio">Voltar ao início</a></div>
+    </footer>
+  </main>
     <dialog id="lais-dialog" aria-labelledby="lais-title" data-state="idle">
       <header class="lais-top"><div><h2 id="lais-title">Laís.</h2><small>Um outro jeito de conhecer o Gustavo.</small></div><button class="lais-close" aria-label="Fechar conversa com a Laís">×</button></header>
       <div class="lais-stage"><div class="lais-orb" aria-hidden="true"></div><p id="lais-status" role="status">Em configuração</p><p id="lais-mode-help">Pode falar naturalmente e interromper quando precisar.</p></div>
@@ -583,11 +157,5 @@
         <div class="lais-source-links"><a href="assets/curriculo_gustavo_fidelis_final.pdf" target="_blank" rel="noopener">Currículo ↗</a><a href="https://github.com/Fidelisss07" target="_blank" rel="noopener">GitHub ↗</a><a href="mailto:gufidelis116@gmail.com">Falar com Gustavo ↗</a></div>
       </div>
     </dialog>
-    <dialog id="detail-dialog" aria-labelledby="dialog-title">
-      <button class="dialog-close" type="button" aria-label="Fechar detalhes">
-        ✕
-      </button>
-      <div id="dialog-content"></div>
-    </dialog>
-  </body>
+</body>
 </html>
