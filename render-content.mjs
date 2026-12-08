@@ -37,7 +37,7 @@ function project(p,i) {
     <details class="case-details"><summary>Estudo de caso: ${title}</summary><div class="case-detail-grid">${blocks}</div>${p.status?`<p class="case-state"><strong>Situação:</strong> ${esc(p.status)}</p>`:""}</details>
   </article>`;
 }
-const listed = ["debugarena","amx","inclub","goat","balu","acf","milecar","tcar"].map(id=>extras[id]??projects.find(p=>p.id===id));
+const listed = ["inclub","balu","acf","milecar","tcar"].map(id=>extras[id]??projects.find(p=>p.id===id));
 const cases=listed.map(project).join("\n");
 const credentials=["FIAP","DEV CLUB"].map(issuer=>{
   const group=certificates.filter(c=>c.meta.includes(issuer));
