@@ -63,7 +63,7 @@ window.portfolioContent = {
       id: "debugarena",
       name: "DebugArena",
       description:
-        "Plataforma para aprender programação investigando bugs: investigações de Front-end a DevOps, com pistas progressivas e correção conferida no servidor.",
+        "Plataforma para aprender programação investigando bugs: 24 casos de Front-end a DevOps, com pistas progressivas e correção conferida no servidor.",
       image: "debugarena-logo.webp",
       url: "https://debugarena-omega.vercel.app",
       repo: "https://github.com/Fidelisss07/DebugArena",
@@ -75,7 +75,7 @@ window.portfolioContent = {
         },
         {
           title: "O que construí",
-          text: "Investigações em dois níveis. Cada uma entrega o código, a evidência do erro e o que era esperado; quem investiga pode abrir pistas aos poucos antes de responder. A correção acontece no servidor — o gabarito nunca é enviado ao navegador, senão bastava abrir o DevTools para vencer.",
+          text: "24 investigações em dois níveis. Cada uma entrega o código, a evidência do erro e o que era esperado; quem investiga pode abrir pistas aos poucos antes de responder. A correção acontece no servidor — o gabarito nunca é enviado ao navegador, senão bastava abrir o DevTools para vencer.",
         },
         {
           title: "Por que essa stack",

@@ -9,7 +9,7 @@
     "lais:knowledge": "node scripts/sync-knowledge.mjs",
     "lais:configure": "node scripts/configure-lais.mjs",
     "test": "node --test tests/*.test.mjs",
-    "check": "node --check dist/portfolio.js && node --check render-content.mjs && node --check dist/content.js && node verify.mjs"
+    "check": "node --check dist/app.js && node --check dist/sculpture.js && node --check dist/content.js && node verify.mjs"
   },
   "dependencies": {
     "@elevenlabs/client": "1.25.0"

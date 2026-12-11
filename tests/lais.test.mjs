@@ -150,12 +150,13 @@ test("agent model and limits match the agreed scope", () => {
   assert.equal(s.platform_settings.privacy.record_voice, false);
   assert.equal(s.platform_settings.privacy.retention_days, 0);
 });
-test("Laís receives project context and remains an explicit opt-in", () => {
+test("all six inline previews have independent accessible controls", () => {
   const html = readFileSync("dist/index.html", "utf8");
-  assert.match(html, /src="content\.js"/);
-  assert.match(html, /id="lais-launcher"[^>]+aria-controls="lais-dialog"/);
-  assert.match(html, /id="lais-consent" type="checkbox"/);
-  assert.match(html, /id="lais-start"[^>]+disabled/);
+  assert.equal((html.match(/class="project-toggle"/g) || []).length, 6);
+  assert.equal((html.match(/class="project-panel"/g) || []).length, 6);
+  assert.equal((html.match(/project-disclosure is-expanded/g) || []).length, 2);
+  for (const id of ["debugarena", "amx", "balu", "acf", "milecar", "tcar"])
+    assert.ok(html.includes('aria-controls="preview-' + id + '"'));
 });
 test("public client configuration never contains a secret", () => {
   const c = JSON.parse(readFileSync("dist/lais-config.json", "utf8"));

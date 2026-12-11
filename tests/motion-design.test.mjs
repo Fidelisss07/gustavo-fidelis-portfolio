@@ -1,29 +1,31 @@
-import {readFileSync} from "node:fs";
-import { runInNewContext } from "node:vm";
-import assert from "node:assert/strict";
 import test from "node:test";
-const script=readFileSync("dist/portfolio.js","utf8");
-function harness(reduce=false) {
-  const listeners={}, events=new WeakMap();
-  const keys=["debugarena","amx","inclub"];
-  const motion={setAttribute(){}, addEventListener:(type,fn)=>listeners[type]=fn};
-  const scenes=keys.map((key,i)=>({dataset:{scene:key},hidden:i!==0,querySelector:()=>({textContent:key})}));
-  const screen={querySelectorAll:()=>scenes,querySelector:()=>null};
-  const picks=keys.map(key=>{
-    const h={dataset:{casePick:key}, attrs:{}, focus(){},setAttribute(k,v){this.attrs[k]=v;},removeAttribute(k){delete this.attrs[k];},
-      addEventListener(t,fn){const props=events.get(this)??{};props[t]=fn;events.set(this,props);}};
-    return h;
-  });
-  const status={textContent:""};
-  const document={body:{dataset:{}},querySelector:key=>({"#project-screen":screen,"#showcase-status":status,"#portfolio-motion":motion})[key],querySelectorAll:()=>picks};
-  runInNewContext(script,{document,window:{},matchMedia:()=>({matches:reduce,addEventListener(){}})});
-  return {motion,scenes,picks,status,document,click(i){events.get(picks[i]).click({preventDefault(){}});},pause(){listeners.click();}};
-}
-test("the showcase switches to the requested real project even without GSAP",()=>{
-  const a=harness();a.click(1);assert.deepEqual(a.scenes.map(s=>s.hidden),[true,false,true]);assert.equal(a.picks[1].attrs["aria-current"],"true");assert.equal(a.status.textContent,"amx em foco");
-  a.click(2);assert.deepEqual(a.scenes.map(s=>s.hidden),[true,true,false]);
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const html = readFileSync(new URL("../dist/index.html", import.meta.url), "utf8");
+const app = readFileSync(new URL("../dist/app.js", import.meta.url), "utf8");
+const sculpture = readFileSync(new URL("../dist/sculpture.js", import.meta.url), "utf8");
+const styles = readFileSync(new URL("../dist/style.css", import.meta.url), "utf8");
+
+test("the new three-stage method route is navigable and accessible", () => {
+  assert.match(html, /<section class="method section-shell" id="metodo"/);
+  assert.equal((html.match(/data-method-step="\d"/g) || []).length, 3);
+  assert.match(html, /aria-live="polite"[^>]*aria-atomic="true"/);
+  assert.match(app, /aria-pressed.*String\(active\)/);
+  assert.match(app, /methodDetail\.querySelector\("p"\)\.textContent = copy/);
 });
-test("motion can be paused and follows the system preference",()=>{
-  const a=harness();a.pause();assert.equal(a.document.body.dataset.motion,"off");
-  const b=harness(true);assert.equal(b.document.body.dataset.motion,"off");assert.equal(b.motion.disabled,true);
+
+test("the hero sculpture and reflected light follow the pointer across the hero", () => {
+  assert.match(sculpture, /hero\.addEventListener\("pointermove"/);
+  assert.match(sculpture, /currentX \* 0\.9/);
+  assert.match(sculpture, /currentY \* 0\.62/);
+  assert.match(sculpture, /pointerLightLocation/);
+  assert.match(sculpture, /model\[13\].*= Math\.sin/);
+});
+
+test("scroll progress and reduced-motion-aware visual refinements exist", () => {
+  assert.match(html, /class="page-progress"/);
+  assert.match(app, /pageProgress\.style\.transform =[\s\S]{0,35}"scaleX\(/);
+  assert.match(styles, /\.project-surface \{ transform: none !important; \}/);
+  assert.match(styles, /stroke-dasharray: 200%;[\s\S]*stroke-dashoffset: calc\(\(1 - var\(--route-progress\)\) \* 200%\)/);
 });

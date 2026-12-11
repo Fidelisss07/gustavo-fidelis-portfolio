@@ -1,20 +1,57 @@
 # Gustavo Fidelis — Portfólio
 
-Portfólio de desenvolvimento full stack em preto e branco. A abertura funciona como uma vitrine de três projetos; abaixo, o catálogo reúne oito projetos com links e estudos de caso, formação, experiência e onze certificados. A Laís continua disponível no contato, com entrada voluntária.
+Portfólio autoral, estático e responsivo, com escultura 3D procedural em WebGL, coreografia de entrada e efeitos ligados à rolagem. Interface em HTML, CSS e JavaScript nativo; a assistente Laís usa o SDK oficial ElevenLabs carregado sob demanda.
 
-## Rodar e verificar
+## Executar
 
 Requer Node.js 20 ou superior.
 
 ```sh
-npm ci
-npm run build
 npm run dev
 ```
 
-O site roda em http://127.0.0.1:4173. Execute `npm run check` e `npm test` para verificar conteúdo, acessibilidade dos controles e comportamento da vitrine. O teste não aciona ElevenLabs ou envia mensagens.
+Abra http://127.0.0.1:4173. A pasta `dist` contém a versão pré-compilada e pode ser servida por qualquer hospedagem estática. Para recompilar mudanças no código da Laís, execute `npm ci` e `npm run build`.
 
-- `dist/index.html`, `dist/portfolio.css` e `dist/portfolio.js` compõem a página estática e suas interações.
-- `dist/content.js` guarda os seis estudos de caso e os certificados originais. `render-content.mjs` monta o catálogo HTML e inclui INCLUB e Goat Filter.
-- A vitrine usa GSAP 3.13.0 local ([licença](https://gsap.com/standard-license/)); os controles e links continuam úteis sem animação. A página respeita movimento reduzido.
-- `src/lais.js` é a fonte do assistente. Consulte `lais/SETUP.md` e mantenha as credenciais no ambiente do servidor.
+## Conteúdo e estrutura
+
+- `dist/index.html`: página e conteúdo principal; os seis projetos e onze certificados já constam no HTML.
+- `dist/style.css`: identidade visual, layouts responsivos e preferências de movimento reduzido.
+- `dist/app.js`: estudos de caso, certificados, navegação, checkout demonstrativo e envio do formulário.
+- `dist/sculpture.js`: malha de nó toroidal, shaders de reflexo de estúdio e ciclo de renderização WebGL.
+- `dist/content.js`: projetos, decisões técnicas, situação de cada entrega e links de validação dos certificados.
+- `dist/assets`: foto, marcas, certificados e currículo originais.
+- `render-content.mjs`: gera a apresentação estática de projetos e certificados; execute `npm run build` após editar seus dados.
+- `source-assets/SOURCES.md`: procedência das imagens dos projetos.
+- `verify.mjs`: verifica conteúdo, âncoras e arquivos locais.
+
+As informações foram extraídas do repositório público `Fidelisss07/Portifolio` em 26/09/2026. A situação dos projetos é declarada conforme essa fonte, sem reclassificar prévias como entregas comerciais. O repositório original não foi alterado.
+
+`import-content.mjs` é um utilitário de migração que usa a cópia original em `../Portifolio`. Ele não é necessário para executar ou publicar este projeto.
+
+## Interações e acessibilidade
+
+Os seis projetos têm prévias independentes com controles +/−, estado anunciado e conteúdo recolhido fora da navegação por teclado. Os dois destaques começam abertos. Visitar o site e ler o estudo de caso são ações separadas. Sem JavaScript, todas as prévias permanecem disponíveis.
+
+O seletor “Tema” no cabeçalho oferece oito paletas. Azul mantém a escultura original; cada outra cor usa uma forma procedural própria, com transição de malha e preferência salva no navegador.
+
+A frase da abordagem é revelada linha por linha pela rolagem. O sistema orbital possui partículas em trajetórias elípticas, reflexo no núcleo e resposta ao ponteiro; para fora da tela, em aba oculta ou com movimento reduzido/pausado. Os estilos destas interações ficam em `dist/interactions.css`.
+
+Modais nativos com fechamento por Escape, contenção de foco e devolução de foco ao acionador. Navegação por âncoras, link para pular conteúdo, controles com rótulos e respeito a `prefers-reduced-motion`. Imagens têm dimensões reservadas e carregamento adiado quando fora da abertura.
+
+O objeto 3D responde ao ponteiro e à rolagem. A renderização é limitada a aproximadamente 30 quadros por segundo e a densidade de pixels a 1,5; para quando o objeto sai da tela, a aba fica oculta ou o movimento é pausado. Há fallback tipográfico quando WebGL não está disponível. O botão na abertura permite pausar os efeitos, e a preferência de movimento reduzido do dispositivo é respeitada automaticamente.
+
+As capas de DebugArena e AMXWatch usam imagens dos próprios projetos. A imagem da AMXWatch é entregue em WebP otimizado. A foto pessoal foi preservada e recebe tratamento monocromático apenas por CSS.
+
+O checkout é uma simulação local: quantidade limitada a 1–10, desconto PIX de 5% e valores calculados em centavos. Não recebe dados bancários nem processa pagamentos.
+
+O formulário preserva o endpoint Formspree do site original. Possui validação, limite de espera, retorno de sucesso e alternativa de contato por e-mail. Nenhuma mensagem real foi enviada durante a verificação.
+
+## Verificar
+
+A preparação da Laís está documentada em `lais/SETUP.md`. O agente permanece desativado até conectar a conta, a voz e a base aprovada. Execute `npm test` para os testes locais; nenhuma chamada paga é feita pelos testes.
+
+```sh
+npm run check
+```
+
+Fontes: Manrope e IBM Plex Mono, servidas pelo Google Fonts, com alternativas do sistema. A publicação em Sites permanece privada; a configuração está em `.openai/hosting.json`.
