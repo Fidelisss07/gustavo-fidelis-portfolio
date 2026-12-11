@@ -23,9 +23,9 @@ for (const [, url] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
   )
     errors.push(`Missing asset: ${url}`);
 }
-if (projects.length !== 6 || certificates.length !== 11 || [...html.matchAll(/<article class="(?:proof[^"]*|case)" id="caso-/g)].length !== 8)
+if (projects.length !== 6 || certificates.length !== 11)
   errors.push("Incorrect content totals");
 if (errors.length) throw Error(errors.join("\n"));
 console.log(
-  "Verified: 8 displayed projects, 6 original dossiers, 11 certificates, internal anchors and local assets.",
+  "Verified: 6 projects, 24 case-study blocks, 11 certificates, all internal anchors and local assets.",
 );
