@@ -535,3 +535,16 @@ html[data-skin] .inclub-tech span {
 html[data-skin] .method-heading h2 span {
   color: var(--g-dim);
 }
+
+/* o menu de temas nunca pode empurrar a pagina: em tela estreita
+   ele se ancora na janela, nao no cabecalho */
+@media (max-width: 860px) {
+  .look-menu {
+    position: fixed;
+    top: 74px;
+    right: 12px;
+    left: auto;
+    width: calc(100vw - 24px);
+    max-width: 340px;
+  }
+}

@@ -22,6 +22,7 @@ Abra http://127.0.0.1:4173. A pasta `dist` contém a versão pré-compilada e po
 - `dist/goat.js`: troca de tema, campo de LEDs em canvas 2D e o cristal em WebGL do tema Pixel.
 - `dist/looks.css` — Terminal, Blueprint, Brutalista e Fluido
 - `dist/looks.js` — as animações próprias do Terminal e do Blueprint
+- `dist/layouts.css` — a planta de cada tema (onde cada peça da página fica)
 - `dist/content.js`: projetos, decisões técnicas, situação de cada entrega e links de validação dos certificados.
 - `dist/assets`: foto, marcas, certificados e currículo originais.
 - `render-content.mjs`: gera a apresentação estática de projetos e certificados; execute `npm run build` após editar seus dados.
@@ -34,16 +35,16 @@ As informações foram extraídas do repositório público `Fidelisss07/Portifol
 
 ## Seis temas principais
 
-O cabeçalho tem dois controles. O botão **Temas** troca o portfólio inteiro; as bolinhas ao lado trocam a cor dentro do tema escolhido. Cada tema tem fundo, tipografia, superfície e **movimento próprios** — nenhum repete a técnica de animação do outro.
+O cabeçalho tem dois controles. O botão **Temas** troca o portfólio inteiro; as bolinhas ao lado trocam a cor dentro do tema escolhido. Cada tema tem **planta própria**: onde o nome fica, onde o objeto 3D fica, como os projetos e os certificados se organizam. Não é a mesma página com cores trocadas — `dist/layouts.css` monta a estrutura e `dist/looks.css` cuida da pele.
 
-| Tema | Fundo | Objeto do início | Movimento característico |
-| --- | --- | --- | --- |
-| **Claro** | gradiente estático | nó toroidal em WebGL | reflexo de estúdio seguindo o ponteiro |
-| **Pixel** | grade de LEDs em canvas 2D | cristal translúcido somado | LEDs acendendo e apagando, paralaxe em camadas |
-| **Terminal** | varredura de CRT e linhas de fósforo | cristal em arame | texto que se decodifica ao entrar na tela, cursor piscando |
-| **Blueprint** | grade de desenho técnico | arame fino | o objeto se desenha aresta por aresta, a grade desliza com o ponteiro |
-| **Brutalista** | papel, preto duro | silhueta chapada | tudo em `steps()`: a rotação trava, nada suaviza |
-| **Fluido** | manchas desfocadas girando | bolha que respira | deformação contínua dos vértices, sem grade e sem pisca |
+| Tema | Planta do início | Objeto 3D | Seções de dentro | Movimento |
+| --- | --- | --- | --- | --- |
+| **Claro** | texto à esquerda, objeto à direita | nó toroidal | grade de 3 colunas | reflexo de estúdio |
+| **Pixel** | mosaico modular com fios de grade | cristal somado, módulo próprio | 4 colunas densas, projetos em 2 | LEDs piscando, paralaxe |
+| **Terminal** | coluna única, sem nada à direita | arame pequeno acima do nome | tudo em lista de uma coluna | texto se decodifica, cursor |
+| **Blueprint** | espelhado: objeto à esquerda | arame fino, meia tela | malha contínua de quadros colados | traço que se desenha |
+| **Brutalista** | tipo sangrando a largura toda | silhueta pequena no canto | cartazes fora de eixo | `steps()`, nada suaviza |
+| **Fluido** | centralizado, empilhado no eixo | bolha acima do nome | feed com cartões deslocados | vértices respirando |
 
 O **Claro** é o tema original e continua intocado: ele é o que o visitante vê na primeira visita. Os cinco restantes compartilham as sete cores — Gelo, Roxo, Rosa, Ciano, Verde, Vermelho e Amarelo — e cada um abre na cor que melhor o apresenta (Terminal em verde, Blueprint em ciano, Brutalista em amarelo, Fluido em roxo). As bolinhas são navegáveis pelas setas do teclado; a cor que o visitante escolher passa a valer em todos os temas.
 

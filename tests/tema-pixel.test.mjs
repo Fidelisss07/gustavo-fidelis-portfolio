@@ -153,3 +153,47 @@ test("todo movimento novo respeita menos movimento e aba oculta", () => {
   // o laco do Blueprint tem teto de quadros
   assert.match(looksJs, /agora - ultimo < 1000 \/ 30/);
 });
+
+const plantas = readFileSync("dist/layouts.css", "utf8");
+
+test("cada tema monta a pagina com planta propria, nao so pele nova", () => {
+  const semClaro = ["pixel", "terminal", "blueprint", "brutal", "fluido"];
+  // todo tema alternativo remonta o inicio
+  for (const tema of semClaro)
+    assert.match(
+      plantas,
+      new RegExp(`html\\[data-look="${tema}"\\] \\.hero \\{`),
+      `${tema} nao remonta o inicio`,
+    );
+  // e nenhum monta igual ao outro: a grade do inicio tem que diferir
+  const grades = semClaro.map((tema) => {
+    const bloco = plantas.match(
+      new RegExp(`html\\[data-look="${tema}"\\] \\.hero \\{([^}]*)\\}`),
+    );
+    return bloco[1].replace(/\s+/g, " ").trim();
+  });
+  assert.equal(new Set(grades).size, grades.length, "dois temas tem a mesma grade de inicio");
+  // e cada um reposiciona o objeto 3D de um jeito
+  for (const tema of semClaro)
+    assert.match(
+      plantas,
+      new RegExp(`html\\[data-look="${tema}"\\] \\.sculpture-stage \\{`),
+      `${tema} deixa o objeto onde o original deixou`,
+    );
+});
+
+test("as secoes de dentro tambem mudam de arranjo", () => {
+  for (const tema of ["pixel", "terminal", "blueprint", "brutal", "fluido"]) {
+    assert.match(plantas, new RegExp(`html\\[data-look="${tema}"\\] \\.certificates \\{`), `certificados de ${tema}`);
+    assert.match(plantas, new RegExp(`html\\[data-look="${tema}"\\] \\.section-top`), `cabecalho de secao de ${tema}`);
+  }
+  // o traçado curvo do metodo some onde a planta nao e curva
+  assert.match(plantas, /html\[data-look="terminal"\] \.method-route svg/);
+  // e os deslocamentos da curva original nao sobram empilhando texto
+  assert.match(plantas, /html\[data-look="terminal"\] \.method-stop:nth-of-type\(1\)/);
+});
+
+test("nenhuma planta nova escapa para o tema Claro", () => {
+  const proprios = /^(#pixel-field|#ice-crystal|\.ice-dot|\.look-)/;
+  assert.deepEqual(selectoresSoltos(plantas, proprios), [], "seletores soltos em layouts.css");
+});

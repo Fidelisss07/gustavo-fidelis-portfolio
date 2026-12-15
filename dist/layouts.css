@@ -1,0 +1,715 @@
+/* ============================================================
+   PLANTA DE CADA TEMA
+
+   looks.css cuida da pele (cor, fonte, textura). Aqui mora a
+   ESTRUTURA: onde cada peca da pagina fica. Dois temas podem ate
+   usar a mesma fonte, mas nenhum monta a pagina do mesmo jeito.
+
+   O tema Claro nao aparece neste arquivo: ele e o original e nao
+   se mexe. Tudo aqui depende de html[data-look="..."].
+
+   O inicio original e assimetrico: texto a 58% na esquerda,
+   objeto 3D a 66% na direita, rodape em barra. Cada tema abaixo
+   desmonta isso de um jeito diferente.
+   ============================================================ */
+
+/* ---------- base: tira o posicionamento absoluto do original ----------
+   so para os temas que remontam o inicio em grade                      */
+html[data-look="pixel"] .sculpture-stage,
+html[data-look="terminal"] .sculpture-stage,
+html[data-look="blueprint"] .sculpture-stage,
+html[data-look="fluido"] .sculpture-stage {
+  position: relative;
+  inset: auto;
+  width: auto;
+  height: auto;
+}
+html[data-look="pixel"] .hero-content,
+html[data-look="terminal"] .hero-content,
+html[data-look="blueprint"] .hero-content,
+html[data-look="brutal"] .hero-content,
+html[data-look="fluido"] .hero-content {
+  width: auto;
+  padding: 0;
+}
+/* o halo oval do original so faz sentido no lugar original */
+html[data-look] .sculpture-stage::after {
+  display: none;
+}
+
+/* ============================================================
+   PIXEL — o objeto toma a tela e o nome se apoia nele
+   O oposto do Claro: la o objeto acompanha o texto, aqui o texto
+   entra por cima de um objeto que ocupa tudo.
+   ============================================================ */
+html[data-look="pixel"] .hero {
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  grid-template-rows: auto 1fr auto;
+  padding: 116px 0 88px;
+}
+/* display:contents dissolve o invólucro: as três peças do texto
+   viram células da grade do inicio, cada uma no seu modulo */
+html[data-look="pixel"] .hero-content {
+  display: contents;
+}
+html[data-look="pixel"] .hero-intro {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+  padding: 0 7% 18px;
+  border-bottom: 1px solid var(--g-line);
+}
+html[data-look="pixel"] h1 {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: center;
+  padding: 0 0 0 7%;
+  position: relative;
+  z-index: 2;
+}
+html[data-look="pixel"] .hero-description {
+  grid-column: 1;
+  grid-row: 3;
+  margin: 0;
+  padding: 26px 7% 0;
+  border-top: 1px solid var(--g-line);
+  position: relative;
+  z-index: 2;
+}
+html[data-look="pixel"] .sculpture-stage {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  width: 100%;
+  height: 100%;
+  border-left: 1px solid var(--g-line);
+}
+html[data-look="pixel"] .object-label {
+  bottom: auto;
+  top: 22px;
+  right: auto;
+  left: 24px;
+}
+
+/* ============================================================
+   TERMINAL — uma coluna so, como uma sessao de shell
+   Nada na direita. O texto corre numa medida de leitura, o objeto
+   vira um bloco pequeno acima do nome e o rodape vira barra de
+   status colada no pe da tela.
+   ============================================================ */
+html[data-look="terminal"] .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 78ch);
+  align-content: center;
+  justify-content: start;
+  gap: 28px;
+  padding: 120px 7% 70px;
+}
+html[data-look="terminal"] .sculpture-stage {
+  width: 230px;
+  height: 230px;
+  margin-left: -16px;
+}
+html[data-look="terminal"] .object-label {
+  position: static;
+  display: block;
+  margin-top: 6px;
+}
+html[data-look="terminal"] h1 {
+  letter-spacing: 0;
+}
+html[data-look="terminal"] .hero-description {
+  margin-top: 18px;
+}
+/* barra de status: largura inteira, colada embaixo, como num tmux */
+html[data-look="terminal"] .hero-bottom {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 9px 7%;
+  background: color-mix(in srgb, var(--g-accent) 17%, #04090b);
+  border-top: 1px solid color-mix(in srgb, var(--g-accent) 32%, transparent);
+}
+/* a navegacao vira linha de comando */
+html[data-look="terminal"] .signature::after {
+  content: "~$";
+  margin-left: 10px;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--g-accent);
+}
+html[data-look="terminal"] .navigation nav {
+  gap: 0;
+}
+html[data-look="terminal"] .navigation nav a + a::before {
+  content: "/";
+  margin: 0 14px;
+  color: color-mix(in srgb, var(--g-accent) 45%, transparent);
+}
+
+/* ============================================================
+   BLUEPRINT — prancha tecnica: objeto a ESQUERDA, texto a direita
+   Espelho do Claro, e com um selo de prancha no canto em vez de
+   rodape espalhado.
+   ============================================================ */
+html[data-look="blueprint"] .hero {
+  display: grid;
+  grid-template-columns: 1.02fr 0.98fr;
+  align-items: center;
+  gap: 4%;
+  padding: 118px 5.5% 128px;
+}
+html[data-look="blueprint"] .sculpture-stage {
+  width: 100%;
+  height: min(72vh, 680px);
+}
+html[data-look="blueprint"] .object-label {
+  bottom: 2%;
+  right: auto;
+  left: 4%;
+}
+html[data-look="blueprint"] .hero-intro {
+  margin-bottom: 22px;
+}
+/* selo de prancha: caixa com campos, como todo desenho tecnico tem */
+html[data-look="blueprint"] .hero-bottom {
+  left: auto;
+  right: 5.5%;
+  bottom: 34px;
+  width: min(430px, 44vw);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 1px solid var(--g-glass-line);
+  background: color-mix(in srgb, #050f19 86%, transparent);
+}
+html[data-look="blueprint"] .hero-bottom > * {
+  padding: 9px 11px;
+  border-right: 1px solid var(--g-glass-line);
+}
+html[data-look="blueprint"] .hero-bottom > *:last-child {
+  border-right: 0;
+}
+html[data-look="blueprint"] .scroll-track {
+  display: none;
+}
+/* a navegacao vira indice de referencias numeradas */
+html[data-look="blueprint"] .navigation nav {
+  counter-reset: ref;
+  gap: 26px;
+}
+html[data-look="blueprint"] .navigation nav a::before {
+  counter-increment: ref;
+  content: counter(ref, decimal-leading-zero) " ";
+  margin-right: 7px;
+  color: var(--g-accent);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+html[data-look="blueprint"] .navigation {
+  border-bottom: 1px solid var(--g-line);
+}
+
+/* ============================================================
+   BRUTALISTA — o nome e a pagina
+   O tipo sangra as bordas, o objeto encolhe para um canto e o
+   texto de apoio entra numa caixa deslocada por cima.
+   ============================================================ */
+html[data-look="brutal"] .hero {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: end;
+  overflow: hidden;
+}
+html[data-look="brutal"] .hero-content {
+  grid-row: 1;
+  align-self: end;
+  padding: 150px 0 0;
+  max-width: none;
+}
+html[data-look="brutal"] h1 {
+  font-size: 19.5vw;
+  line-height: 0.82;
+  letter-spacing: -0.03em;
+  padding: 0 2.4vw;
+  margin-left: -0.05em;
+}
+html[data-look="brutal"] .hero-intro {
+  padding: 0 2.6vw;
+  margin-bottom: 18px;
+}
+/* a caixa de apoio nao se alinha com o tipo: ela se impoe por cima */
+html[data-look="brutal"] .hero-description {
+  margin: -22px 0 0 2.6vw;
+  width: fit-content;
+  max-width: min(420px, 70vw);
+  padding: 20px 24px;
+  background: #ffffff;
+  border: 3px solid #0b0b0b;
+  box-shadow: 9px 9px 0 #0b0b0b;
+  gap: 16px;
+}
+html[data-look="brutal"] .sculpture-stage {
+  width: 27%;
+  height: 40%;
+  right: 3%;
+  top: 11%;
+}
+html[data-look="brutal"] .object-label {
+  bottom: -22px;
+  right: 0;
+}
+/* o rodape vira tarja preta de ponta a ponta */
+html[data-look="brutal"] .hero-bottom {
+  position: relative;
+  grid-row: 2;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  padding: 13px 2.6vw;
+  background: #0b0b0b;
+  color: #f0ece2;
+  border-top: 3px solid #0b0b0b;
+}
+html[data-look="brutal"] .hero-bottom,
+html[data-look="brutal"] .hero-bottom a,
+html[data-look="brutal"] .hero-bottom span,
+html[data-look="brutal"] .hero-bottom #local-time {
+  color: #f0ece2;
+}
+html[data-look="brutal"] .scroll-track {
+  background: #f0ece2;
+}
+/* a navegacao vira tarja fixa, nao barra flutuante */
+html[data-look="brutal"] .navigation {
+  position: fixed;
+  background: #f0ece2;
+  border-bottom: 3px solid #0b0b0b;
+  height: 72px;
+}
+html[data-look="brutal"] .navigation nav a {
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* ============================================================
+   FLUIDO — simetria total
+   O unico tema centralizado: objeto grande no centro, texto por
+   cima dele, tudo no eixo. O oposto exato do Claro.
+   ============================================================ */
+html[data-look="fluido"] .hero {
+  display: grid;
+  grid-template-rows: auto auto;
+  justify-items: center;
+  align-content: center;
+  gap: 10px;
+  padding: 104px 6% 96px;
+}
+/* a bolha fica ACIMA do texto, nao atras: no centro, sobreposta,
+   nada se le */
+html[data-look="fluido"] .sculpture-stage {
+  width: min(430px, 46vw);
+  height: min(33vh, 310px);
+}
+html[data-look="fluido"] .hero-content {
+  text-align: center;
+  max-width: 840px;
+}
+html[data-look="fluido"] .hero-intro {
+  justify-content: center;
+}
+html[data-look="fluido"] .hero-description {
+  align-items: center;
+  margin-top: 26px;
+}
+html[data-look="fluido"] .object-label {
+  bottom: -4px;
+  right: 50%;
+  transform: translateX(50%);
+}
+html[data-look="fluido"] h1 {
+  font-size: clamp(62px, 8.6vw, 132px);
+}
+html[data-look="fluido"] .hero-description {
+  margin-top: 20px;
+}
+html[data-look="fluido"] .hero-bottom {
+  justify-content: center;
+  gap: 42px;
+}
+/* a navegacao flutua no meio, arredondada, nao encostada no topo */
+html[data-look="fluido"] .navigation {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  right: auto;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  transform: translateX(-50%);
+  height: 60px;
+  padding: 0 22px;
+  gap: 22px;
+  border-radius: 40px;
+  background: rgba(22, 16, 40, 0.5);
+  backdrop-filter: blur(24px) saturate(1.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ============================================================
+   AS SEÇÕES DE DENTRO
+   O mesmo conteudo, montado de seis jeitos. Os cabecalhos das
+   secoes, a lista de projetos, os certificados e o metodo mudam
+   de arranjo junto com o inicio — senao o tema seria so uma pele
+   nova no mesmo site.
+   ============================================================ */
+html[data-look] .certificate-group-heading {
+  grid-column: 1 / -1;
+}
+
+/* ---------- PIXEL: mosaico denso, tudo em modulos ---------- */
+html[data-look="pixel"] .section-top {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: end;
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--g-line);
+}
+html[data-look="pixel"] .certificates {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+html[data-look="pixel"] .certificate {
+  padding: 16px;
+  min-height: 108px;
+}
+html[data-look="pixel"] .project-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px;
+}
+html[data-look="pixel"] .project-list .feature-project {
+  margin-bottom: 0;
+}
+html[data-look="pixel"] .method-route {
+  gap: 1px;
+  background: var(--g-line);
+}
+html[data-look="pixel"] .method-stop {
+  justify-self: stretch;
+  background: var(--g-bg);
+  padding: 26px 22px;
+}
+
+/* ---------- TERMINAL: tudo vira lista, nada vira grade ---------- */
+html[data-look="terminal"] .section-top {
+  display: block;
+}
+html[data-look="terminal"] .section-top > p {
+  margin-top: 16px;
+  max-width: 70ch;
+}
+/* certificados como saida de comando: uma linha por item */
+html[data-look="terminal"] .certificates {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+html[data-look="terminal"] .certificate {
+  min-height: 0;
+  padding: 11px 6px;
+  border-width: 0 0 1px;
+  align-items: center;
+  gap: 22px;
+}
+/* o cartao de certificado nasce em coluna, com miniatura de 130px:
+   como linha de log ele precisa deitar inteiro */
+html[data-look="terminal"] .certificate.credential-card {
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+}
+html[data-look="terminal"] .credential-document {
+  width: 78px;
+  flex: 0 0 78px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 0;
+}
+html[data-look="terminal"] .credential-document::before {
+  display: none;
+}
+html[data-look="terminal"] .credential-document img {
+  height: 42px;
+}
+html[data-look="terminal"] .credential-index {
+  display: none;
+}
+html[data-look="terminal"] .credential-copy {
+  flex: 1;
+  min-width: 0;
+}
+html[data-look="terminal"] .certificate.credential-card small {
+  margin-top: 2px;
+}
+html[data-look="terminal"] .credential-footer {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+/* o metodo deixa de ser rota curva e vira lista numerada */
+html[data-look="terminal"] .method-route {
+  grid-template-columns: 1fr;
+  min-height: 0;
+  gap: 0;
+}
+html[data-look="terminal"] .method-route svg {
+  display: none;
+}
+html[data-look="terminal"] .method-stop {
+  justify-self: stretch;
+  padding: 15px 6px;
+  border-bottom: 1px solid var(--g-line);
+}
+/* cada projeto vira uma entrada de log */
+html[data-look="terminal"] .project-row::before {
+  content: ">";
+  margin-right: 12px;
+  color: var(--g-accent);
+}
+html[data-look="terminal"] .project-row {
+  border-top: 1px solid var(--g-line);
+  padding-top: 16px;
+}
+html[data-look="terminal"] .project-surface img {
+  max-height: 420px;
+  object-fit: cover;
+}
+
+/* ---------- BLUEPRINT: malha continua, como folha de prancha ---------- */
+html[data-look="blueprint"] .section-top {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--g-line);
+}
+html[data-look="blueprint"] .certificates {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+  border: 1px solid var(--g-glass-line);
+}
+/* sem vao entre os quadros: as bordas se encostam e viram malha */
+html[data-look="blueprint"] .certificate {
+  border-width: 0 1px 1px 0;
+  border-radius: 0;
+}
+html[data-look="blueprint"] .certificate:nth-child(even) {
+  border-right-width: 0;
+}
+html[data-look="blueprint"] .project-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--g-line);
+}
+html[data-look="blueprint"] .project-list .feature-project {
+  margin-bottom: 0;
+  padding: 22px;
+  border-right: 1px solid var(--g-line);
+  border-bottom: 1px solid var(--g-line);
+}
+html[data-look="blueprint"] .project-list .feature-project:nth-child(even) {
+  border-right: 0;
+}
+html[data-look="blueprint"] .method-stop {
+  justify-self: stretch;
+  padding: 20px;
+  border: 1px solid var(--g-glass-line);
+  margin: 0 8px;
+}
+
+/* ---------- BRUTALISTA: cartazes empilhados, nada alinhado ---------- */
+html[data-look="brutal"] .section-top {
+  display: block;
+  margin-bottom: 42px;
+}
+html[data-look="brutal"] .section-top > p {
+  margin-top: 20px;
+  max-width: 52ch;
+}
+html[data-look="brutal"] .certificates {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px 26px;
+}
+/* cada cartaz entra fora do eixo do anterior */
+html[data-look="brutal"] .certificate:nth-child(3n) {
+  transform: translateY(16px);
+}
+html[data-look="brutal"] .project-list .feature-project:nth-of-type(even) {
+  margin-left: 7%;
+}
+html[data-look="brutal"] .project-list .feature-project:nth-of-type(odd) {
+  margin-right: 7%;
+}
+html[data-look="brutal"] .project-list .feature-project {
+  margin-bottom: 56px;
+}
+/* a rota curva nao combina com papel e tinta: some */
+html[data-look="brutal"] .method-route svg {
+  display: none;
+}
+html[data-look="brutal"] .method-route {
+  gap: 22px;
+  align-items: start;
+}
+html[data-look="brutal"] .method-stop {
+  justify-self: stretch;
+  padding: 24px;
+}
+html[data-look="brutal"] .method-stop:nth-of-type(2) {
+  transform: translateY(26px);
+}
+
+/* ---------- FLUIDO: feed solto, nada em linha reta ---------- */
+html[data-look="fluido"] .section-top {
+  display: block;
+  text-align: center;
+  margin-bottom: 56px;
+}
+html[data-look="fluido"] .section-top > p {
+  margin: 18px auto 0;
+  max-width: 56ch;
+}
+html[data-look="fluido"] .certificates {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+html[data-look="fluido"] .certificate:nth-child(even) {
+  transform: translateY(30px);
+}
+html[data-look="fluido"] .project-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+html[data-look="fluido"] .project-list .feature-project {
+  margin-bottom: 0;
+}
+html[data-look="fluido"] .project-list .feature-project:nth-child(even) {
+  margin-top: 46px;
+}
+html[data-look="fluido"] .method-stop:nth-of-type(2) {
+  transform: translateY(-22px);
+}
+
+/* ---------- em tela estreita nenhuma dessas grades sobrevive ---------- */
+@media (max-width: 860px) {
+  html[data-look] .certificates,
+  html[data-look] .project-list,
+  html[data-look] .method-route {
+    grid-template-columns: 1fr !important;
+  }
+  html[data-look] .project-list .feature-project,
+  html[data-look] .certificate,
+  html[data-look] .method-stop {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    transform: none !important;
+  }
+  html[data-look="pixel"] .hero,
+  html[data-look="blueprint"] .hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+  }
+  html[data-look="pixel"] .sculpture-stage,
+  html[data-look="blueprint"] .sculpture-stage {
+    grid-column: 1;
+    grid-row: 2;
+    border-left: 0;
+    height: 46vh;
+  }
+  html[data-look="pixel"] h1 {
+    grid-row: 1;
+    padding-top: 30px;
+  }
+  html[data-look="pixel"] .hero-intro,
+  html[data-look="pixel"] .hero-description {
+    grid-row: auto;
+  }
+  html[data-look="blueprint"] .hero-bottom {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: auto;
+  }
+  html[data-look="fluido"] .navigation {
+    width: calc(100vw - 24px);
+    justify-content: space-between;
+  }
+  /* 78ch em monoespacada nao cabe em 375px: a coluna passa a ser
+     a largura da tela */
+  html[data-look="terminal"] .hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 150px 6% 70px;
+  }
+  /* o prompt e as barras engordam o cabecalho e empurram o menu
+     para fora da tela: em telefone eles saem */
+  html[data-look="terminal"] .signature::after {
+    display: none;
+  }
+  html[data-look="terminal"] .navigation nav a + a::before {
+    margin: 0 7px;
+  }
+  html[data-look="terminal"] .certificate.credential-card {
+    gap: 14px;
+  }
+  html[data-look="terminal"] .credential-footer {
+    display: none;
+  }
+  /* a caixa de apoio deixa de pisar no nome */
+  html[data-look="brutal"] .hero-description {
+    margin: 22px 0 0 2.6vw;
+    box-shadow: 6px 6px 0 #0b0b0b;
+  }
+  html[data-look="brutal"] h1 {
+    font-size: 17vw;
+  }
+  html[data-look="brutal"] .sculpture-stage {
+    width: 42%;
+    height: 26%;
+  }
+}
+
+/* ---------- os tres passos do metodo ----------
+   No original eles sobem e descem para acompanhar a curva do
+   traçado. Onde o traçado nao existe mais (lista vertical, malha,
+   mosaico) esses deslocamentos so empilham texto por cima de
+   texto: cada tema redefine os seus.                             */
+html[data-look="terminal"] .method-stop:nth-of-type(1),
+html[data-look="terminal"] .method-stop:nth-of-type(2),
+html[data-look="terminal"] .method-stop:nth-of-type(3),
+html[data-look="pixel"] .method-stop:nth-of-type(1),
+html[data-look="pixel"] .method-stop:nth-of-type(2),
+html[data-look="pixel"] .method-stop:nth-of-type(3),
+html[data-look="blueprint"] .method-stop:nth-of-type(1),
+html[data-look="blueprint"] .method-stop:nth-of-type(2),
+html[data-look="blueprint"] .method-stop:nth-of-type(3),
+html[data-look="brutal"] .method-stop:nth-of-type(1),
+html[data-look="brutal"] .method-stop:nth-of-type(3),
+html[data-look="fluido"] .method-stop:nth-of-type(1),
+html[data-look="fluido"] .method-stop:nth-of-type(3) {
+  transform: none;
+}
+/* o Pixel e o Blueprint tambem perdem a curva: a malha e reta */
+html[data-look="pixel"] .method-route svg,
+html[data-look="blueprint"] .method-route svg {
+  display: none;
+}
+html[data-look="terminal"] .method-route,
+html[data-look="brutal"] .method-route,
+html[data-look="fluido"] .method-route {
+  min-height: 0;
+}
