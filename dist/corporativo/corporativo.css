@@ -1,0 +1,557 @@
+/* ============================================================
+   PORTFOLIO CORPORATIVO
+   O registro de consultoria e software de empresa: sobrio, denso,
+   escaneavel. Nao ha efeito, nao ha objeto 3D, nao ha painel que
+   troca. Ha um documento longo, organizado em tabelas, do jeito
+   que um gestor le antes de uma reuniao.
+
+   Decisao de projeto deste tema: funciona inteiro SEM JavaScript.
+   Os estudos de caso abrem com <details>, as tabelas sao tabelas.
+   Robustez e o argumento do registro — e ele tambem imprime.
+   ============================================================ */
+
+:root {
+  --papel: #ffffff;
+  --nevoa: #f3f6f8;
+  --tinta: #0f1419;
+  --petroleo: #0b3a4a;
+  --cinza: #596670;
+  --linha: #dbe1e6;
+  --sinal: #146b63;
+  --atencao: #8a5a00;
+  --corpo: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font: 400 16px/1.65 var(--corpo);
+  -webkit-font-smoothing: antialiased;
+}
+
+.limite {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* ---------- topo ---------- */
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--petroleo);
+  color: #fff;
+}
+.topo .limite {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  height: 58px;
+}
+.logo {
+  font: 600 16px/1 var(--corpo);
+  letter-spacing: -0.01em;
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.logo span {
+  color: #7fd4c8;
+}
+.topo nav {
+  display: flex;
+  gap: 24px;
+  flex: 1;
+  flex-wrap: wrap;
+}
+.topo nav a {
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: none;
+  font-size: 14px;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+}
+.topo nav a:hover,
+.topo nav a:focus-visible {
+  color: #fff;
+  border-bottom-color: #7fd4c8;
+}
+.topo .sair {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.topo .sair:hover {
+  color: #fff;
+}
+
+/* ---------- abertura ---------- */
+.abertura {
+  border-bottom: 1px solid var(--linha);
+  padding: 62px 0 0;
+}
+.abertura p.papel {
+  margin: 0 0 10px;
+  font: 500 12px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sinal);
+}
+.abertura h1 {
+  margin: 0 0 14px;
+  font: 600 clamp(34px, 4.6vw, 54px) / 1.08 var(--corpo);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  max-width: 17ch;
+}
+.abertura .posicao {
+  margin: 0 0 34px;
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--cinza);
+  max-width: 56ch;
+}
+
+/* os numeros sao contagens reais, nao metrica inventada */
+.numeros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+  border-top: 1px solid var(--linha);
+}
+.numeros div {
+  padding: 22px 24px 26px;
+  border-right: 1px solid var(--linha);
+}
+.numeros div:last-child {
+  border-right: 0;
+}
+.numeros b {
+  display: block;
+  font: 600 34px/1 var(--mono);
+  letter-spacing: -0.02em;
+  color: var(--petroleo);
+  font-variant-numeric: tabular-nums;
+}
+.numeros span {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--cinza);
+}
+
+/* ---------- secoes ---------- */
+section {
+  padding: 58px 0;
+  border-bottom: 1px solid var(--linha);
+}
+section:last-of-type {
+  border-bottom: 0;
+}
+.rotulo {
+  margin: 0 0 6px;
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sinal);
+}
+h2 {
+  margin: 0 0 10px;
+  font: 600 clamp(24px, 2.8vw, 32px) / 1.2 var(--corpo);
+  letter-spacing: -0.02em;
+}
+.intro {
+  margin: 0 0 32px;
+  max-width: 62ch;
+  color: var(--cinza);
+  font-size: 17px;
+}
+
+/* ---------- tabelas: o formato que define este tema ---------- */
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.tabela caption {
+  text-align: left;
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cinza);
+  padding: 0 0 10px;
+}
+.tabela th,
+.tabela td {
+  text-align: left;
+  padding: 13px 16px 13px 0;
+  border-bottom: 1px solid var(--linha);
+  vertical-align: top;
+}
+.tabela thead th {
+  font: 500 11px/1.4 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cinza);
+  border-bottom: 2px solid var(--petroleo);
+  padding-bottom: 10px;
+  white-space: nowrap;
+}
+.tabela tbody tr:hover {
+  background: var(--nevoa);
+}
+.tabela td:last-child,
+.tabela th:last-child {
+  padding-right: 0;
+}
+.tabela .nome {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.tabela .tec {
+  font: 400 13px/1.5 var(--mono);
+  color: var(--cinza);
+}
+.tabela .num {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--cinza);
+  font-size: 13px;
+}
+
+/* estado: a cor acompanha, mas quem informa e a palavra */
+.estado {
+  display: inline-block;
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 9px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+.estado-entregue {
+  color: var(--sinal);
+}
+.estado-producao {
+  color: var(--petroleo);
+}
+.estado-andamento {
+  color: var(--atencao);
+}
+
+/* ---------- estudo de caso que abre sem script ---------- */
+.caso {
+  border-bottom: 1px solid var(--linha);
+}
+.caso > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 18px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: baseline;
+}
+.caso > summary::-webkit-details-marker {
+  display: none;
+}
+.caso > summary:hover .titulo-caso,
+.caso[open] > summary .titulo-caso {
+  color: var(--petroleo);
+}
+.caso > summary:focus-visible {
+  outline: 2px solid var(--petroleo);
+  outline-offset: 3px;
+}
+.titulo-caso {
+  font: 600 20px/1.3 var(--corpo);
+  letter-spacing: -0.015em;
+}
+.caso .resumo-caso {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+  color: var(--cinza);
+  font-weight: 400;
+}
+.caso .abrir {
+  font: 500 12px/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sinal);
+  white-space: nowrap;
+}
+.caso[open] .abrir::after {
+  content: " −";
+}
+.caso:not([open]) .abrir::after {
+  content: " +";
+}
+.corpo-caso {
+  padding: 4px 0 30px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 34px;
+  align-items: start;
+}
+.corpo-caso h4 {
+  margin: 0 0 4px;
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sinal);
+}
+.corpo-caso .bloco {
+  margin: 0 0 18px;
+}
+.corpo-caso .bloco p {
+  margin: 0;
+}
+.caso-lado {
+  background: var(--nevoa);
+  padding: 20px;
+  font-size: 14px;
+}
+.caso-lado dt {
+  font: 500 10px/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cinza);
+  margin-top: 14px;
+}
+.caso-lado dt:first-child {
+  margin-top: 0;
+}
+.caso-lado dd {
+  margin: 4px 0 0;
+}
+.caso-lado img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 16px;
+  border: 1px solid var(--linha);
+}
+
+/* ---------- metodologia ---------- */
+.fases {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0;
+  border-top: 2px solid var(--petroleo);
+}
+.fases article {
+  padding: 24px 26px 28px 0;
+  border-right: 1px solid var(--linha);
+  padding-right: 26px;
+}
+.fases article:last-child {
+  border-right: 0;
+}
+.fases b {
+  display: block;
+  font: 600 13px/1 var(--mono);
+  color: var(--sinal);
+  margin-bottom: 10px;
+}
+.fases h3 {
+  margin: 0 0 7px;
+  font: 600 18px/1.25 var(--corpo);
+  letter-spacing: -0.015em;
+}
+.fases p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--cinza);
+}
+
+/* ---------- contato ---------- */
+.contato {
+  background: var(--petroleo);
+  color: #fff;
+  border-bottom: 0;
+}
+.contato h2,
+.contato .rotulo {
+  color: #fff;
+}
+.contato .rotulo {
+  color: #7fd4c8;
+}
+.contato .intro {
+  color: rgba(255, 255, 255, 0.78);
+}
+.canais {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+.canais div {
+  padding: 20px 24px 22px 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+}
+.canais div:last-child {
+  border-right: 0;
+}
+.canais dt {
+  font: 500 10px/1 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0 0 6px;
+}
+.canais dd {
+  margin: 0;
+}
+.canais a {
+  color: #fff;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(127, 212, 200, 0.6);
+  font-size: 15px;
+  overflow-wrap: break-word;
+}
+.canais a:hover {
+  border-bottom-color: #fff;
+}
+
+.rodape {
+  padding: 22px 0 30px;
+  font-size: 13px;
+  color: var(--cinza);
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.rodape a {
+  color: var(--cinza);
+}
+
+a.acao {
+  display: inline-block;
+  margin-top: 8px;
+  font: 500 13px/1 var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--sinal);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 3px;
+}
+a.acao:hover {
+  color: var(--petroleo);
+}
+
+/* ---------- telas estreitas: tabela vira ficha ---------- */
+@media (max-width: 820px) {
+  .limite {
+    padding: 0 18px;
+  }
+  .topo .limite {
+    height: auto;
+    padding-block: 10px;
+    gap: 10px 14px;
+    flex-wrap: wrap;
+  }
+  .topo nav {
+    gap: 16px;
+    order: 3;
+    flex-basis: 100%;
+  }
+  .corpo-caso {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .fases article {
+    border-right: 0;
+    border-bottom: 1px solid var(--linha);
+    padding-right: 0;
+  }
+  .numeros div,
+  .canais div {
+    border-right: 0;
+    border-bottom: 1px solid var(--linha);
+  }
+  .canais div {
+    border-bottom-color: rgba(255, 255, 255, 0.16);
+  }
+  /* a tabela vira lista de fichas: cabecalho some, cada celula
+     carrega o proprio rotulo */
+  /* a tabela deixa de ser tabela: o <table> ainda calculava largura
+     minima pelas celulas e estourava a tela */
+  .tabela,
+  .tabela tbody,
+  .tabela caption {
+    display: block;
+    width: 100%;
+  }
+  .tabela thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .tabela tr {
+    display: block;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--linha);
+  }
+  .tabela td {
+    display: grid;
+    grid-template-columns: 7.5em minmax(0, 1fr);
+    gap: 10px;
+    border: 0;
+    padding: 3px 0;
+    overflow-wrap: anywhere;
+  }
+  .tabela td::before {
+    content: attr(data-rotulo);
+    font: 500 10px/1.7 var(--mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cinza);
+  }
+  /* URL longa com nowrap era o que estourava a tela */
+  .tabela .nome,
+  .tabela .num,
+  .tabela .estado {
+    white-space: normal;
+  }
+}
+
+/* ---------- impressao: este tema existe tambem em papel ---------- */
+@media print {
+  .topo,
+  .caso .abrir {
+    display: none;
+  }
+  body {
+    font-size: 11pt;
+  }
+  .caso[open] .corpo-caso,
+  .corpo-caso {
+    display: block;
+  }
+  .contato {
+    background: #fff;
+    color: #000;
+  }
+  .contato a,
+  .contato h2,
+  .contato .intro {
+    color: #000;
+  }
+  section {
+    break-inside: avoid;
+  }
+}
