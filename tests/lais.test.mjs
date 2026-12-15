@@ -150,12 +150,12 @@ test("agent model and limits match the agreed scope", () => {
   assert.equal(s.platform_settings.privacy.record_voice, false);
   assert.equal(s.platform_settings.privacy.retention_days, 0);
 });
-test("all six inline previews have independent accessible controls", () => {
+test("all seven inline previews have independent accessible controls", () => {
   const html = readFileSync("dist/index.html", "utf8");
-  assert.equal((html.match(/class="project-toggle"/g) || []).length, 6);
-  assert.equal((html.match(/class="project-panel"/g) || []).length, 6);
-  assert.equal((html.match(/project-disclosure is-expanded/g) || []).length, 2);
-  for (const id of ["debugarena", "amx", "balu", "acf", "milecar", "tcar"])
+  assert.equal((html.match(/class="project-toggle"/g) || []).length, 7);
+  assert.equal((html.match(/class="project-panel"/g) || []).length, 7);
+  assert.equal((html.match(/project-disclosure is-expanded/g) || []).length, 3);
+  for (const id of ["goatfilter", "debugarena", "amx", "balu", "acf", "milecar", "tcar"])
     assert.ok(html.includes('aria-controls="preview-' + id + '"'));
 });
 test("public client configuration never contains a secret", () => {

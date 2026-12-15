@@ -1,6 +1,36 @@
 window.portfolioContent = {
   projects: [
     {
+      id: "goatfilter",
+      name: "Goat Filter",
+      description:
+        "Aplicativo para Windows que leva a saturação de cor além do limite de 100% do driver, grava clipes sem derrubar o FPS e troca de perfil sozinho quando o Valorant abre. Gratuito, em três idiomas.",
+      image: "goatfilter-logo.webp",
+      url: "https://www.goatfilter.xyz",
+      repo: "",
+      tags: ["Rust", "Tauri", "TypeScript", "NVAPI", "FFmpeg"],
+      blocks: [
+        {
+          title: "O contexto",
+          text: "Quem joga Valorant sobe a saturação para enxergar o inimigo contra o cenário. O painel da NVIDIA e o da AMD param em 100%, ficam fora do jogo e não lembram de nada: é preciso abrir, ajustar e desfazer na mão toda vez.",
+        },
+        {
+          title: "O que construí",
+          text: "Um controle único de 0 a 200% que ativa o perfil sozinho quando o Valorant abre e devolve as cores quando ele fecha. Junto vieram gravação instantânea de clipes, calculadora de sensibilidade e treino de mira. Publicado de graça, sem anúncio, em português, inglês e espanhol.",
+        },
+        {
+          title: "Por que essa stack",
+          text: "Tauri com núcleo em Rust e interface em TypeScript. O Rust fala direto com as APIs nativas — NVAPI na NVIDIA, ADL na AMD e a matriz de cor do Windows no resto — e o instalador sai pequeno, porque usa o navegador que já existe no sistema em vez de embutir um.",
+        },
+        {
+          title: "O desafio",
+          text: "Não encostar no jogo. Anticheat trata injeção, overlay e leitura de memória como ameaça, então o app só usa API de driver e do sistema, igual ao painel da fabricante. E cor não pode ficar presa: os valores originais vão para o disco antes de qualquer mudança e voltam na abertura seguinte, mesmo se o PC desligar na tomada.",
+        },
+      ],
+      status:
+        "No ar em goatfilter.xyz, gratuito, para Windows 10 e 11 com NVIDIA, AMD ou Intel. Repositório fechado por ser produto.",
+    },
+    {
       id: "balu",
       name: "BaLu 3D",
       description:

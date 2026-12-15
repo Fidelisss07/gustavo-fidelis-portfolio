@@ -14,6 +14,13 @@ const escape = (s) =>
   );
 const featured = [
   {
+    id: "goatfilter",
+    image: "goatfilter-scene.webp",
+    category: "APLICATIVO DESKTOP / GAMING",
+    caption: "Cor além do limite do driver.<br>Sem encostar no jogo.",
+    note: "Rust · Vibrance até 200% · Grátis",
+  },
+  {
     id: "debugarena",
     image: "debugarena-scene.jpg",
     category: "EDTECH / OPEN SOURCE",
