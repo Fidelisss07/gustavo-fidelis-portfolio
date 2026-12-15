@@ -254,3 +254,59 @@ test("o Terminal nao reaproveita o agrupamento errado de certificados", () => {
   // mesma divisao do site principal: FIAP e DEV CLUB
   assert.match(sessaoJs, /CASAS = \["FIAP", "DEV CLUB"\]/);
 });
+
+// ---------------------------------------------------------------
+// A colecao inteira: cada portfolio e um registro visual proprio.
+// O ponto da troca de temas e mostrar alcance — profissional, dev,
+// gamer — entao dois temas nunca podem se parecer.
+// ---------------------------------------------------------------
+const PROPRIOS = [
+  { pasta: "terminal", folha: "terminal.css", script: "terminal.js" },
+  { pasta: "gamer", folha: "gamer.css", script: "gamer.js" },
+];
+
+test("cada portfolio proprio e um documento isolado", async () => {
+  const { carregar } = await import("../conteudo.mjs");
+  const d = carregar();
+  for (const { pasta, folha, script } of PROPRIOS) {
+    const pag = readFileSync(`dist/${pasta}/index.html`, "utf8");
+    // nada da pagina principal entra
+    for (const marca of ["hero", "sculpture-stage", "feature-project", "section-shell"])
+      assert.ok(!pag.includes(`class="${marca}`), `${pasta} carrega ${marca}`);
+    for (const alheia of ["style.css", "goat.css", "looks.css", "layouts.css"])
+      assert.ok(!pag.includes(alheia), `${pasta} importa ${alheia}`);
+    // e usa a folha e o script dele, de mais ninguem
+    assert.match(pag, new RegExp(folha.replace(".", "\\.")));
+    assert.match(pag, new RegExp(script.replace(".", "\\.")));
+    for (const outro of PROPRIOS)
+      if (outro.pasta !== pasta)
+        assert.ok(!pag.includes(outro.folha), `${pasta} usa a folha do ${outro.pasta}`);
+    // a informacao profissional chega inteira
+    const ilha = JSON.parse(
+      pag.match(/<script type="application\/json" id="dados">([\s\S]*?)<\/script>/)[1],
+    );
+    assert.equal(ilha.projetos.length, d.projetos.length, `${pasta}: faltam projetos`);
+    assert.equal(ilha.certificados.length, d.certificados.length, `${pasta}: faltam certificados`);
+    for (const pr of ilha.projetos)
+      assert.ok(pr.blocks.length >= 1, `${pasta}: ${pr.id} sem estudo de caso`);
+    // e ninguem vira beco sem saida nem exige script para se explicar
+    assert.match(pag, /<noscript>/, `${pasta} nao avisa quem esta sem script`);
+    assert.match(pag, /href="\.\.\/"/, `${pasta} nao tem saida para o site principal`);
+  }
+});
+
+test("o Gamer nao inventa numero que nao existe", () => {
+  // so o codigo conta: o comentario que diz "nao ha XP" nao e um XP
+  const js = readFileSync("dist/gamer/gamer.js", "utf8")
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/^\s*\/\/.*$/gm, "");
+  // nada de XP, nivel ou porcentagem fabricada: o registro e visual,
+  // o dado continua sendo o mesmo dado verdadeiro
+  for (const mentira of [/\bXP\b/, /n[ií]vel \d/i, /level \d/i, /Math\.random/])
+    assert.ok(!mentira.test(js), `o Gamer fabrica dado: ${mentira}`);
+  // as contagens vem do tamanho das listas reais
+  assert.match(js, /dados\.projetos\.length/);
+  assert.match(js, /dados\.certificados\.length/);
+  // e o estado de cada missao sai do texto que o Gustavo escreveu
+  assert.match(js, /function selo\(status = ""\)/);
+});

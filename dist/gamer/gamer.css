@@ -1,0 +1,651 @@
+/* ============================================================
+   PORTFOLIO GAMER — HUD
+   Outro registro, nao outra cor. Aqui nao existe pagina que rola:
+   existe uma tela de personagem. Um painel por vez, trocado no
+   menu lateral, como um menu de pausa.
+
+   O conteudo e o mesmo e continua verdadeiro: nao ha XP inventado
+   nem nivel fabricado. O que e numero aqui e numero de verdade —
+   sete missoes porque sao sete projetos, onze conquistas porque
+   sao onze certificados.
+   ============================================================ */
+
+:root {
+  /* violeta profundo em vez de preto puro: preto com RGB e o
+     clichê, isto foi escolhido */
+  --vazio: #0a0613;
+  --painel: #150e26;
+  --painel-alto: #1d1433;
+  --linha: #332352;
+  --ciano: #3ae7ff;
+  --magenta: #ff3d8b;
+  --lima: #b8ff3d;
+  --ambar: #ffc43d;
+  --texto: #ece7ff;
+  --fraco: #8d80b8;
+  --display: "Chakra Petch", "Arial Narrow", sans-serif;
+  --corpo: "Saira", system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--vazio);
+  color: var(--texto);
+  font: 400 15px/1.6 var(--corpo);
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* a grade e o brilho do HUD, acima de tudo e sem pegar clique */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 80;
+}
+body::before {
+  background:
+    linear-gradient(transparent 0 2px, rgba(58, 231, 255, 0.022) 2px 3px),
+    linear-gradient(90deg, transparent 0 2px, rgba(58, 231, 255, 0.022) 2px 3px);
+  background-size: 3px 3px, 3px 3px;
+}
+body::after {
+  background: radial-gradient(
+    125% 105% at 50% 40%,
+    transparent 48%,
+    rgba(5, 2, 12, 0.82)
+  );
+}
+
+/* uma faixa de varredura descendo devagar, como tela de HUD */
+.varredura {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 36vh;
+  z-index: 79;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(58, 231, 255, 0.045),
+    transparent
+  );
+  animation: varrer 9s linear infinite;
+}
+@keyframes varrer {
+  from {
+    top: -38vh;
+  }
+  to {
+    top: 100vh;
+  }
+}
+
+/* ---------- a moldura toda ---------- */
+.hud {
+  position: relative;
+  z-index: 1;
+  height: 100svh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: 252px minmax(0, 1fr);
+  grid-template-areas:
+    "status status"
+    "menu   painel";
+}
+
+/* ---------- barra de estado ---------- */
+.status {
+  grid-area: status;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding: 0 22px;
+  height: 62px;
+  border-bottom: 1px solid var(--linha);
+  background: linear-gradient(
+    to bottom,
+    var(--painel-alto),
+    rgba(21, 14, 38, 0.4)
+  );
+  flex-wrap: wrap;
+}
+.marca {
+  font: 700 19px/1 var(--display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--texto);
+  white-space: nowrap;
+}
+.marca b {
+  color: var(--ciano);
+  font-weight: 700;
+}
+.dado {
+  display: grid;
+  gap: 1px;
+  white-space: nowrap;
+}
+.dado dt {
+  font: 600 9px/1 var(--display);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--fraco);
+}
+.dado dd {
+  margin: 0;
+  font: 500 13px/1.2 var(--corpo);
+  color: var(--texto);
+}
+.status .vazio {
+  flex: 1;
+}
+.sair {
+  font: 600 11px/1 var(--display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fraco);
+  text-decoration: none;
+  padding: 8px 14px;
+  border: 1px solid var(--linha);
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  transition: color 0.15s, border-color 0.15s;
+}
+.sair:hover,
+.sair:focus-visible {
+  color: var(--ciano);
+  border-color: var(--ciano);
+}
+
+/* ---------- menu de pausa ---------- */
+.menu {
+  grid-area: menu;
+  border-right: 1px solid var(--linha);
+  padding: 20px 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.menu h2 {
+  margin: 0 22px 12px;
+  font: 600 9px/1 var(--display);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--linha);
+}
+.aba {
+  appearance: none;
+  border: 0;
+  border-left: 3px solid transparent;
+  background: transparent;
+  color: var(--fraco);
+  font: 600 14px/1 var(--display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: left;
+  padding: 13px 22px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+.aba .conta {
+  font: 500 11px/1 var(--corpo);
+  color: var(--linha);
+  letter-spacing: 0;
+}
+.aba:hover,
+.aba:focus-visible {
+  color: var(--texto);
+  background: rgba(58, 231, 255, 0.05);
+  outline: 0;
+}
+.aba[aria-current="true"] {
+  color: var(--ciano);
+  border-left-color: var(--ciano);
+  background: linear-gradient(
+    to right,
+    rgba(58, 231, 255, 0.13),
+    transparent 76%
+  );
+}
+.aba[aria-current="true"] .conta {
+  color: var(--ciano);
+}
+
+/* ---------- o painel ativo ---------- */
+.painel {
+  grid-area: painel;
+  overflow-y: auto;
+  padding: 26px 30px 40px;
+  min-width: 0;
+}
+.painel:focus-visible {
+  outline: 0;
+}
+
+.titulo {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin: 0 0 4px;
+  font: 700 clamp(26px, 3.4vw, 40px) / 1 var(--display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.titulo small {
+  font: 500 11px/1 var(--display);
+  letter-spacing: 0.2em;
+  color: var(--ciano);
+}
+.resumo {
+  margin: 0 0 24px;
+  max-width: 64ch;
+  color: var(--fraco);
+}
+
+/* a abertura de cada painel: os cantos se desenham */
+.painel > * {
+  animation: entrar 0.26s ease-out both;
+}
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+}
+
+/* ---------- cartao com canto cortado ---------- */
+.grade {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+}
+.carta {
+  position: relative;
+  background: var(--painel);
+  border: 1px solid var(--linha);
+  padding: 18px 18px 16px;
+  clip-path: polygon(
+    14px 0,
+    100% 0,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0 100%,
+    0 14px
+  );
+  transition: border-color 0.16s, background 0.16s, transform 0.16s;
+}
+.carta:hover,
+.carta:focus-within {
+  border-color: var(--ciano);
+  background: var(--painel-alto);
+  transform: translateY(-2px);
+}
+.carta h3 {
+  margin: 0 0 3px;
+  font: 700 17px/1.2 var(--display);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.carta p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--fraco);
+}
+
+/* etiqueta de estado: a cor diz o estado, o texto repete,
+   ninguem depende so da cor */
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 10px/1 var(--display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 5px 9px;
+  border: 1px solid currentColor;
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+}
+.selo::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.selo-concluida {
+  color: var(--lima);
+}
+.selo-ativa {
+  color: var(--ciano);
+}
+.selo-andamento {
+  color: var(--ambar);
+}
+
+/* equipamento / tecnologias */
+.slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.slots li {
+  font: 500 11px/1 var(--display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 9px;
+  color: var(--texto);
+  background: rgba(58, 231, 255, 0.07);
+  border: 1px solid var(--linha);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 14px;
+}
+.botao {
+  appearance: none;
+  border: 1px solid var(--ciano);
+  background: transparent;
+  color: var(--ciano);
+  font: 600 11px/1 var(--display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 9px 13px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+  transition: background 0.15s, color 0.15s;
+}
+.botao:hover,
+.botao:focus-visible {
+  background: var(--ciano);
+  color: var(--vazio);
+  outline: 0;
+}
+.botao-fraco {
+  border-color: var(--linha);
+  color: var(--fraco);
+}
+.botao-fraco:hover,
+.botao-fraco:focus-visible {
+  background: var(--linha);
+  color: var(--texto);
+}
+
+/* ---------- conquistas ---------- */
+.conquistas {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+}
+.conquista {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 13px;
+  background: var(--painel);
+  border: 1px solid var(--linha);
+  border-left: 3px solid var(--lima);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.16s, background 0.16s;
+}
+.conquista:hover,
+.conquista:focus-visible {
+  background: var(--painel-alto);
+  border-color: var(--lima);
+  outline: 0;
+}
+.conquista .marcador {
+  color: var(--lima);
+  font-size: 15px;
+  line-height: 1.3;
+  flex: none;
+}
+.conquista strong {
+  display: block;
+  font: 600 13px/1.35 var(--corpo);
+}
+.conquista small {
+  display: block;
+  margin-top: 3px;
+  font: 500 10px/1.4 var(--display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fraco);
+}
+.sub {
+  margin: 22px 0 10px;
+  font: 600 11px/1 var(--display);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--fraco);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.sub::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--linha);
+}
+
+/* ---------- barra de contagem real ---------- */
+.contagem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 22px;
+  font: 600 11px/1 var(--display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fraco);
+}
+.barra {
+  flex: 1;
+  max-width: 340px;
+  height: 7px;
+  background: var(--painel);
+  border: 1px solid var(--linha);
+  overflow: hidden;
+}
+.barra i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--ciano), var(--lima));
+}
+
+/* ---------- linha do tempo ---------- */
+.tempo {
+  display: grid;
+  gap: 0;
+  border-left: 2px solid var(--linha);
+  padding-left: 22px;
+  margin-left: 6px;
+}
+.tempo article {
+  position: relative;
+  padding: 0 0 22px;
+}
+.tempo article::before {
+  content: "";
+  position: absolute;
+  left: -29px;
+  top: 7px;
+  width: 11px;
+  height: 11px;
+  background: var(--vazio);
+  border: 2px solid var(--ciano);
+  transform: rotate(45deg);
+}
+.tempo time {
+  font: 600 11px/1 var(--display);
+  letter-spacing: 0.14em;
+  color: var(--ciano);
+}
+.tempo h3 {
+  margin: 5px 0 1px;
+  font: 700 16px/1.2 var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.tempo p {
+  margin: 0;
+  color: var(--fraco);
+  font-size: 14px;
+}
+.tempo p.onde {
+  color: var(--texto);
+  font-size: 13px;
+}
+
+/* ---------- relatorio de missao ---------- */
+.relatorio {
+  max-width: 76ch;
+}
+.relatorio .bloco {
+  border-left: 2px solid var(--linha);
+  padding: 0 0 0 18px;
+  margin: 0 0 18px;
+}
+.relatorio .bloco h3 {
+  margin: 0 0 4px;
+  font: 700 14px/1.2 var(--display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ciano);
+}
+.relatorio .bloco p {
+  margin: 0;
+  color: var(--texto);
+}
+.relatorio .capa {
+  display: block;
+  width: 100%;
+  max-width: 540px;
+  margin: 18px 0 0;
+  border: 1px solid var(--linha);
+}
+.ficha-dados {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 18px;
+  margin: 0 0 20px;
+  font-size: 14px;
+}
+.ficha-dados dt {
+  font: 600 10px/1.7 var(--display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fraco);
+}
+.ficha-dados dd {
+  margin: 0;
+}
+
+.painel a:not(.botao):not(.conquista) {
+  color: var(--ciano);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(58, 231, 255, 0.35);
+}
+.painel a:not(.botao):not(.conquista):hover {
+  border-bottom-color: currentColor;
+}
+
+/* ---------- celular: menu vira fita, painel ocupa tudo ---------- */
+@media (max-width: 820px) {
+  body {
+    font-size: 14px;
+  }
+  .hud {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "status"
+      "menu"
+      "painel";
+    grid-template-rows: auto auto minmax(0, 1fr);
+  }
+  .status {
+    height: auto;
+    padding: 10px 14px;
+    gap: 16px;
+  }
+  .status .esconde {
+    display: none;
+  }
+  .menu {
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-right: 0;
+    border-bottom: 1px solid var(--linha);
+    padding: 9px 14px;
+    gap: 7px;
+    scrollbar-width: none;
+  }
+  .menu::-webkit-scrollbar {
+    display: none;
+  }
+  .menu h2 {
+    display: none;
+  }
+  .aba {
+    white-space: nowrap;
+    border: 1px solid var(--linha);
+    border-left-width: 3px;
+    padding: 9px 13px;
+    font-size: 12px;
+  }
+  .painel {
+    padding: 20px 14px 32px;
+  }
+  .grade,
+  .conquistas {
+    grid-template-columns: 1fr;
+  }
+  .ficha-dados {
+    grid-template-columns: 1fr;
+    gap: 0 0;
+  }
+  .ficha-dados dt {
+    margin-top: 10px;
+  }
+}
+
+/* ---------- menos movimento, menos movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .varredura {
+    display: none;
+  }
+  .painel > *,
+  .carta {
+    animation: none;
+    transition: none;
+  }
+}
