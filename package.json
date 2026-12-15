@@ -5,11 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "node server.mjs",
-    "build": "node render-content.mjs && node scripts/build-lais.mjs",
+    "build": "node render-content.mjs && node scripts/build-lais.mjs && node build-temas.mjs",
     "lais:knowledge": "node scripts/sync-knowledge.mjs",
     "lais:configure": "node scripts/configure-lais.mjs",
     "test": "node --test tests/*.test.mjs",
-    "check": "node --check dist/app.js && node --check dist/sculpture.js && node --check dist/content.js && node --check dist/goat.js && node --check dist/looks.js && node verify.mjs"
+    "check": "node --check dist/app.js && node --check dist/sculpture.js && node --check dist/content.js && node --check dist/goat.js && node --check dist/looks.js && node --check dist/terminal/terminal.js && node verify.mjs"
   },
   "dependencies": {
     "@elevenlabs/client": "1.25.0"

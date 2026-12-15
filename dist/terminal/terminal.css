@@ -1,0 +1,478 @@
+/* ============================================================
+   PORTFOLIO TERMINAL
+   Nao e a pagina principal com outra cor: e outro site.
+   Aqui nao existe hero, nem card, nem secao que rola. Existe uma
+   sessao de shell: o visitante digita (ou clica) comandos e o
+   conteudo chega como saida. A pagina inteira cabe na janela; o
+   que rola e o historico da sessao.
+   ============================================================ */
+
+:root {
+  /* fosforo, mas com fundo levemente esverdeado em vez de preto puro:
+     preto puro com verde puro e o clichê; isto foi escolhido */
+  --fundo: #060b0a;
+  --fosforo: #7dfcb4;
+  --meio: #3fae7e;
+  --apagado: #22453a;
+  --papel: #d8f5e6;
+  --ambar: #ffc46b;
+  --erro: #ff8a7a;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo,
+    Consolas, "Liberation Mono", monospace;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--fundo);
+  color: var(--papel);
+  font: 400 14px/1.75 var(--mono);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* o brilho do tubo e as linhas de varredura ficam acima de tudo,
+   sem capturar clique */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+}
+body::before {
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(125, 252, 180, 0.035) 0 1px,
+      transparent 1px 3px
+    );
+}
+body::after {
+  background:
+    radial-gradient(
+      120% 90% at 50% 0%,
+      rgba(125, 252, 180, 0.07),
+      transparent 62%
+    ),
+    radial-gradient(130% 110% at 50% 55%, transparent 52%, rgba(0, 0, 0, 0.72));
+}
+
+/* ---------- a janela ---------- */
+.janela {
+  position: relative;
+  z-index: 1;
+  height: 100svh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+/* ---------- barra de titulo ---------- */
+.barra {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 18px;
+  height: 42px;
+  border-bottom: 1px solid var(--apagado);
+  background: rgba(125, 252, 180, 0.04);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--meio);
+  flex-wrap: wrap;
+}
+.barra strong {
+  color: var(--fosforo);
+  font-weight: 500;
+}
+.barra-vazio {
+  flex: 1;
+}
+.barra a {
+  color: var(--meio);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.barra a:hover,
+.barra a:focus-visible {
+  color: var(--fosforo);
+  border-bottom-color: currentColor;
+}
+
+/* ---------- corpo: trilho de comandos + historico ---------- */
+.corpo {
+  display: grid;
+  grid-template-columns: 216px minmax(0, 1fr);
+  min-height: 0;
+}
+
+.trilho {
+  border-right: 1px solid var(--apagado);
+  padding: 18px 0 18px 18px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.trilho h2 {
+  margin: 0 0 10px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--apagado);
+}
+.trilho h2 + .atalho {
+  margin-top: 0;
+}
+.trilho .separador {
+  margin: 14px 0 8px;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--apagado);
+}
+.atalho {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--meio);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  padding: 3px 10px 3px 0;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: color 0.12s, background 0.12s;
+}
+.atalho::before {
+  content: "› ";
+  color: var(--apagado);
+}
+.atalho:hover,
+.atalho:focus-visible {
+  color: var(--fosforo);
+  background: rgba(125, 252, 180, 0.07);
+  outline: 0;
+}
+.atalho:focus-visible {
+  box-shadow: inset 2px 0 0 var(--fosforo);
+}
+
+/* ---------- o historico da sessao ---------- */
+.historico {
+  overflow-y: auto;
+  padding: 18px 26px 26px;
+  scroll-behavior: smooth;
+  overflow-wrap: break-word;
+}
+.historico:focus-visible {
+  outline: 0;
+}
+
+.bloco {
+  margin: 0 0 20px;
+  max-width: 94ch;
+}
+.bloco:last-child {
+  margin-bottom: 0;
+}
+
+/* o eco do comando digitado */
+.eco {
+  color: var(--papel);
+  margin: 0 0 8px;
+}
+.eco .pergunta {
+  color: var(--meio);
+  user-select: none;
+}
+
+.saida {
+  margin: 0;
+  color: var(--papel);
+}
+.saida p {
+  margin: 0 0 10px;
+}
+.saida p:last-child {
+  margin-bottom: 0;
+}
+.saida strong {
+  color: var(--fosforo);
+  font-weight: 500;
+}
+.saida em {
+  color: var(--ambar);
+  font-style: normal;
+}
+.saida a {
+  color: var(--fosforo);
+  text-decoration: none;
+  border-bottom: 1px dotted currentColor;
+}
+.saida a:hover,
+.saida a:focus-visible {
+  border-bottom-style: solid;
+}
+.fraco {
+  color: var(--meio);
+}
+.erro {
+  color: var(--erro);
+}
+
+/* cabecalho de saida: "PROJETOS   7 registros" */
+.cabeca {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0 0 10px;
+  color: var(--apagado);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.cabeca span:first-child {
+  color: var(--meio);
+}
+.cabeca::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--apagado);
+}
+
+/* tabela de listagem: a saida de um ls de verdade */
+.tabela {
+  display: grid;
+  gap: 1px 20px;
+  grid-template-columns: max-content max-content 1fr;
+  align-items: baseline;
+}
+.tabela > span {
+  padding: 1px 0;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+/* quando o nome e uma frase (certificados), ele nao pode ser max-content:
+   senao come a largura toda e a ultima coluna vira um caractere */
+.tabela.larga {
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  gap: 2px 20px;
+}
+.tabela .indice {
+  color: var(--apagado);
+}
+.tabela .nome {
+  color: var(--fosforo);
+}
+.tabela .nota {
+  color: var(--meio);
+  min-width: 0;
+}
+.linha-item {
+  display: contents;
+}
+
+/* uma entrada clicavel dentro da saida */
+.chamada {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--fosforo);
+  font: inherit;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  border-bottom: 1px dotted transparent;
+}
+.chamada:hover,
+.chamada:focus-visible {
+  border-bottom-color: currentColor;
+  outline: 0;
+}
+
+/* ficha de projeto: moldura de relatorio, nao cartao de vitrine */
+.ficha {
+  border-left: 2px solid var(--apagado);
+  padding-left: 18px;
+  margin: 0 0 14px;
+}
+.ficha h3 {
+  margin: 0 0 2px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--fosforo);
+}
+.ficha .campo {
+  display: grid;
+  grid-template-columns: 9em 1fr;
+  gap: 0 14px;
+  margin: 0;
+}
+.ficha .campo dt {
+  color: var(--apagado);
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  padding-top: 3px;
+}
+.ficha .campo dd {
+  margin: 0 0 4px;
+}
+
+.capa {
+  display: block;
+  max-width: 420px;
+  width: 100%;
+  margin: 12px 0 0;
+  border: 1px solid var(--apagado);
+  filter: grayscale(1) brightness(0.85) sepia(1) hue-rotate(96deg)
+    saturate(1.7);
+}
+
+/* ---------- a linha de entrada ---------- */
+.entrada {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 26px;
+  border-top: 1px solid var(--apagado);
+  background: rgba(125, 252, 180, 0.03);
+}
+.entrada label {
+  color: var(--meio);
+  white-space: nowrap;
+  user-select: none;
+}
+.entrada input {
+  flex: 1;
+  min-width: 0;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--papel);
+  font: inherit;
+  caret-color: var(--fosforo);
+  padding: 2px 0;
+}
+.entrada input:focus {
+  outline: 0;
+}
+.entrada input::placeholder {
+  color: var(--apagado);
+}
+.dica {
+  color: var(--apagado);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* o cursor que pisca no fim da saida enquanto escreve */
+.cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.05em;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  background: var(--fosforo);
+  animation: pisca 1.05s steps(1) infinite;
+}
+@keyframes pisca {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- celular: o trilho vira uma fita que rola ---------- */
+@media (max-width: 760px) {
+  body {
+    font-size: 13px;
+  }
+  .corpo {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .trilho {
+    border-right: 0;
+    border-bottom: 1px solid var(--apagado);
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 9px 14px;
+    gap: 6px;
+    scrollbar-width: none;
+  }
+  .trilho::-webkit-scrollbar {
+    display: none;
+  }
+  .trilho h2,
+  .trilho .separador {
+    display: none;
+  }
+  .atalho {
+    white-space: nowrap;
+    border: 1px solid var(--apagado);
+    padding: 3px 10px;
+  }
+  .historico,
+  .entrada {
+    padding-inline: 14px;
+  }
+  .ficha .campo {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .ficha .campo dt {
+    padding-top: 7px;
+  }
+  .tabela {
+    grid-template-columns: max-content 1fr;
+  }
+  .tabela.larga {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .tabela.larga .nota {
+    margin-bottom: 8px;
+  }
+  .tabela .indice {
+    display: none;
+  }
+  .dica {
+    display: none;
+  }
+  .barra .esconde-no-celular {
+    display: none;
+  }
+}
+
+/* ---------- quem pediu menos movimento recebe menos ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+    opacity: 1;
+  }
+  .historico {
+    scroll-behavior: auto;
+  }
+}

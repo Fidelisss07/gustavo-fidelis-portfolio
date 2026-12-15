@@ -197,3 +197,60 @@ test("nenhuma planta nova escapa para o tema Claro", () => {
   const proprios = /^(#pixel-field|#ice-crystal|\.ice-dot|\.look-)/;
   assert.deepEqual(selectoresSoltos(plantas, proprios), [], "seletores soltos em layouts.css");
 });
+
+// ---------------------------------------------------------------
+// O portfolio Terminal e outro site, nao o mesmo HTML repintado.
+// ---------------------------------------------------------------
+const sessao = readFileSync("dist/terminal/index.html", "utf8");
+const sessaoJs = readFileSync("dist/terminal/terminal.js", "utf8");
+
+test("o portfolio Terminal e um documento proprio", () => {
+  // nada da pagina principal sobrevive aqui
+  for (const marca of [
+    "hero",
+    "sculpture-stage",
+    "feature-project",
+    "credential-card",
+    "method-route",
+    "section-shell",
+  ])
+    assert.ok(
+      !sessao.includes(`class="${marca}`),
+      `o Terminal ainda carrega ${marca} da pagina principal`,
+    );
+  // e nao carrega nenhuma folha dela
+  for (const folha of ["style.css", "goat.css", "looks.css", "layouts.css"])
+    assert.ok(!sessao.includes(folha), `o Terminal ainda importa ${folha}`);
+  assert.match(sessao, /terminal\.css/);
+});
+
+test("o Terminal leva a informacao profissional inteira", async () => {
+  const { carregar } = await import("../conteudo.mjs");
+  const d = carregar();
+  const ilha = JSON.parse(
+    sessao.match(/<script type="application\/json" id="dados">([\s\S]*?)<\/script>/)[1],
+  );
+  assert.equal(ilha.projetos.length, d.projetos.length, "faltam projetos");
+  assert.equal(ilha.certificados.length, d.certificados.length, "faltam certificados");
+  assert.equal(ilha.trajetoria.length, 3);
+  // cada projeto chega com os blocos do estudo de caso, nao so o resumo
+  for (const p of ilha.projetos)
+    assert.ok(p.blocks.length >= 1, `${p.id} chegou sem estudo de caso`);
+  // e o estado real de cada projeto viaja junto
+  assert.match(sessaoJs, /<dt>estado<\/dt>/);
+});
+
+test("o Terminal funciona sem digitar e sem script", () => {
+  // quem nao quiser digitar clica; quem nao tiver script e avisado
+  assert.match(sessaoJs, /b\.className = "atalho"/);
+  assert.match(sessaoJs, /^\s{4}tudo\(\) \{/m);
+  assert.match(sessao, /<noscript>/);
+  assert.match(sessao, /Abrir a versão principal/);
+  // e a sessao nao e um beco sem saida
+  assert.match(sessao, /href="\.\.\/"/);
+});
+
+test("o Terminal nao reaproveita o agrupamento errado de certificados", () => {
+  // mesma divisao do site principal: FIAP e DEV CLUB
+  assert.match(sessaoJs, /CASAS = \["FIAP", "DEV CLUB"\]/);
+});
