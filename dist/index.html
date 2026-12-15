@@ -20,15 +20,29 @@
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;650;700;750;800&family=IBM+Plex+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@900&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="interactions.css" />
     <link rel="stylesheet" href="lais.css" />
+    <link rel="stylesheet" href="goat.css" />
+    <script>
+      /* aplica o tema antes da primeira pintura, para nao piscar o tema errado */
+      try {
+        var s = localStorage.getItem("gustavo-portfolio-skin");
+        if (s && s !== "classico") document.documentElement.dataset.skin = s;
+      } catch (e) {}
+    </script>
     <script type="module" src="lais/lais.js"></script>
     <script src="content.js" defer></script>
     <script src="sculpture.js" defer></script>
     <script src="app.js" defer></script>
+    <script src="goat.js" defer></script>
   </head>
   <body data-theme="blue">
+    <canvas id="pixel-field" aria-hidden="true"></canvas>
     <a class="skip-link" href="#main">Pular para o conteúdo</a>
     <header class="navigation">
       <a class="signature" href="#inicio" aria-label="Gustavo Fidelis, início"
@@ -59,6 +73,18 @@
           <p class="theme-menu-status" id="theme-status" role="status" aria-live="polite">Azul · escultura original</p>
         </div>
       </details>
+      <div class="ice-dots" id="ice-dots" role="radiogroup" aria-label="Cor do tema Pixel">
+          <button class="ice-dot" type="button" role="radio" data-ice="gelo" aria-checked="true" tabindex="0" aria-label="Tema Gelo"></button>
+          <button class="ice-dot" type="button" role="radio" data-ice="roxo" aria-checked="false" tabindex="-1" aria-label="Tema Roxo"></button>
+          <button class="ice-dot" type="button" role="radio" data-ice="rosa" aria-checked="false" tabindex="-1" aria-label="Tema Rosa"></button>
+          <button class="ice-dot" type="button" role="radio" data-ice="ciano" aria-checked="false" tabindex="-1" aria-label="Tema Ciano"></button>
+          <button class="ice-dot" type="button" role="radio" data-ice="verde" aria-checked="false" tabindex="-1" aria-label="Tema Verde"></button>
+          <button class="ice-dot" type="button" role="radio" data-ice="vermelho" aria-checked="false" tabindex="-1" aria-label="Tema Vermelho"></button>
+          <button class="ice-dot" type="button" role="radio" data-ice="amarelo" aria-checked="false" tabindex="-1" aria-label="Tema Amarelo"></button>
+      </div>
+      <button class="skin-switch" id="skin-switch" type="button" aria-pressed="false" aria-label="Ativar o tema Pixel">
+        <span class="skin-switch-dot" aria-hidden="true"></span><span class="skin-switch-label" id="skin-switch-label">Claro</span>
+      </button>
       <a class="nav-contact" href="#contato">Vamos conversar <span>↗</span></a>
     </header>
     <div class="page-progress" aria-hidden="true"><span></span></div>
@@ -67,7 +93,8 @@
         <div class="hero-ambient" aria-hidden="true"></div>
         <div class="sculpture-stage" aria-hidden="true">
           <div class="sculpture-fallback">gf.</div>
-          <canvas id="sculpture"></canvas
+<canvas id="ice-crystal"></canvas
+          >          <canvas id="sculpture"></canvas
           ><span class="object-label">IDEIAS EM MOVIMENTO</span>
         </div>
         <div class="hero-content">

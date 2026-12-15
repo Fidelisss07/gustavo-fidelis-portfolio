@@ -1,0 +1,579 @@
+/* ============================================================
+   TEMA PIXEL — o segundo tema principal do portfolio.
+   Inspirado no Goat Filter: campo de LEDs, vidro escuro, gelo.
+
+   Tudo aqui vive sob html[data-skin]. Sem esse atributo na raiz,
+   este arquivo nao altera uma unica regra do tema claro.
+   Os valores de cor ficam todos em custom properties, trocadas
+   por html[data-skin="<tema>"].
+   ============================================================ */
+
+/* ---------- 1. BASE (igual em todos os temas) ---------- */
+html[data-skin] {
+  --g-bg: #07060a;
+  --g-surface: #0f0c16;
+  --g-card: #14111c;
+  --g-text: #f5f3f8;
+  --g-dim: #a39dad;
+  --g-line: rgba(255, 255, 255, 0.09);
+  --g-round: 20px;
+
+  --g-glass-bg: rgba(16, 12, 24, 0.55);
+  --g-glass-line: rgba(255, 255, 255, 0.12);
+  --g-glass-blur: blur(18px) saturate(1.4);
+  --g-glass-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+
+  --g-display: "Barlow Condensed", "Arial Narrow", "Haettenschweiler", sans-serif;
+  --g-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* preenchidos por tema; o fundo em canvas le g1/g2/g3 daqui */
+  --g-accent: #eef0ff;
+  --g-on-accent: #12121a;
+  --g1: #ffffff;
+  --g2: #d7dcff;
+  --g3: #a9b8ff;
+  --g-on-grad: #12121a;
+  --g-grad: linear-gradient(118deg, var(--g1) 0%, var(--g2) 52%, var(--g3) 100%);
+  /* brilho frio exclusivo do gelo; os outros temas zeram */
+  --g-frost: 0;
+}
+
+/* ---------- 2. OS SETE TEMAS ---------- */
+html[data-skin="gelo"] {
+  --g-accent: #eef0ff;
+  --g-on-accent: #12121a;
+  --g1: #ffffff;
+  --g2: #d7dcff;
+  --g3: #a9b8ff;
+  --g-on-grad: #12121a;
+  --g-frost: 1;
+}
+html[data-skin="roxo"] {
+  --g-accent: #ad78ff;
+  --g-on-accent: #130c1d;
+  --g1: #b45cff;
+  --g2: #7d7bff;
+  --g3: #4fd6ff;
+  --g-on-grad: #ffffff;
+}
+html[data-skin="rosa"] {
+  --g-accent: #ff48a8;
+  --g-on-accent: #180c14;
+  --g1: #ff48a8;
+  --g2: #ad78ff;
+  --g3: #4fd6ff;
+  --g-on-grad: #ffffff;
+}
+html[data-skin="ciano"] {
+  --g-accent: #4fd6ff;
+  --g-on-accent: #04141b;
+  --g1: #4fd6ff;
+  --g2: #6aa8ff;
+  --g3: #9b8cff;
+  --g-on-grad: #04121a;
+}
+html[data-skin="verde"] {
+  --g-accent: #39f5a0;
+  --g-on-accent: #04180e;
+  --g1: #39f5a0;
+  --g2: #4fd6ff;
+  --g3: #c6ff5a;
+  --g-on-grad: #06140d;
+}
+html[data-skin="vermelho"] {
+  --g-accent: #ff4655;
+  --g-on-accent: #1c0608;
+  --g1: #ff4655;
+  --g2: #ff7a45;
+  --g3: #ff2e7e;
+  --g-on-grad: #ffffff;
+}
+html[data-skin="amarelo"] {
+  --g-accent: #ffd629;
+  --g-on-accent: #1a1606;
+  --g1: #ffd629;
+  --g2: #ff8a3d;
+  --g3: #ff48a8;
+  --g-on-grad: #1a1206;
+}
+
+/* ---------- 3. RAIZ E CAMADAS DE FUNDO ---------- */
+html[data-skin] {
+  background: var(--g-bg);
+  color-scheme: dark;
+}
+html[data-skin] body {
+  /* o tema claro roteia quase tudo por --ink; trocar o token
+     vira texto claro no documento inteiro de uma vez so.
+     --white continua claro de proposito: .hero usa ele como
+     COR DE TEXTO, nao como fundo. */
+  --ink: var(--g-text);
+  --gray: var(--g-dim);
+  --blue: var(--g-accent);
+  --blue-bright: var(--g2);
+  --blue-light: var(--g3);
+  --blue-deep: var(--g1);
+  --blue-end: var(--g3);
+  --focus-accent: var(--g-accent);
+  --blue-halo: color-mix(in srgb, var(--g-accent) 22%, transparent);
+  --hero-wash: transparent;
+  background: transparent;
+  font-family: var(--g-body);
+}
+
+/* o campo de pixels: fixo, atras de tudo */
+#pixel-field {
+  display: none;
+}
+html[data-skin] #pixel-field {
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -10;
+  pointer-events: none;
+}
+
+/* veu central: da chao ao texto sem apagar as bordas acesas,
+   que sao justamente o que o tema quer mostrar */
+html[data-skin] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -9;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(7, 6, 10, 0.5) 13%,
+    rgba(7, 6, 10, 0.8) 42%,
+    rgba(7, 6, 10, 0.8) 58%,
+    rgba(7, 6, 10, 0.5) 87%,
+    transparent 100%
+  );
+}
+
+/* ---------- 4. TIPOGRAFIA ---------- */
+html[data-skin] h1,
+html[data-skin] h2,
+html[data-skin] .statement,
+html[data-skin] .hero-title-line,
+html[data-skin] .email-link {
+  font-family: var(--g-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 0.92;
+}
+html[data-skin] h1 {
+  font-size: clamp(92px, 13vw, 192px);
+}
+html[data-skin] h3,
+html[data-skin] h4,
+html[data-skin] strong {
+  font-family: var(--g-body);
+  letter-spacing: -0.01em;
+}
+html[data-skin] .section-kicker,
+html[data-skin] .project-overline,
+html[data-skin] .other-work-heading,
+html[data-skin] .cert-heading > span,
+html[data-skin] .mini-index,
+html[data-skin] .object-label,
+html[data-skin] .hero-intro,
+html[data-skin] .hero-bottom,
+html[data-skin] .project-row-index,
+html[data-skin] .theme-menu-kicker {
+  font-family: var(--mono);
+  letter-spacing: 0.1em;
+}
+
+/* brilho branco-azulado no gelo: so aparece com --g-frost: 1 */
+html[data-skin] h1,
+html[data-skin] h2,
+html[data-skin] .statement {
+  text-shadow: 0 0 calc(34px * var(--g-frost)) rgba(201, 214, 255, calc(0.5 * var(--g-frost)));
+}
+
+/* ---------- 5. VIDRO ---------- */
+html[data-skin] .theme-menu,
+html[data-skin] .method-detail,
+html[data-skin] .method-stop,
+html[data-skin] .certificate,
+html[data-skin] .certificate.credential-card,
+html[data-skin] .lab-disclosure,
+html[data-skin] .case-status,
+html[data-skin] .dialog-tags span,
+html[data-skin] dialog,
+html[data-skin] .ice-dots,
+html[data-skin] .skin-switch {
+  background: var(--g-glass-bg);
+  border: 1px solid var(--g-glass-line);
+  border-radius: var(--g-round);
+  backdrop-filter: var(--g-glass-blur);
+  -webkit-backdrop-filter: var(--g-glass-blur);
+  box-shadow:
+    var(--g-glass-shadow),
+    inset 0 1px 0 rgba(216, 226, 255, calc(0.22 * var(--g-frost)));
+}
+
+/* ---------- 6. SECOES: apagar o claro, deixar o pixel aparecer ---------- */
+html[data-skin] .hero,
+html[data-skin] .engineering,
+html[data-skin] .contact {
+  background: transparent;
+}
+html[data-skin] .hero {
+  color: var(--g-text);
+}
+html[data-skin] .hero-ambient {
+  background:
+    radial-gradient(ellipse 58% 70% at 17% 52%, rgba(7, 6, 10, 0.86), transparent 74%),
+    radial-gradient(ellipse at 76% 44%, color-mix(in srgb, var(--g-accent) 13%, transparent), transparent 52%),
+    linear-gradient(180deg, rgba(7, 6, 10, 0.78), rgba(7, 6, 10, 0) 58%);
+}
+html[data-skin] .engineering {
+  border-top: 1px solid var(--g-line);
+  background: linear-gradient(180deg, rgba(15, 12, 22, 0.66), rgba(7, 6, 10, 0.2));
+}
+html[data-skin] .contact {
+  color: var(--g-text);
+  border-top: 1px solid var(--g-line);
+  background: linear-gradient(180deg, rgba(7, 6, 10, 0) 0%, color-mix(in srgb, var(--g1) 10%, transparent) 100%);
+}
+
+/* bordas e divisores claros -> linha do tema */
+html[data-skin] .method-detail,
+html[data-skin] .manifesto-foot,
+html[data-skin] .project-list,
+html[data-skin] .project-row,
+html[data-skin] .timeline article,
+html[data-skin] .timeline article:last-child {
+  border-color: var(--g-line);
+}
+html[data-skin] .method-detail {
+  border-top-color: var(--g-line);
+}
+html[data-skin] .project-row:hover {
+  background: color-mix(in srgb, var(--g-accent) 7%, transparent);
+}
+html[data-skin] .method-stop::before,
+html[data-skin] .method-stop:hover::before,
+html[data-skin] .method-stop.is-active::before {
+  background: color-mix(in srgb, var(--g-accent) 12%, transparent);
+  border-color: var(--g-glass-line);
+}
+html[data-skin] .route-track {
+  stroke: rgba(255, 255, 255, 0.14);
+}
+html[data-skin] .route-active {
+  stroke: var(--g-accent);
+}
+html[data-skin] .timeline article::before {
+  background: var(--g-card);
+  border-color: color-mix(in srgb, var(--g-accent) 55%, transparent);
+}
+html[data-skin] .cover-tags span {
+  background: rgba(255, 255, 255, 0.1);
+}
+html[data-skin] .certificate:hover {
+  background: color-mix(in srgb, var(--g-accent) 9%, var(--g-glass-bg));
+  border-color: color-mix(in srgb, var(--g-accent) 48%, transparent);
+}
+html[data-skin] .certificate-featured,
+html[data-skin] .certificate-featured:hover {
+  background: linear-gradient(112deg, rgba(26, 20, 38, 0.8), color-mix(in srgb, var(--g2) 14%, rgba(16, 12, 24, 0.7)));
+  border-color: color-mix(in srgb, var(--g-accent) 38%, transparent);
+}
+html[data-skin] .credential-document,
+html[data-skin] .credential-document::before {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--g-glass-line);
+}
+html[data-skin] .compare-divider,
+html[data-skin] .compare-divider::after {
+  background: var(--g-accent);
+  border-color: color-mix(in srgb, var(--g-accent) 70%, transparent);
+}
+html[data-skin] .skip-link {
+  background: var(--g-card);
+  color: var(--g-text);
+}
+
+/* textos escuros que ficariam ilegiveis no escuro */
+html[data-skin] .project-bottom a,
+html[data-skin] .project-bottom button,
+html[data-skin] .dialog-close,
+html[data-skin] #dialog-content > .section-kicker {
+  color: var(--g-text);
+}
+html[data-skin] .certificate.credential-card,
+html[data-skin] dialog {
+  color: var(--g-text);
+  border-color: var(--g-glass-line);
+}
+html[data-skin] .case-status {
+  color: var(--g-dim);
+}
+html[data-skin] .case-status strong {
+  color: var(--g-accent);
+}
+html[data-skin] .dialog-close {
+  background: rgba(255, 255, 255, 0.08);
+}
+html[data-skin] .project-open {
+  background: var(--g-grad);
+  color: var(--g-on-grad);
+}
+html[data-skin] .feature-project:hover .project-open {
+  background: var(--g-grad);
+  filter: brightness(1.12);
+}
+
+/* ---------- 7. BOTOES PRINCIPAIS: degrade + texto sobre o degrade ---------- */
+html[data-skin] .button-primary,
+html[data-skin] .form-footer button {
+  background: var(--g-grad);
+  color: var(--g-on-grad);
+  border: 0;
+  font-weight: 600;
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--g2) 26%, transparent);
+}
+html[data-skin] .button-primary:hover,
+html[data-skin] .form-footer button:hover {
+  filter: brightness(1.08);
+}
+html[data-skin] .hero-cta {
+  border-bottom-color: color-mix(in srgb, var(--g-accent) 60%, transparent);
+  color: var(--g-text);
+}
+html[data-skin] .nav-contact:hover,
+html[data-skin] .navigation nav a:hover {
+  color: var(--g-accent);
+}
+html[data-skin] :focus-visible {
+  outline: 2px solid var(--g-accent);
+  outline-offset: 3px;
+}
+
+/* ---------- 8. CONTROLES DE TEMA ---------- */
+.skin-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 40px;
+  border: 1px solid #ffffff1f;
+  background: #ffffff09;
+  color: #dedfe8;
+  font: 600 11px/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.3s, border-color 0.3s, color 0.3s;
+}
+.skin-switch:hover {
+  background: #ffffff14;
+}
+.skin-switch-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: linear-gradient(120deg, #ffffff, #a9b8ff);
+  box-shadow: 0 0 10px #a9b8ff8c;
+}
+html[data-skin] .skin-switch-dot {
+  background: var(--g-grad);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--g2) 70%, transparent);
+}
+html[data-skin] .theme-picker {
+  display: none;
+}
+
+.ice-dots {
+  display: none;
+}
+html[data-skin] .ice-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border-radius: 40px;
+}
+.ice-dot {
+  width: 17px;
+  height: 17px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  position: relative;
+  background: var(--dot);
+  box-shadow: 0 0 0 1px #ffffff26;
+  transition: transform 0.28s var(--ease), box-shadow 0.28s;
+}
+.ice-dot:hover {
+  transform: scale(1.18);
+}
+.ice-dot[aria-checked="true"] {
+  box-shadow:
+    0 0 0 2px var(--g-bg),
+    0 0 0 4px var(--dot),
+    0 0 14px var(--dot);
+}
+.ice-dot[data-ice="gelo"] { --dot: #d7dcff; }
+.ice-dot[data-ice="roxo"] { --dot: #ad78ff; }
+.ice-dot[data-ice="rosa"] { --dot: #ff48a8; }
+.ice-dot[data-ice="ciano"] { --dot: #4fd6ff; }
+.ice-dot[data-ice="verde"] { --dot: #39f5a0; }
+.ice-dot[data-ice="vermelho"] { --dot: #ff4655; }
+.ice-dot[data-ice="amarelo"] { --dot: #ffd629; }
+
+/* ---------- 9. 3D ---------- */
+/* o cristal de gelo em WebGL ocupa o lugar da escultura original */
+#ice-crystal {
+  display: none;
+}
+html[data-skin] #ice-crystal {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+html[data-skin] .sculpture-stage::before {
+  content: "";
+  position: absolute;
+  inset: 14% 10%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--g2) 26%, transparent), transparent 66%);
+  filter: blur(42px);
+}
+html[data-skin] #sculpture,
+html[data-skin] .sculpture-fallback {
+  display: none;
+}
+html[data-skin] .object-label {
+  color: color-mix(in srgb, var(--g-accent) 70%, #8b8fa6);
+}
+
+/* cartoes de projeto: perspectiva mais curta = relevo maior,
+   e o conteudo sai do plano da imagem */
+html[data-skin] .project-surface {
+  perspective: 760px;
+  transform: perspective(760px) rotateX(var(--surface-tilt-x, 0deg))
+    rotateY(var(--surface-tilt-y, 0deg));
+  transform-style: preserve-3d;
+  border: 1px solid var(--g-glass-line);
+  border-radius: var(--g-round);
+}
+html[data-skin] .project-cover-copy,
+html[data-skin] .project-overline {
+  transform: translateZ(42px);
+}
+html[data-skin] .project-cover-copy h3 {
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
+}
+/* reflexo especular que varre junto com a inclinacao */
+html[data-skin] .project-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0.55;
+  mix-blend-mode: screen;
+  background: linear-gradient(
+    calc(104deg + var(--surface-tilt-y, 0deg) * 4),
+    transparent 36%,
+    color-mix(in srgb, var(--g2) 30%, transparent) 50%,
+    transparent 64%
+  );
+}
+
+/* certificados e etapas ganham relevo no hover */
+html[data-skin] .certificate,
+html[data-skin] .method-stop {
+  transform-style: preserve-3d;
+  transition: transform 0.45s var(--ease), background 0.35s, border-color 0.35s,
+    box-shadow 0.35s;
+}
+html[data-skin] .certificate:hover {
+  transform: perspective(900px) translateY(-9px) rotateX(5deg) scale(1.012);
+  box-shadow:
+    0 26px 54px rgba(0, 0, 0, 0.55),
+    0 0 0 1px color-mix(in srgb, var(--g-accent) 30%, transparent);
+}
+html[data-skin] .method-stop:hover {
+  transform: perspective(900px) translateY(-5px) rotateX(4deg);
+}
+
+/* ---------- 10. RESPONSIVO ---------- */
+@media (max-width: 1100px) {
+  html[data-skin] h1 {
+    font-size: 17vw;
+  }
+}
+@media (max-width: 860px) {
+  /* no celular a fileira de bolinhas vira uma faixa propria
+     logo abaixo da navegacao, ainda no topo da pagina */
+  html[data-skin] .ice-dots {
+    position: absolute;
+    top: 64px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 21;
+    gap: 9px;
+    padding: 7px 12px;
+  }
+  html[data-skin] .skin-switch {
+    padding: 0 11px;
+    gap: 0;
+    height: 34px;
+  }
+  html[data-skin] .skin-switch-label {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  html[data-skin] h1 {
+    font-size: clamp(88px, 21vw, 150px);
+    line-height: 0.9;
+    letter-spacing: 0;
+  }
+  /* desfoque de vidro em muitos paineis custa caro em celular */
+  html[data-skin] .certificate,
+  html[data-skin] .certificate.credential-card,
+  html[data-skin] .method-stop,
+  html[data-skin] .method-detail,
+  html[data-skin] .case-status,
+  html[data-skin] .dialog-tags span {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(18, 14, 27, 0.82);
+  }
+  html[data-skin] .project-surface::after {
+    opacity: 0.3;
+  }
+}
+
+/* ---------- 11. MENOS MOVIMENTO ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html[data-skin] .ice-dot,
+  html[data-skin] .certificate,
+  html[data-skin] .method-stop {
+    transition: none;
+  }
+  html[data-skin] .certificate:hover,
+  html[data-skin] .method-stop:hover {
+    transform: none;
+  }
+  html[data-skin] .project-surface::after {
+    display: none;
+  }
+}

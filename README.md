@@ -18,6 +18,8 @@ Abra http://127.0.0.1:4173. A pasta `dist` contém a versão pré-compilada e po
 - `dist/style.css`: identidade visual, layouts responsivos e preferências de movimento reduzido.
 - `dist/app.js`: estudos de caso, certificados, navegação, checkout demonstrativo e envio do formulário.
 - `dist/sculpture.js`: malha de nó toroidal, shaders de reflexo de estúdio e ciclo de renderização WebGL.
+- `dist/goat.css`: tema Pixel — tokens das sete variacoes de cor, vidro escuro e tipografia condensada. Todas as regras ficam sob `html[data-skin]`, entao o arquivo nao altera nada com o tema Claro ativo.
+- `dist/goat.js`: troca de tema, campo de LEDs em canvas 2D e o cristal em WebGL do tema Pixel.
 - `dist/content.js`: projetos, decisões técnicas, situação de cada entrega e links de validação dos certificados.
 - `dist/assets`: foto, marcas, certificados e currículo originais.
 - `render-content.mjs`: gera a apresentação estática de projetos e certificados; execute `npm run build` após editar seus dados.
@@ -27,6 +29,17 @@ Abra http://127.0.0.1:4173. A pasta `dist` contém a versão pré-compilada e po
 As informações foram extraídas do repositório público `Fidelisss07/Portifolio` em 26/09/2026. A situação dos projetos é declarada conforme essa fonte, sem reclassificar prévias como entregas comerciais. O repositório original não foi alterado.
 
 `import-content.mjs` é um utilitário de migração que usa a cópia original em `../Portifolio`. Ele não é necessário para executar ou publicar este projeto.
+
+## Dois temas principais
+
+O cabeçalho tem dois controles. O botão **Claro / Pixel** troca o tema principal; cada um tem suas próprias variações de cor.
+
+- **Claro** (o tema original): o seletor “Tema” abre oito paletas, cada uma com sua escultura procedural.
+- **Pixel**: fundo escuro com uma grade de LEDs que acendem e apagam, painéis de vidro e um cristal facetado em WebGL no lugar da escultura. Sete variações: Gelo (padrão), Roxo, Rosa, Ciano, Verde, Vermelho e Amarelo, escolhidas pelas bolinhas no topo — navegáveis pelas setas do teclado.
+
+O tema Pixel vive inteiro no atributo `data-skin` da raiz. Sem ele, o site é exatamente o que sempre foi; `tests/tema-pixel.test.mjs` falha se alguma regra nova escapar desse escopo.
+
+O fundo em canvas lê as cores das variáveis CSS do tema, então trocar de cor muda o fundo sem recarregar. Ele é limitado a 30 quadros por segundo, para com a aba oculta ou com o movimento pausado, e desenha um único quadro parado quando o dispositivo pede menos movimento. A escolha fica no `localStorage` e é aplicada antes da primeira pintura, para não piscar o tema errado.
 
 ## Interações e acessibilidade
 
