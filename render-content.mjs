@@ -17,7 +17,7 @@ const featured = [
     id: "goatfilter",
     image: "goatfilter-scene.webp",
     category: "APLICATIVO DESKTOP / GAMING",
-    caption: "Cor além do limite do driver.<br>Sem encostar no jogo.",
+    caption: "",
     note: "Rust · Vibrance até 200% · Grátis",
   },
   {
@@ -83,7 +83,7 @@ function renderProject(f, i, expanded) {
         <div class="project-surface${f.logo ? " brand-surface" : ""}">
           <img src="assets/${f.image}" alt="${f.logo ? "Marca" : "Imagem de apresentação"} do projeto ${name}" width="1536" height="1024" loading="lazy">
           <span class="project-overline">0${i + 1} / ${f.category}</span>
-          <div class="project-cover-copy"><h3>${name}</h3><p>${f.caption}</p><span class="cover-tags">${p.tags
+          <div class="project-cover-copy"><h3>${name}</h3>${f.caption ? `<p>${f.caption}</p>` : ""}<span class="cover-tags">${p.tags
             .slice(0, 3)
             .map((t) => `<span>${escape(t)}</span>`)
             .join("")}</span></div>
