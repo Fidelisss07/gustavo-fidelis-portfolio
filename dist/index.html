@@ -28,11 +28,17 @@
     <link rel="stylesheet" href="interactions.css" />
     <link rel="stylesheet" href="lais.css" />
     <link rel="stylesheet" href="goat.css" />
+    <link rel="stylesheet" href="looks.css" />
     <script>
       /* aplica o tema antes da primeira pintura, para nao piscar o tema errado */
       try {
-        var s = localStorage.getItem("gustavo-portfolio-skin");
-        if (s && s !== "classico") document.documentElement.dataset.skin = s;
+        var l = localStorage.getItem("gustavo-portfolio-look");
+        var c = localStorage.getItem("gustavo-portfolio-skin");
+        var casa = { pixel: "gelo", terminal: "verde", blueprint: "ciano", brutal: "amarelo", fluido: "roxo" };
+        if (l && l !== "claro") {
+          document.documentElement.dataset.look = l;
+          document.documentElement.dataset.skin = c || casa[l] || "gelo";
+        }
       } catch (e) {}
     </script>
     <script type="module" src="lais/lais.js"></script>
@@ -40,6 +46,7 @@
     <script src="sculpture.js" defer></script>
     <script src="app.js" defer></script>
     <script src="goat.js" defer></script>
+    <script src="looks.js" defer></script>
   </head>
   <body data-theme="blue">
     <canvas id="pixel-field" aria-hidden="true"></canvas>
@@ -82,9 +89,25 @@
           <button class="ice-dot" type="button" role="radio" data-ice="vermelho" aria-checked="false" tabindex="-1" aria-label="Tema Vermelho"></button>
           <button class="ice-dot" type="button" role="radio" data-ice="amarelo" aria-checked="false" tabindex="-1" aria-label="Tema Amarelo"></button>
       </div>
-      <button class="skin-switch" id="skin-switch" type="button" aria-pressed="false" aria-label="Ativar o tema Pixel">
-        <span class="skin-switch-dot" aria-hidden="true"></span><span class="skin-switch-label" id="skin-switch-label">Claro</span>
-      </button>
+      <details class="look-picker" id="look-picker">
+        <summary aria-label="Escolher tema do portfólio">
+          <span class="look-trigger-mark" aria-hidden="true"></span>
+          <span class="look-trigger-copy">Temas <span id="look-current-name">Claro</span></span>
+          <span class="look-trigger-chevron" aria-hidden="true">⌄</span>
+        </summary>
+        <div class="look-menu">
+          <p class="look-menu-kicker">SEIS PORTFÓLIOS, UM CONTEÚDO</p>
+          <div class="look-options" role="group" aria-label="Temas do portfólio">
+            <button class="look-option" type="button" data-look-select="claro" data-look-name="Claro" data-look-note="Manrope, escultura de estúdio" aria-pressed="true" aria-label="Tema Claro — Manrope, escultura de estúdio"><span class="look-chip look-chip-claro" aria-hidden="true"></span><span class="look-copy"><strong>Claro</strong><small>Manrope, escultura de estúdio</small></span></button>
+            <button class="look-option" type="button" data-look-select="pixel" data-look-name="Pixel" data-look-note="Grade de LEDs e cristal" aria-pressed="false" aria-label="Tema Pixel — Grade de LEDs e cristal"><span class="look-chip look-chip-pixel" aria-hidden="true"></span><span class="look-copy"><strong>Pixel</strong><small>Grade de LEDs e cristal</small></span></button>
+            <button class="look-option" type="button" data-look-select="terminal" data-look-name="Terminal" data-look-note="Fósforo, varredura e cursor" aria-pressed="false" aria-label="Tema Terminal — Fósforo, varredura e cursor"><span class="look-chip look-chip-terminal" aria-hidden="true"></span><span class="look-copy"><strong>Terminal</strong><small>Fósforo, varredura e cursor</small></span></button>
+            <button class="look-option" type="button" data-look-select="blueprint" data-look-name="Blueprint" data-look-note="Planta técnica que se desenha" aria-pressed="false" aria-label="Tema Blueprint — Planta técnica que se desenha"><span class="look-chip look-chip-blueprint" aria-hidden="true"></span><span class="look-copy"><strong>Blueprint</strong><small>Planta técnica que se desenha</small></span></button>
+            <button class="look-option" type="button" data-look-select="brutal" data-look-name="Brutalista" data-look-note="Papel, preto duro e steps()" aria-pressed="false" aria-label="Tema Brutalista — Papel, preto duro e steps()"><span class="look-chip look-chip-brutal" aria-hidden="true"></span><span class="look-copy"><strong>Brutalista</strong><small>Papel, preto duro e steps()</small></span></button>
+            <button class="look-option" type="button" data-look-select="fluido" data-look-name="Fluido" data-look-note="Campo de ruído e bolha viva" aria-pressed="false" aria-label="Tema Fluido — Campo de ruído e bolha viva"><span class="look-chip look-chip-fluido" aria-hidden="true"></span><span class="look-copy"><strong>Fluido</strong><small>Campo de ruído e bolha viva</small></span></button>
+          </div>
+          <p class="look-menu-status" id="look-status" role="status" aria-live="polite">Claro · Manrope, escultura de estúdio</p>
+        </div>
+      </details>
       <a class="nav-contact" href="#contato">Vamos conversar <span>↗</span></a>
     </header>
     <div class="page-progress" aria-hidden="true"><span></span></div>

@@ -1,0 +1,631 @@
+/* ============================================================
+   TEMAS ALTERNATIVOS — Terminal, Blueprint, Brutalista e Fluido.
+
+   Cada um tem fundo, tipografia, superficie e MOVIMENTO proprios;
+   nenhum repete a tecnica do outro. Todos dependem de
+   html[data-look], entao nada aqui alcanca o tema Claro, e o
+   Pixel continua inteiro em goat.css.
+
+   A base escura e os tokens vivem em goat.css; aqui cada tema
+   so redefine os tokens e o que o distingue.
+   ============================================================ */
+
+/* ============================================================
+   TERMINAL — um console de fosforo.
+   Movimento: varredura de CRT descendo, cursor piscando e texto
+   que se decodifica ao entrar na tela (em looks.js).
+   ============================================================ */
+html[data-look="terminal"] {
+  --g-bg: #04090b;
+  --g-surface: #07120e;
+  --g-card: #081511;
+  --g-text: #e4f4ea;
+  --g-dim: #6d8d7c;
+  --g-line: color-mix(in srgb, var(--g-accent) 24%, transparent);
+  --g-round: 0px;
+  --g-glass-bg: rgba(5, 16, 12, 0.74);
+  --g-glass-line: color-mix(in srgb, var(--g-accent) 34%, transparent);
+  --g-glass-blur: none;
+  --g-glass-shadow: 0 0 26px color-mix(in srgb, var(--g-accent) 9%, transparent);
+  --g-display: var(--mono);
+  --g-body: var(--mono);
+  --g-frost: 0;
+}
+/* varredura fixa: linhas finas, brilho no topo e vinheta */
+html[data-look="terminal"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -9;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--g-accent) 8%, transparent) 0 1px,
+      transparent 1px 3px
+    ),
+    radial-gradient(ellipse 130% 55% at 50% 0%, color-mix(in srgb, var(--g-accent) 11%, transparent), transparent 72%),
+    radial-gradient(ellipse 90% 75% at 50% 50%, transparent 38%, rgba(0, 0, 0, 0.74));
+}
+/* a faixa que desce: o unico movimento do fundo */
+html[data-look="terminal"] body::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 30vh;
+  z-index: -8;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    color-mix(in srgb, var(--g-accent) 9%, transparent),
+    transparent
+  );
+  animation: terminal-varredura 7.5s linear infinite;
+}
+@keyframes terminal-varredura {
+  from { top: -32vh; }
+  to { top: 100vh; }
+}
+html[data-look="terminal"] h1,
+html[data-look="terminal"] h2,
+html[data-look="terminal"] h3,
+html[data-look="terminal"] .statement,
+html[data-look="terminal"] .email-link {
+  font-family: var(--mono);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 22px color-mix(in srgb, var(--g-accent) 45%, transparent);
+}
+html[data-look="terminal"] h1 {
+  font-size: clamp(54px, 8.4vw, 118px);
+  line-height: 1.02;
+}
+/* cursor de bloco depois do nome */
+html[data-look="terminal"] h1::after {
+  content: "\2587";
+  margin-left: 0.12em;
+  color: var(--g-accent);
+  animation: terminal-cursor 1.06s steps(1, end) infinite;
+}
+@keyframes terminal-cursor {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+html[data-look="terminal"] .section-kicker::before,
+html[data-look="terminal"] .other-work-heading > span:first-child::before {
+  content: "> ";
+  color: var(--g-accent);
+}
+html[data-look="terminal"] .button-primary,
+html[data-look="terminal"] .form-footer button,
+html[data-look="terminal"] .project-open {
+  background: var(--g-accent);
+  color: var(--g-on-accent);
+  border-radius: 0;
+  box-shadow: 0 0 22px color-mix(in srgb, var(--g-accent) 32%, transparent);
+}
+html[data-look="terminal"] .project-surface,
+html[data-look="terminal"] .certificate,
+html[data-look="terminal"] .method-stop,
+html[data-look="terminal"] .method-detail,
+html[data-look="terminal"] dialog {
+  border-radius: 0;
+}
+/* o texto que se decodifica: looks.js troca os caracteres */
+html[data-look="terminal"] [data-decodificando] {
+  color: var(--g-accent);
+}
+
+/* ============================================================
+   BLUEPRINT — a planta tecnica do site.
+   Movimento: a grade desliza com o ponteiro e o objeto do inicio
+   se desenha aresta por aresta, sem parar.
+   ============================================================ */
+html[data-look="blueprint"] {
+  --g-bg: #050f19;
+  --g-surface: #071623;
+  --g-card: #07192a;
+  --g-text: #dbe9f6;
+  --g-dim: #7b98b3;
+  --g-line: color-mix(in srgb, var(--g-accent) 30%, transparent);
+  --g-round: 2px;
+  --g-glass-bg: transparent;
+  --g-glass-line: color-mix(in srgb, var(--g-accent) 40%, transparent);
+  --g-glass-blur: none;
+  --g-glass-shadow: none;
+  --g-frost: 0;
+  --grade: color-mix(in srgb, var(--g-accent) 10%, transparent);
+  --grade-forte: color-mix(in srgb, var(--g-accent) 17%, transparent);
+}
+/* duas grades, como papel milimetrado: a fina mede, a grossa divide */
+html[data-look="blueprint"] body::before {
+  content: "";
+  position: fixed;
+  inset: -60px;
+  z-index: -9;
+  pointer-events: none;
+  translate: calc(var(--pano-x, 0) * 10px) calc(var(--pano-y, 0) * 10px);
+  background-image:
+    linear-gradient(var(--grade) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grade) 1px, transparent 1px),
+    linear-gradient(var(--grade-forte) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grade-forte) 1px, transparent 1px);
+  background-size: 26px 26px, 26px 26px, 130px 130px, 130px 130px;
+}
+html[data-look="blueprint"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -8;
+  pointer-events: none;
+  background: radial-gradient(ellipse 85% 70% at 50% 50%, transparent 26%, var(--g-bg) 86%);
+}
+html[data-look="blueprint"] h1 {
+  font-size: clamp(88px, 12.5vw, 184px);
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--g-accent) 55%, transparent);
+}
+/* painel de planta: so traco, sem preenchimento nenhum */
+html[data-look="blueprint"] .certificate,
+html[data-look="blueprint"] .method-stop,
+html[data-look="blueprint"] .method-detail,
+html[data-look="blueprint"] .case-status,
+html[data-look="blueprint"] .certificate.credential-card {
+  background: transparent;
+  border: 1px solid var(--g-glass-line);
+  box-shadow: none;
+}
+/* ao passar o mouse, uma linha de construcao corre pela borda de cima */
+html[data-look="blueprint"] .certificate,
+html[data-look="blueprint"] .method-stop {
+  background-image: linear-gradient(90deg, var(--g-accent), var(--g-accent));
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  background-position: 0 0;
+  transition: background-size 0.5s var(--ease), border-color 0.3s;
+}
+html[data-look="blueprint"] .certificate:hover,
+html[data-look="blueprint"] .method-stop:hover {
+  background-size: 100% 1px;
+  border-color: var(--g-accent);
+  transform: none;
+}
+html[data-look="blueprint"] .button-primary,
+html[data-look="blueprint"] .form-footer button {
+  background: transparent;
+  border: 1px solid var(--g-accent);
+  color: var(--g-accent);
+  border-radius: 2px;
+  box-shadow: none;
+}
+html[data-look="blueprint"] .project-surface {
+  border-radius: 2px;
+  border: 1px solid var(--g-glass-line);
+}
+html[data-look="blueprint"] .project-surface::after {
+  opacity: 0.18;
+}
+
+/* ============================================================
+   BRUTALISTA — papel, preto duro e tipo gigante.
+   Movimento: nada suaviza. Tudo anda em steps(), como
+   stop-motion, inclusive a rotacao do objeto do inicio.
+   E o unico tema claro alem do original — e nada nele lembra
+   o original.
+   ============================================================ */
+html[data-look="brutal"] {
+  --g-bg: #f0ece2;
+  --g-surface: #ffffff;
+  --g-card: #ffffff;
+  --g-text: #0b0b0b;
+  --g-dim: #46443f;
+  --g-line: #0b0b0b;
+  --g-round: 0px;
+  --g-glass-bg: #ffffff;
+  --g-glass-line: #0b0b0b;
+  --g-glass-blur: none;
+  --g-glass-shadow: 7px 7px 0 #0b0b0b;
+  --g-frost: 0;
+  color-scheme: light;
+}
+html[data-look="brutal"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -9;
+  pointer-events: none;
+  background-image: radial-gradient(#0b0b0b 1px, transparent 1px);
+  background-size: 22px 22px;
+  opacity: 0.09;
+}
+html[data-look="brutal"] h1,
+html[data-look="brutal"] h2,
+html[data-look="brutal"] .statement,
+html[data-look="brutal"] .email-link {
+  text-shadow: none;
+}
+html[data-look="brutal"] h1 {
+  font-size: clamp(96px, 15vw, 230px);
+  -webkit-text-stroke: 0;
+}
+/* o cabecalho e os controles vivem sobre papel: tudo preto */
+html[data-look="brutal"] .navigation,
+html[data-look="brutal"] .navigation nav a,
+html[data-look="brutal"] .nav-contact,
+html[data-look="brutal"] .hero,
+html[data-look="brutal"] .signature {
+  color: var(--g-text);
+}
+html[data-look="brutal"] .look-picker > summary,
+html[data-look="brutal"] .ice-dots {
+  background: #ffffff;
+  border: 2px solid #0b0b0b;
+  border-radius: 0;
+  color: #0b0b0b;
+  box-shadow: 4px 4px 0 #0b0b0b;
+  backdrop-filter: none;
+}
+html[data-look="brutal"] .look-trigger-chevron {
+  color: #0b0b0b;
+}
+html[data-look="brutal"] .ice-dot {
+  border-radius: 0;
+  box-shadow: 0 0 0 2px #0b0b0b;
+}
+html[data-look="brutal"] .ice-dot[aria-checked="true"] {
+  box-shadow: 0 0 0 2px #0b0b0b, 0 0 0 5px #f0ece2, 0 0 0 7px #0b0b0b;
+}
+html[data-look="brutal"] .hero-ambient {
+  background: linear-gradient(180deg, rgba(240, 236, 226, 0.9), rgba(240, 236, 226, 0) 60%);
+}
+/* blocos invertidos: o preto vira bloco, nao gradiente */
+html[data-look="brutal"] .engineering,
+html[data-look="brutal"] .contact {
+  background: #0b0b0b;
+  color: #f0ece2;
+  border: 0;
+  border-radius: 0;
+}
+html[data-look="brutal"] .contact {
+  border-top: 7px solid #0b0b0b;
+}
+/* os cinzas medios do tema claro somem no papel: todos escurecem */
+html[data-look="brutal"] #local-time,
+html[data-look="brutal"] .about h2 span,
+html[data-look="brutal"] .about-text .section-kicker,
+html[data-look="brutal"] .about-text > p:not(.section-kicker),
+html[data-look="brutal"] .case-blocks p,
+html[data-look="brutal"] .case-status,
+html[data-look="brutal"] .cert-heading > span,
+html[data-look="brutal"] .certificate .cert-arrow,
+html[data-look="brutal"] .certificate small,
+html[data-look="brutal"] .certificate-key,
+html[data-look="brutal"] .certificate-group-heading > span,
+html[data-look="brutal"] .checkout legend,
+html[data-look="brutal"] .dialog-intro,
+html[data-look="brutal"] .dialog-tags span,
+html[data-look="brutal"] .hero-bottom,
+html[data-look="brutal"] .hero-bottom > a,
+html[data-look="brutal"] .hero-description p,
+html[data-look="brutal"] .hero-intro,
+html[data-look="brutal"] .lab-disclosure > summary,
+html[data-look="brutal"] .manifesto > .section-kicker,
+html[data-look="brutal"] .manifesto-foot p,
+html[data-look="brutal"] .mini-index,
+html[data-look="brutal"] .motion-toggle,
+html[data-look="brutal"] .object-label,
+html[data-look="brutal"] .other-work-heading,
+html[data-look="brutal"] .photo-caption,
+html[data-look="brutal"] .private-repo,
+html[data-look="brutal"] .project-bottom,
+html[data-look="brutal"] .project-row > p,
+html[data-look="brutal"] .project-row-index,
+html[data-look="brutal"] .row-actions > a,
+html[data-look="brutal"] .section-top .section-kicker,
+html[data-look="brutal"] .section-top > p,
+html[data-look="brutal"] .section-top h2 span,
+html[data-look="brutal"] .stack-line,
+html[data-look="brutal"] .system-caption {
+  color: var(--g-dim);
+}
+/* dentro dos blocos invertidos o cinza precisa clarear de novo */
+html[data-look="brutal"] .engineering h2 span,
+html[data-look="brutal"] .engineering-columns p,
+html[data-look="brutal"] .engineering-heading > .section-kicker,
+html[data-look="brutal"] .engineering-heading > p:last-child,
+html[data-look="brutal"] .lab > div > p:not(.section-kicker),
+html[data-look="brutal"] .lab > div > small {
+  color: #bdb8ac;
+}
+/* superficie brutalista: borda grossa e sombra dura, sem desfoque */
+html[data-look="brutal"] .certificate,
+html[data-look="brutal"] .certificate.credential-card,
+html[data-look="brutal"] .method-stop,
+html[data-look="brutal"] .method-detail,
+html[data-look="brutal"] .case-status,
+html[data-look="brutal"] .dialog-tags span,
+html[data-look="brutal"] dialog {
+  background: #ffffff;
+  border: 3px solid #0b0b0b;
+  border-radius: 0;
+  box-shadow: 7px 7px 0 #0b0b0b;
+  backdrop-filter: none;
+}
+html[data-look="brutal"] .button-primary,
+html[data-look="brutal"] .form-footer button,
+html[data-look="brutal"] .project-open {
+  background: var(--g-accent);
+  color: #0b0b0b;
+  border: 3px solid #0b0b0b;
+  border-radius: 0;
+  box-shadow: 5px 5px 0 #0b0b0b;
+}
+/* stop-motion: toda transicao anda aos trancos */
+html[data-look="brutal"] .certificate,
+html[data-look="brutal"] .method-stop,
+html[data-look="brutal"] .button-primary,
+html[data-look="brutal"] .project-surface,
+html[data-look="brutal"] .look-option,
+html[data-look="brutal"] .ice-dot,
+html[data-look="brutal"] .nav-contact,
+html[data-look="brutal"] .navigation nav a {
+  transition-timing-function: steps(4, end);
+  transition-duration: 0.2s;
+}
+html[data-look="brutal"] .certificate:hover,
+html[data-look="brutal"] .method-stop:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 12px 12px 0 #0b0b0b;
+  background: #ffffff;
+}
+html[data-look="brutal"] .project-surface::after {
+  display: none;
+}
+html[data-look="brutal"] .project-row:hover {
+  background: var(--g-accent);
+}
+html[data-look="brutal"] .route-track {
+  stroke: #0b0b0b33;
+}
+html[data-look="brutal"] .route-active {
+  stroke: #0b0b0b;
+}
+html[data-look="brutal"] .timeline article::before {
+  background: #ffffff;
+  border-color: #0b0b0b;
+}
+html[data-look="brutal"] .credential-document,
+html[data-look="brutal"] .credential-document::before {
+  background: #f0ece2;
+  border-color: #0b0b0b;
+}
+
+/* ============================================================
+   FLUIDO — nenhuma aresta. O oposto exato do Pixel.
+   Movimento: duas manchas enormes e desfocadas girando em
+   sentidos opostos. Fluxo continuo, sem grade e sem pisca.
+   ============================================================ */
+html[data-look="fluido"] {
+  --g-bg: #080611;
+  --g-surface: #0f0a1d;
+  --g-card: #140d26;
+  --g-text: #f4f1ff;
+  --g-dim: #a79fc2;
+  --g-line: rgba(255, 255, 255, 0.1);
+  --g-round: 30px;
+  --g-glass-bg: rgba(22, 16, 40, 0.4);
+  --g-glass-line: rgba(255, 255, 255, 0.11);
+  --g-glass-blur: blur(28px) saturate(1.7);
+  --g-glass-shadow: 0 22px 64px rgba(0, 0, 0, 0.5);
+  --g-display: var(--g-body);
+  --g-frost: 0;
+}
+html[data-look="fluido"] body::before,
+html[data-look="fluido"] body::after {
+  content: "";
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 170vmax;
+  height: 170vmax;
+  margin: -85vmax 0 0 -85vmax;
+  z-index: -9;
+  pointer-events: none;
+  filter: blur(90px);
+  will-change: transform;
+}
+html[data-look="fluido"] body::before {
+  background:
+    radial-gradient(circle at 32% 36%, color-mix(in srgb, var(--g1) 62%, transparent), transparent 34%),
+    radial-gradient(circle at 68% 60%, color-mix(in srgb, var(--g2) 55%, transparent), transparent 36%);
+  opacity: 0.72;
+  animation: fluido-a 52s linear infinite;
+}
+html[data-look="fluido"] body::after {
+  background:
+    radial-gradient(circle at 60% 30%, color-mix(in srgb, var(--g3) 58%, transparent), transparent 32%),
+    radial-gradient(circle at 38% 70%, color-mix(in srgb, var(--g1) 42%, transparent), transparent 38%);
+  opacity: 0.55;
+  z-index: -10;
+  animation: fluido-b 71s linear infinite;
+}
+@keyframes fluido-a {
+  from { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.18); }
+  to { transform: rotate(360deg) scale(1); }
+}
+@keyframes fluido-b {
+  from { transform: rotate(360deg) scale(1.12); }
+  50% { transform: rotate(180deg) scale(0.9); }
+  to { transform: rotate(0deg) scale(1.12); }
+}
+/* tipografia larga e minuscula: nada de condensado nem de caixa alta */
+html[data-look="fluido"] h1,
+html[data-look="fluido"] h2,
+html[data-look="fluido"] .statement,
+html[data-look="fluido"] .email-link {
+  font-family: var(--g-body);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+}
+html[data-look="fluido"] h1 {
+  font-size: clamp(74px, 11vw, 168px);
+}
+html[data-look="fluido"] .button-primary,
+html[data-look="fluido"] .form-footer button,
+html[data-look="fluido"] .project-open {
+  border-radius: 40px;
+}
+html[data-look="fluido"] .certificate,
+html[data-look="fluido"] .method-stop,
+html[data-look="fluido"] .method-detail,
+html[data-look="fluido"] .project-surface,
+html[data-look="fluido"] dialog {
+  border-radius: 30px;
+}
+html[data-look="fluido"] .certificate:hover,
+html[data-look="fluido"] .method-stop:hover {
+  transform: translateY(-7px) scale(1.015);
+}
+
+/* ---------- menos movimento: nenhum tema anima sozinho ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html[data-look] body::before,
+  html[data-look] body::after,
+  html[data-look] h1::after {
+    animation: none;
+  }
+  html[data-look="terminal"] body::after {
+    display: none;
+  }
+}
+
+/* ---------- o veu do inicio muda de tema para tema ---------- */
+/* Blueprint: quase nada, para a grade continuar legivel atras do texto */
+html[data-look="blueprint"] .hero-ambient {
+  background: linear-gradient(
+    100deg,
+    rgba(5, 15, 25, 0.9) 0%,
+    rgba(5, 15, 25, 0.62) 38%,
+    rgba(5, 15, 25, 0) 66%
+  );
+}
+/* Fluido: so o bastante para o texto nao brigar com as manchas */
+html[data-look="fluido"] .hero-ambient {
+  background: linear-gradient(
+    100deg,
+    rgba(8, 6, 17, 0.88) 0%,
+    rgba(8, 6, 17, 0.5) 42%,
+    rgba(8, 6, 17, 0) 70%
+  );
+}
+/* Terminal: escurece o centro para o fosforo nao lavar a leitura */
+html[data-look="terminal"] .hero-ambient {
+  background: linear-gradient(
+    100deg,
+    rgba(4, 9, 11, 0.92) 0%,
+    rgba(4, 9, 11, 0.6) 40%,
+    rgba(4, 9, 11, 0) 68%
+  );
+}
+
+/* ---------- Brutalista: o nome vira cartaz ---------- */
+html[data-look="brutal"] .title-line:nth-child(1) {
+  color: #0b0b0b;
+}
+/* a segunda linha sai vazada: contorno em vez de cinza, que no papel
+   nao teria contraste nenhum */
+html[data-look="brutal"] .title-line:nth-child(2) {
+  color: transparent;
+  -webkit-text-stroke: 3px #0b0b0b;
+}
+html[data-look="brutal"] .title-period {
+  color: var(--g-accent);
+  -webkit-text-stroke: 3px #0b0b0b;
+}
+
+/* o card de projeto mostra uma imagem e tem legenda clara por cima:
+   no Brutalista ele vira moldura preta, nao superficie branca */
+html[data-look="brutal"] .project-surface {
+  background: #0b0b0b;
+  border: 3px solid #0b0b0b;
+  border-radius: 0;
+  box-shadow: 9px 9px 0 #0b0b0b;
+}
+html[data-look="brutal"] .project-open {
+  background: #f0ece2;
+  color: #0b0b0b;
+  border: 0;
+  box-shadow: none;
+}
+/* o acento amarelo desaparece no branco: dentro de superficie clara
+   ele deixa de ser cor de texto e vira marca-texto */
+html[data-look="brutal"] .certificate a,
+html[data-look="brutal"] .cert-link,
+html[data-look="brutal"] .method-stop a,
+html[data-look="brutal"] .row-actions > a,
+html[data-look="brutal"] .project-bottom a {
+  color: #0b0b0b;
+  box-shadow: inset 0 -0.62em 0 var(--g-accent);
+  text-decoration: none;
+}
+html[data-look="brutal"] .certificate a:hover,
+html[data-look="brutal"] .row-actions > a:hover,
+html[data-look="brutal"] .project-bottom a:hover {
+  box-shadow: inset 0 -1.1em 0 var(--g-accent);
+}
+/* o rodape e um bloco preto: a assinatura e os rotulos clareiam */
+html[data-look="brutal"] .contact .signature,
+html[data-look="brutal"] .contact a,
+html[data-look="brutal"] .contact p,
+html[data-look="brutal"] .contact span,
+html[data-look="brutal"] .contact small,
+html[data-look="brutal"] .contact h2 {
+  color: #f0ece2;
+}
+html[data-look="brutal"] .contact .section-kicker,
+html[data-look="brutal"] .contact .manifesto-foot p {
+  color: #a8a396;
+}
+
+/* ---------- Brutalista: o acento nao serve como cor de texto ---------- */
+/* amarelo sobre papel nao tem contraste nenhum; vira bloco com
+   numero preto em cima, que e como um cartaz faria mesmo */
+html[data-look="brutal"] .method-stop > span:first-child,
+html[data-look="brutal"] .method-detail-index {
+  background: var(--g-accent);
+  color: #0b0b0b;
+  padding: 2px 8px;
+  border: 2px solid #0b0b0b;
+}
+html[data-look="brutal"] .cert-arrow,
+html[data-look="brutal"] .title-period {
+  color: #0b0b0b;
+}
+/* dentro dos blocos pretos o cinza escuro some: clareia de novo */
+html[data-look="brutal"] .engineering .stack-line,
+html[data-look="brutal"] .engineering .stack-line span,
+html[data-look="brutal"] .contact .stack-line,
+html[data-look="brutal"] .contact .stack-line span,
+html[data-look="brutal"] .engineering .system-caption,
+html[data-look="brutal"] .engineering .object-label {
+  color: #bdb8ac;
+}
+
+/* o numero e um selo, nao uma faixa que atravessa o card */
+html[data-look="brutal"] .method-stop > span:first-child,
+html[data-look="brutal"] .method-detail-index {
+  display: inline-block;
+  width: fit-content;
+}
+/* a segunda linha dos titulos e cinza no tema Claro; no papel ela
+   sai vazada, igual ao nome do inicio */
+html[data-look="brutal"] .section-top h2 span,
+html[data-look="brutal"] .method-heading h2 span,
+html[data-look="brutal"] .about h2 span {
+  color: transparent;
+  -webkit-text-stroke: 2px #0b0b0b;
+}

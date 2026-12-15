@@ -1,78 +1,112 @@
 /* ============================================================
-   TEMA PIXEL — troca de tema, campo de LEDs e cristal 3D.
-   Nada aqui roda enquanto o tema claro estiver ativo, fora o
-   proprio seletor. O arquivo nao toca em app.js nem em
-   sculpture.js: conversa com eles so por eventos e classes
-   que o projeto ja usa (portfolio:motion, .motion-paused).
+   TEMAS — cinco temas principais, cada um com as mesmas sete
+   variacoes de cor.
+
+   Dois atributos na raiz, e so isso:
+     data-look  = tema principal (ausente = Claro, o original)
+     data-skin  = variacao de cor
+
+   Nada aqui roda com o tema Claro ativo, fora o proprio menu.
+   O arquivo nao toca em app.js nem em sculpture.js: conversa com
+   eles so por eventos e classes que o projeto ja usa
+   (portfolio:motion, .motion-paused).
    ============================================================ */
 (() => {
   const root = document.documentElement;
-  const STORE = "gustavo-portfolio-skin";
-  const THEMES = [
-    ["gelo", "Gelo"],
-    ["roxo", "Roxo"],
-    ["rosa", "Rosa"],
-    ["ciano", "Ciano"],
-    ["verde", "Verde"],
-    ["vermelho", "Vermelho"],
-    ["amarelo", "Amarelo"],
-  ];
-  const IDS = THEMES.map(([id]) => id);
-  const DEFAULT = "gelo";
+  const LOOK_STORE = "gustavo-portfolio-look";
+  const COLOR_STORE = "gustavo-portfolio-skin";
+  const LOOKS = ["claro", "pixel", "terminal", "blueprint", "brutal", "fluido"];
+  const COLORS = ["gelo", "roxo", "rosa", "ciano", "verde", "vermelho", "amarelo"];
+  const DEFAULT_COLOR = "gelo";
+  // cada tema chega na cor que melhor o apresenta; assim que o
+  // visitante escolhe uma cor, a escolha dele passa a mandar
+  const COR_DA_CASA = {
+    pixel: "gelo",
+    terminal: "verde",
+    blueprint: "ciano",
+    brutal: "amarelo",
+    fluido: "roxo",
+  };
 
-  const skinButton = document.querySelector("#skin-switch");
+  const picker = document.querySelector("#look-picker");
+  const lookButtons = [...document.querySelectorAll("[data-look-select]")];
+  const lookName = document.querySelector("#look-current-name");
+  const lookStatus = document.querySelector("#look-status");
   const dots = [...document.querySelectorAll(".ice-dot")];
-  const skinLabel = document.querySelector("#skin-switch-label");
-  if (!skinButton || !dots.length) return;
+  if (!picker || !lookButtons.length || !dots.length) return;
 
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  let lastIce = DEFAULT;
+  let look = "claro";
+  let color = DEFAULT_COLOR;
+  let corEscolhida = false;
   try {
-    const saved = localStorage.getItem(STORE);
-    if (saved && IDS.includes(saved)) lastIce = saved;
+    const l = localStorage.getItem(LOOK_STORE);
+    const c = localStorage.getItem(COLOR_STORE);
+    if (LOOKS.includes(l)) look = l;
+    if (COLORS.includes(c)) {
+      color = c;
+      corEscolhida = true;
+    }
   } catch {}
 
-  function save(value) {
-    try {
-      localStorage.setItem(STORE, value);
-    } catch {}
-  }
-
-  /* applySkin(null) volta ao tema claro; applySkin("gelo") entra no pixel. */
-  function applySkin(id) {
-    const pixel = id && IDS.includes(id);
-    if (pixel) {
-      root.dataset.skin = id;
-      lastIce = id;
+  function apply({ look: nextLook = look, color: nextColor, cordoVisitante = false } = {}) {
+    look = LOOKS.includes(nextLook) ? nextLook : "claro";
+    if (cordoVisitante) corEscolhida = true;
+    if (COLORS.includes(nextColor)) color = nextColor;
+    else if (!corEscolhida) color = COR_DA_CASA[look] ?? DEFAULT_COLOR;
+    const alt = look !== "claro";
+    if (alt) {
+      root.dataset.look = look;
+      root.dataset.skin = color;
     } else {
+      delete root.dataset.look;
       delete root.dataset.skin;
     }
-    skinButton.setAttribute("aria-pressed", String(!!pixel));
-    skinButton.setAttribute(
-      "aria-label",
-      pixel ? "Voltar para o tema Claro" : "Ativar o tema Pixel",
-    );
-    if (skinLabel) skinLabel.textContent = pixel ? "Pixel" : "Claro";
+    const button = lookButtons.find((b) => b.dataset.lookSelect === look);
+    lookButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+    if (lookName) lookName.textContent = button?.dataset.lookName ?? "Claro";
+    if (lookStatus)
+      lookStatus.textContent = `${button?.dataset.lookName ?? "Claro"} · ${button?.dataset.lookNote ?? ""}`;
     dots.forEach((dot) => {
-      const on = pixel && dot.dataset.ice === id;
+      const on = alt && dot.dataset.ice === color;
       dot.setAttribute("aria-checked", String(on));
-      dot.tabIndex = on || (!pixel && dot.dataset.ice === lastIce) ? 0 : -1;
+      dot.tabIndex = dot.dataset.ice === color ? 0 : -1;
     });
-    save(pixel ? id : "classico");
+    try {
+      localStorage.setItem(LOOK_STORE, look);
+      // so guarda a cor depois que o visitante escolher uma: antes
+      // disso cada tema abre na cor da casa dele
+      if (corEscolhida) localStorage.setItem(COLOR_STORE, color);
+    } catch {}
     document.dispatchEvent(
-      new CustomEvent("portfolio:skinchange", { detail: { skin: pixel ? id : null } }),
+      new CustomEvent("portfolio:lookchange", { detail: { look: alt ? look : null, color } }),
     );
   }
 
-  skinButton.addEventListener("click", () => {
-    applySkin(root.dataset.skin ? null : lastIce);
+  lookButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      apply({ look: button.dataset.lookSelect });
+      picker.open = false;
+      picker.querySelector("summary").focus();
+    });
+  });
+  document.addEventListener("click", (event) => {
+    if (picker.open && !picker.contains(event.target)) picker.open = false;
+  });
+  picker.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && picker.open) {
+      picker.open = false;
+      picker.querySelector("summary").focus();
+    }
   });
 
+  /* as bolinhas trocam a cor; se o visitante ainda estiver no Claro,
+     escolher uma cor entra no ultimo tema usado (ou no Pixel) */
   dots.forEach((dot) => {
-    dot.addEventListener("click", () => applySkin(dot.dataset.ice));
+    dot.addEventListener("click", () =>
+      apply({ color: dot.dataset.ice, look: look === "claro" ? "pixel" : look, cordoVisitante: true }),
+    );
   });
-
-  /* setas navegam entre as bolinhas, como manda um radiogroup */
   document.querySelector("#ice-dots")?.addEventListener("keydown", (event) => {
     const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
     let next = null;
@@ -83,13 +117,13 @@
     else if (event.key === "End") next = dots[dots.length - 1];
     if (!next) return;
     event.preventDefault();
-    applySkin(next.dataset.ice);
+    apply({ color: next.dataset.ice, look: look === "claro" ? "pixel" : look, cordoVisitante: true });
     next.focus();
   });
 
   /* o atributo ja foi escrito antes da pintura pelo script do <head>;
      aqui so sincronizamos os controles com o que esta na tela. */
-  applySkin(root.dataset.skin || null);
+  apply();
 
   /* ---------- paleta: lida das variaveis CSS, nunca fixada aqui ---------- */
   const palette = { g1: [255, 255, 255], g2: [215, 220, 255], g3: [169, 184, 255], frost: 1 };
@@ -334,7 +368,7 @@
     raf = 0;
   }
   function start() {
-    if (raf || !root.dataset.skin) return;
+    if (raf || root.dataset.look !== "pixel") return;
     if (still()) {
       // sem movimento: um quadro parado, nada de pisca
       active.length = 0;
@@ -356,7 +390,7 @@
   window.addEventListener("resize", () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
-      if (!root.dataset.skin) return;
+      if (root.dataset.look !== "pixel") return;
       layout();
       restart();
     }, 140);
@@ -368,18 +402,18 @@
   document.addEventListener("portfolio:motion", restart);
   reduced.addEventListener("change", restart);
 
-  document.addEventListener("portfolio:skinchange", (event) => {
-    if (!event.detail.skin) {
+  document.addEventListener("portfolio:lookchange", (event) => {
+    readPalette();
+    if (event.detail.look !== "pixel") {
       stop();
       return;
     }
-    readPalette();
     layout();
     restart();
   });
 
-  if (root.dataset.skin) {
-    readPalette();
+  readPalette();
+  if (root.dataset.look === "pixel") {
     layout();
     start();
   }
@@ -395,6 +429,9 @@
   if (!shard) return;
   let gl = null,
     program = null,
+    bufSolido = null,
+    bufArame = null,
+    contaArame = 0,
     count = 0,
     uni = {},
     crystalRaf = 0,
@@ -429,6 +466,7 @@
     });
     // normais planas: cada triangulo ganha seus proprios vertices
     const data = [];
+    const linhas = [];
     for (const [a, b, c] of faces) {
       const A = points[a], B = points[b], C = points[c];
       const u = [B[0] - A[0], B[1] - A[1], B[2] - A[2]];
@@ -436,16 +474,28 @@
       let n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
       n = unit(n);
       for (const P of [A, B, C]) data.push(P[0], P[1], P[2], n[0], n[1], n[2]);
+      // as tres arestas do triangulo, para desenhar em linhas
+      for (const [P, Q] of [[A, B], [B, C], [C, A]])
+        linhas.push(P[0], P[1], P[2], n[0], n[1], n[2], Q[0], Q[1], Q[2], n[0], n[1], n[2]);
     }
-    return new Float32Array(data);
+    return { solido: new Float32Array(data), arame: new Float32Array(linhas) };
   }
 
   const VERT = `
+    precision mediump float;
     attribute vec3 position; attribute vec3 normal;
     uniform mat4 model; uniform mat4 projection;
+    uniform float morph; uniform float time;
     varying vec3 vPos; varying vec3 vNormal;
     void main(){
-      vec4 p = model * vec4(position, 1.);
+      vec3 base = position;
+      // no Fluido a peca respira: os vertices andam pela propria normal
+      if (morph > 0.) {
+        float onda = sin(base.x * 2.3 + time * .9) * cos(base.y * 1.9 - time * .7)
+                   + sin(base.z * 2.7 + time * 1.1);
+        base += normal * onda * morph * .22;
+      }
+      vec4 p = model * vec4(base, 1.);
       vPos = p.xyz; vNormal = mat3(model) * normal;
       gl_Position = projection * vec4(p.xyz - vec3(0., 0., 5.8), 1.);
     }`;
@@ -454,7 +504,12 @@
     varying vec3 vPos; varying vec3 vNormal;
     uniform vec3 c1; uniform vec3 c2; uniform vec3 c3;
     uniform vec2 pointer; uniform float time; uniform float frost; uniform float gain;
+    uniform float wire; uniform float chapado;
     void main(){
+      // arame (Terminal, Blueprint) e silhueta chapada (Brutalista)
+      // nao precisam de iluminacao nenhuma
+      if (wire > .5) { gl_FragColor = vec4(mix(c1, vec3(1.), .2) * gain, 1.); return; }
+      if (chapado > .5) { gl_FragColor = vec4(vec3(.043), 1.); return; }
       vec3 n = normalize(vNormal);
       vec3 view = normalize(vec3(0., 0., 5.8) - vPos);
       float fres = pow(1. - max(0., dot(n, view)), 2.6);
@@ -518,23 +573,19 @@
     }
     gl.useProgram(program);
     const geo = buildGeometry();
-    count = geo.length / 6;
-    const buffer = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, geo, gl.STATIC_DRAW);
-    for (const [name, offset] of [["position", 0], ["normal", 12]]) {
-      const loc = gl.getAttribLocation(program, name);
-      gl.enableVertexAttribArray(loc);
-      gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 24, offset);
-    }
-    for (const name of ["model", "projection", "c1", "c2", "c3", "pointer", "time", "frost", "gain"])
+    count = geo.solido.length / 6;
+    contaArame = geo.arame.length / 6;
+    bufSolido = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, bufSolido);
+    gl.bufferData(gl.ARRAY_BUFFER, geo.solido, gl.STATIC_DRAW);
+    bufArame = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, bufArame);
+    gl.bufferData(gl.ARRAY_BUFFER, geo.arame, gl.STATIC_DRAW);
+    for (const name of ["model", "projection", "c1", "c2", "c3", "pointer", "time", "frost",
+                        "gain", "wire", "chapado", "morph"])
       uni[name] = gl.getUniformLocation(program, name);
-    // soma em vez de ocultar: sem profundidade e sem descarte de face,
-    // o que se ve e a luz atravessando todas as facetas
-    gl.disable(gl.DEPTH_TEST);
     gl.disable(gl.CULL_FACE);
     gl.enable(gl.BLEND);
-    gl.blendFunc(gl.ONE, gl.ONE);
     gl.clearColor(0, 0, 0, 0);
     born = performance.now();
     return true;
@@ -550,7 +601,26 @@
     return r.width / r.height;
   }
 
+  /* cada tema desenha o mesmo cristal de um jeito proprio */
+  const MODOS = {
+    pixel:     { solido: 1, arame: 0, soma: 1, profundidade: 0, nucleo: 1, morph: 0, escala: 0.90, passos: 0 },
+    terminal:  { solido: 0, arame: 1, soma: 1, profundidade: 0, nucleo: 1, morph: 0, escala: 0.92, passos: 0 },
+    blueprint: { solido: 0, arame: 1, soma: 1, profundidade: 0, nucleo: 0, morph: 0, escala: 0.96, passos: 0, desenha: 1 },
+    brutal:    { solido: 1, arame: 1, soma: 0, profundidade: 1, nucleo: 0, morph: 0, escala: 0.88, passos: 12, chapado: 1 },
+    fluido:    { solido: 1, arame: 0, soma: 1, profundidade: 0, nucleo: 1, morph: 1, escala: 0.98, passos: 0 },
+  };
+
+  function aponta(buffer) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    for (const [name, offset] of [["position", 0], ["normal", 12]]) {
+      const loc = gl.getAttribLocation(program, name);
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 24, offset);
+    }
+  }
+
   function drawCrystal(now) {
+    const m = MODOS[root.dataset.look] || MODOS.pixel;
     const aspect = sizeCrystal();
     const f = 1 / Math.tan(0.62 / 2);
     gl.uniformMatrix4fv(uni.projection, false, new Float32Array([
@@ -559,15 +629,21 @@
       0, 0, -1.002, -1,
       0, 0, -0.2002, 0,
     ]));
-    const t = still() ? 2.4 : (now - born) / 1000;
-    const rx = 0.32 + Math.sin(t * 0.17) * 0.24 + panY * 0.3;
-    const ry = t * 0.21 + panX * 0.45;
-    const model = (ax, ay, s) => {
+    let t = still() ? 2.4 : (now - born) / 1000;
+    let rx = 0.32 + Math.sin(t * 0.17) * 0.24 + panY * 0.3;
+    let ry = t * 0.21 + panX * 0.45;
+    // Brutalista nao suaviza nada: a rotacao anda aos saltos
+    if (m.passos) {
+      const salto = (2 * Math.PI) / m.passos;
+      rx = Math.round(rx / salto) * salto;
+      ry = Math.round(ry / salto) * salto;
+    }
+    const model = (ax, ay, sc) => {
       const cx = Math.cos(ax), sx = Math.sin(ax), cy = Math.cos(ay), sy = Math.sin(ay);
       return new Float32Array([
-        cy * s, 0, -sy * s, 0,
-        sy * sx * s, cx * s, cy * sx * s, 0,
-        sy * cx * s, -sx * s, cy * cx * s, 0,
+        cy * sc, 0, -sy * sc, 0,
+        sy * sx * sc, cx * sc, cy * sx * sc, 0,
+        sy * cx * sc, -sx * sc, cy * cx * sc, 0,
         0, 0, 0, 1,
       ]);
     };
@@ -578,15 +654,48 @@
     gl.uniform2f(uni.pointer, panX, -panY);
     gl.uniform1f(uni.time, t);
     gl.uniform1f(uni.frost, palette.frost);
-    gl.clear(gl.COLOR_BUFFER_BIT);
-    // casca externa
-    gl.uniformMatrix4fv(uni.model, false, model(rx, ry, 0.9));
-    gl.uniform1f(uni.gain, 0.82);
-    gl.drawArrays(gl.TRIANGLES, 0, count);
-    // nucleo girando ao contrario: da volume ao que esta "dentro"
-    gl.uniformMatrix4fv(uni.model, false, model(-rx * 0.8, -ry * 0.65, 0.46));
-    gl.uniform1f(uni.gain, 0.4);
-    gl.drawArrays(gl.TRIANGLES, 0, count);
+    gl.uniform1f(uni.morph, m.morph);
+
+    if (m.soma) gl.blendFunc(gl.ONE, gl.ONE);
+    else gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    if (m.profundidade) gl.enable(gl.DEPTH_TEST);
+    else gl.disable(gl.DEPTH_TEST);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+    if (m.solido) {
+      aponta(bufSolido);
+      gl.uniform1f(uni.wire, 0);
+      gl.uniform1f(uni.chapado, m.chapado || 0);
+      gl.uniformMatrix4fv(uni.model, false, model(rx, ry, m.escala));
+      gl.uniform1f(uni.gain, 0.82);
+      gl.drawArrays(gl.TRIANGLES, 0, count);
+      if (m.nucleo) {
+        // nucleo girando ao contrario: da volume ao que esta "dentro"
+        gl.uniformMatrix4fv(uni.model, false, model(-rx * 0.8, -ry * 0.65, m.escala * 0.51));
+        gl.uniform1f(uni.gain, 0.4);
+        gl.drawArrays(gl.TRIANGLES, 0, count);
+      }
+    }
+    if (m.arame) {
+      aponta(bufArame);
+      gl.uniform1f(uni.wire, 1);
+      gl.uniform1f(uni.chapado, 0);
+      gl.uniformMatrix4fv(uni.model, false, model(rx, ry, m.escala));
+      gl.uniform1f(uni.gain, m.solido ? 0.9 : m.desenha ? 0.55 : 0.8);
+      // Blueprint se desenha sozinho: so um prefixo das arestas aparece,
+      // e o prefixo cresce em laco, como um traco sendo puxado
+      let ate = contaArame;
+      if (m.desenha && !still()) {
+        const volta = (t % 7) / 7;
+        ate = Math.max(2, Math.round(contaArame * Math.min(1, volta * 1.9)) & ~1);
+      }
+      gl.drawArrays(gl.LINES, 0, ate);
+      if (m.nucleo) {
+        gl.uniformMatrix4fv(uni.model, false, model(-rx * 0.8, -ry * 0.65, m.escala * 0.51));
+        gl.uniform1f(uni.gain, 0.42);
+        gl.drawArrays(gl.LINES, 0, contaArame);
+      }
+    }
   }
 
   function crystalLoop(now) {
@@ -594,7 +703,7 @@
     drawCrystal(now);
   }
   function startCrystal() {
-    if (!root.dataset.skin || crystalRaf) return;
+    if (!root.dataset.look || crystalRaf) return;
     if (!initCrystal()) return;
     if (still()) {
       drawCrystal(performance.now());
@@ -607,9 +716,10 @@
     crystalRaf = 0;
   }
 
-  document.addEventListener("portfolio:skinchange", (event) => {
-    if (!event.detail.skin) return stopCrystal();
+  document.addEventListener("portfolio:lookchange", (event) => {
+    if (!event.detail.look) return stopCrystal();
     startCrystal();
+    if (gl && still()) drawCrystal(performance.now());
   });
   document.addEventListener("portfolio:motion", () => {
     stopCrystal();
@@ -620,7 +730,7 @@
     else startCrystal();
   });
   window.addEventListener("resize", () => {
-    if (gl && root.dataset.skin && still()) drawCrystal(performance.now());
+    if (gl && root.dataset.look && still()) drawCrystal(performance.now());
   });
-  if (root.dataset.skin) startCrystal();
+  if (root.dataset.look) startCrystal();
 })();

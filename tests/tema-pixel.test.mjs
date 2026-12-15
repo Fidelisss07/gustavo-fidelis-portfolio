@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const css = readFileSync("dist/goat.css", "utf8");
+const looks = readFileSync("dist/looks.css", "utf8");
 const js = readFileSync("dist/goat.js", "utf8");
 const html = readFileSync("dist/index.html", "utf8");
 
@@ -16,21 +17,19 @@ const TEMAS = {
   amarelo: ["#ffd629", "#1a1606", "#ffd629", "#ff8a3d", "#ff48a8", "#1a1206"],
 };
 
-test("o tema pixel nao alcanca o tema claro", () => {
-  // so pode existir regra fora de html[data-skin] para elementos que
-  // nascem com o tema novo; qualquer outra vazaria no tema atual
-  const proprios = /^(#pixel-field|#ice-crystal|\.skin-switch|\.ice-dot)/;
-  const limpo = css.replace(/\/\*[\s\S]*?\*\//g, "");
-  const vazamentos = [];
+function selectoresSoltos(folha, proprios) {
+  const limpo = folha.replace(/\/\*[\s\S]*?\*\//g, "");
+  const soltos = [];
   let buffer = "";
   for (const ch of limpo) {
     if (ch === "{") {
       const prelude = buffer.trim();
       buffer = "";
-      if (!prelude || prelude.startsWith("@") || /^(from|to|\d+%)$/.test(prelude)) continue;
+      if (!prelude || prelude.startsWith("@")) continue;
       for (const parte of prelude.split(",").map((s) => s.trim())) {
-        if (parte.includes("[data-skin") || proprios.test(parte)) continue;
-        vazamentos.push(parte);
+        if (!parte || /^(from|to|[\d.]+%)$/.test(parte)) continue;
+        if (parte.includes("[data-skin") || parte.includes("[data-look") || proprios.test(parte)) continue;
+        soltos.push(parte);
       }
     } else if (ch === "}" || ch === ";") {
       buffer = "";
@@ -38,7 +37,15 @@ test("o tema pixel nao alcanca o tema claro", () => {
       buffer += ch;
     }
   }
-  assert.deepEqual(vazamentos, [], "seletores sem escopo no tema pixel");
+  return soltos;
+}
+
+test("nenhum tema novo alcanca o tema Claro", () => {
+  // fora de [data-skin]/[data-look] so pode existir regra para os
+  // elementos que nascem com os temas novos; o resto vazaria no Claro
+  const proprios = /^(#pixel-field|#ice-crystal|\.ice-dot|\.look-)/;
+  assert.deepEqual(selectoresSoltos(css, proprios), [], "seletores soltos em goat.css");
+  assert.deepEqual(selectoresSoltos(looks, proprios), [], "seletores soltos em looks.css");
 });
 
 test("os sete temas guardam exatamente as cores combinadas", () => {
@@ -68,8 +75,10 @@ test("o seletor tem uma bolinha por tema, gelo primeiro, operavel por teclado", 
 
 test("a escolha e aplicada antes da primeira pintura e guardada", () => {
   const cabeca = html.slice(0, html.indexOf("</head>"));
+  assert.match(cabeca, /localStorage\.getItem\("gustavo-portfolio-look"\)/);
   assert.match(cabeca, /localStorage\.getItem\("gustavo-portfolio-skin"\)/);
-  assert.match(cabeca, /document\.documentElement\.dataset\.skin = s/);
+  assert.match(cabeca, /dataset\.look = l/);
+  assert.match(cabeca, /dataset\.skin = c \|\| casa\[l\] \|\| "gelo"/);
   assert.match(js, /try \{\s*localStorage\.setItem/, "gravar sempre dentro de try/catch");
 });
 
@@ -95,5 +104,52 @@ test("o tema claro continua carregando e com seu proprio seletor", () => {
   assert.match(html, /<body data-theme="blue">/);
   assert.match(html, /id="theme-picker"/);
   assert.match(html, /<link rel="stylesheet" href="style.css" \/>/);
-  assert.equal((html.match(/id="skin-switch"/g) ?? []).length, 1);
+  assert.equal((html.match(/id="look-picker"/g) ?? []).length, 1);
+});
+
+const looksJs = readFileSync("dist/looks.js", "utf8");
+const SEIS = ["claro", "pixel", "terminal", "blueprint", "brutal", "fluido"];
+
+test("os seis temas existem no menu, no script e no CSS", () => {
+  // o menu
+  for (const tema of SEIS)
+    assert.match(html, new RegExp(`data-look-select="${tema}"`), `falta a opcao ${tema}`);
+  assert.equal((html.match(/data-look-select=/g) ?? []).length, SEIS.length);
+  // o script conhece a mesma lista, na mesma ordem
+  assert.match(
+    js,
+    /const LOOKS = \["claro", "pixel", "terminal", "blueprint", "brutal", "fluido"\]/,
+  );
+  // cada tema novo traz o proprio bloco de tokens
+  for (const tema of ["terminal", "blueprint", "brutal", "fluido"])
+    assert.match(looks, new RegExp(`html\\[data-look="${tema}"\\] \\{`), `faltam os tokens de ${tema}`);
+});
+
+test("nenhum tema repete o movimento do outro", () => {
+  // grade de LEDs: so o Pixel
+  assert.match(css, /html\[data-look="pixel"\] #pixel-field/);
+  // varredura de CRT e cursor: so o Terminal
+  assert.match(looks, /@keyframes terminal-varredura/);
+  assert.match(looks, /@keyframes terminal-cursor/);
+  // traco que se desenha e grade que desliza: so o Blueprint
+  assert.match(js, /m\.desenha && !still\(\)/);
+  assert.match(looks, /--pano-x/);
+  // stop-motion: so o Brutalista
+  assert.match(looks, /steps\(4, end\)/);
+  assert.match(js, /brutal:.*passos: 12/);
+  // manchas girando e vertices que respiram: so o Fluido
+  assert.match(looks, /@keyframes fluido-a/);
+  assert.match(js, /fluido:.*morph: 1/);
+  // o texto que se decodifica devolve o original em qualquer saida
+  assert.match(looksJs, /const restaurar = \(\) => \{/);
+  assert.match(looksJs, /if \(root\.dataset\.look !== "terminal" \|\| parado\(\)\) return restaurar\(\);/);
+});
+
+test("todo movimento novo respeita menos movimento e aba oculta", () => {
+  assert.match(looks, /@media \(prefers-reduced-motion: reduce\)/);
+  assert.match(looksJs, /prefers-reduced-motion: reduce/);
+  assert.match(looksJs, /motion-paused/);
+  assert.match(looksJs, /visibilitychange/);
+  // o laco do Blueprint tem teto de quadros
+  assert.match(looksJs, /agora - ultimo < 1000 \/ 30/);
 });

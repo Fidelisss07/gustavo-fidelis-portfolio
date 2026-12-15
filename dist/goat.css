@@ -122,10 +122,17 @@ html[data-skin] body {
 }
 
 /* o campo de pixels: fixo, atras de tudo */
+/* as secoes grandes trazem fundo proprio do tema Claro; nos temas
+   alternativos quem pinta o fundo e a raiz, entao elas abrem caminho */
+html[data-skin] .hero,
+html[data-skin] .engineering {
+  background: transparent;
+}
+
 #pixel-field {
   display: none;
 }
-html[data-skin] #pixel-field {
+html[data-look="pixel"] #pixel-field {
   display: block;
   position: fixed;
   inset: 0;
@@ -137,7 +144,7 @@ html[data-skin] #pixel-field {
 
 /* veu central: da chao ao texto sem apagar as bordas acesas,
    que sao justamente o que o tema quer mostrar */
-html[data-skin] body::before {
+html[data-look="pixel"] body::before {
   content: "";
   position: fixed;
   inset: 0;
@@ -207,161 +214,14 @@ html[data-skin] .case-status,
 html[data-skin] .dialog-tags span,
 html[data-skin] dialog,
 html[data-skin] .ice-dots,
-html[data-skin] .skin-switch {
-  background: var(--g-glass-bg);
-  border: 1px solid var(--g-glass-line);
-  border-radius: var(--g-round);
-  backdrop-filter: var(--g-glass-blur);
-  -webkit-backdrop-filter: var(--g-glass-blur);
-  box-shadow:
-    var(--g-glass-shadow),
-    inset 0 1px 0 rgba(216, 226, 255, calc(0.22 * var(--g-frost)));
+html[data-skin] /* o menu Temas ocupa o lugar do antigo botao, ao lado das cores */
+.look-picker {
+  position: relative;
 }
-
-/* ---------- 6. SECOES: apagar o claro, deixar o pixel aparecer ---------- */
-html[data-skin] .hero,
-html[data-skin] .engineering,
-html[data-skin] .contact {
-  background: transparent;
-}
-html[data-skin] .hero {
-  color: var(--g-text);
-}
-html[data-skin] .hero-ambient {
-  background:
-    radial-gradient(ellipse 58% 70% at 17% 52%, rgba(7, 6, 10, 0.86), transparent 74%),
-    radial-gradient(ellipse at 76% 44%, color-mix(in srgb, var(--g-accent) 13%, transparent), transparent 52%),
-    linear-gradient(180deg, rgba(7, 6, 10, 0.78), rgba(7, 6, 10, 0) 58%);
-}
-html[data-skin] .engineering {
-  border-top: 1px solid var(--g-line);
-  background: linear-gradient(180deg, rgba(15, 12, 22, 0.66), rgba(7, 6, 10, 0.2));
-}
-html[data-skin] .contact {
-  color: var(--g-text);
-  border-top: 1px solid var(--g-line);
-  background: linear-gradient(180deg, rgba(7, 6, 10, 0) 0%, color-mix(in srgb, var(--g1) 10%, transparent) 100%);
-}
-
-/* bordas e divisores claros -> linha do tema */
-html[data-skin] .method-detail,
-html[data-skin] .manifesto-foot,
-html[data-skin] .project-list,
-html[data-skin] .project-row,
-html[data-skin] .timeline article,
-html[data-skin] .timeline article:last-child {
-  border-color: var(--g-line);
-}
-html[data-skin] .method-detail {
-  border-top-color: var(--g-line);
-}
-html[data-skin] .project-row:hover {
-  background: color-mix(in srgb, var(--g-accent) 7%, transparent);
-}
-html[data-skin] .method-stop::before,
-html[data-skin] .method-stop:hover::before,
-html[data-skin] .method-stop.is-active::before {
-  background: color-mix(in srgb, var(--g-accent) 12%, transparent);
-  border-color: var(--g-glass-line);
-}
-html[data-skin] .route-track {
-  stroke: rgba(255, 255, 255, 0.14);
-}
-html[data-skin] .route-active {
-  stroke: var(--g-accent);
-}
-html[data-skin] .timeline article::before {
-  background: var(--g-card);
-  border-color: color-mix(in srgb, var(--g-accent) 55%, transparent);
-}
-html[data-skin] .cover-tags span {
-  background: rgba(255, 255, 255, 0.1);
-}
-html[data-skin] .certificate:hover {
-  background: color-mix(in srgb, var(--g-accent) 9%, var(--g-glass-bg));
-  border-color: color-mix(in srgb, var(--g-accent) 48%, transparent);
-}
-html[data-skin] .certificate-featured,
-html[data-skin] .certificate-featured:hover {
-  background: linear-gradient(112deg, rgba(26, 20, 38, 0.8), color-mix(in srgb, var(--g2) 14%, rgba(16, 12, 24, 0.7)));
-  border-color: color-mix(in srgb, var(--g-accent) 38%, transparent);
-}
-html[data-skin] .credential-document,
-html[data-skin] .credential-document::before {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: var(--g-glass-line);
-}
-html[data-skin] .compare-divider,
-html[data-skin] .compare-divider::after {
-  background: var(--g-accent);
-  border-color: color-mix(in srgb, var(--g-accent) 70%, transparent);
-}
-html[data-skin] .skip-link {
-  background: var(--g-card);
-  color: var(--g-text);
-}
-
-/* textos escuros que ficariam ilegiveis no escuro */
-html[data-skin] .project-bottom a,
-html[data-skin] .project-bottom button,
-html[data-skin] .dialog-close,
-html[data-skin] #dialog-content > .section-kicker {
-  color: var(--g-text);
-}
-html[data-skin] .certificate.credential-card,
-html[data-skin] dialog {
-  color: var(--g-text);
-  border-color: var(--g-glass-line);
-}
-html[data-skin] .case-status {
-  color: var(--g-dim);
-}
-html[data-skin] .case-status strong {
-  color: var(--g-accent);
-}
-html[data-skin] .dialog-close {
-  background: rgba(255, 255, 255, 0.08);
-}
-html[data-skin] .project-open {
-  background: var(--g-grad);
-  color: var(--g-on-grad);
-}
-html[data-skin] .feature-project:hover .project-open {
-  background: var(--g-grad);
-  filter: brightness(1.12);
-}
-
-/* ---------- 7. BOTOES PRINCIPAIS: degrade + texto sobre o degrade ---------- */
-html[data-skin] .button-primary,
-html[data-skin] .form-footer button {
-  background: var(--g-grad);
-  color: var(--g-on-grad);
-  border: 0;
-  font-weight: 600;
-  box-shadow: 0 10px 30px color-mix(in srgb, var(--g2) 26%, transparent);
-}
-html[data-skin] .button-primary:hover,
-html[data-skin] .form-footer button:hover {
-  filter: brightness(1.08);
-}
-html[data-skin] .hero-cta {
-  border-bottom-color: color-mix(in srgb, var(--g-accent) 60%, transparent);
-  color: var(--g-text);
-}
-html[data-skin] .nav-contact:hover,
-html[data-skin] .navigation nav a:hover {
-  color: var(--g-accent);
-}
-html[data-skin] :focus-visible {
-  outline: 2px solid var(--g-accent);
-  outline-offset: 3px;
-}
-
-/* ---------- 8. CONTROLES DE TEMA ---------- */
-.skin-switch {
+.look-picker > summary {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   height: 36px;
   padding: 0 14px;
   border-radius: 40px;
@@ -373,22 +233,106 @@ html[data-skin] :focus-visible {
   text-transform: uppercase;
   cursor: pointer;
   white-space: nowrap;
-  transition: background 0.3s, border-color 0.3s, color 0.3s;
+  list-style: none;
+  transition: background 0.3s, border-color 0.3s;
 }
-.skin-switch:hover {
+.look-picker > summary::-webkit-details-marker {
+  display: none;
+}
+.look-picker > summary:hover,
+.look-picker[open] > summary {
   background: #ffffff14;
 }
-.skin-switch-dot {
+.look-trigger-mark {
   width: 11px;
   height: 11px;
-  border-radius: 50%;
+  border-radius: 3px;
   background: linear-gradient(120deg, #ffffff, #a9b8ff);
-  box-shadow: 0 0 10px #a9b8ff8c;
 }
-html[data-skin] .skin-switch-dot {
+html[data-skin] .look-trigger-mark {
   background: var(--g-grad);
   box-shadow: 0 0 12px color-mix(in srgb, var(--g2) 70%, transparent);
 }
+.look-trigger-chevron {
+  color: #9396a5;
+  transition: rotate 0.3s;
+}
+.look-picker[open] .look-trigger-chevron {
+  rotate: 180deg;
+}
+.look-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: min(330px, calc(100vw - 32px));
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid #ffffff1c;
+  background: #121318f2;
+  backdrop-filter: blur(22px);
+  box-shadow: 0 24px 60px #00000070;
+  z-index: 40;
+}
+.look-menu-kicker,
+.look-menu-status {
+  margin: 0;
+  font: 9px/1.6 var(--mono);
+  letter-spacing: 0.14em;
+  color: #777d90;
+}
+.look-options {
+  display: grid;
+  gap: 4px;
+  margin: 12px 0;
+}
+.look-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: #aeb2c0;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s;
+}
+.look-option:hover {
+  background: #ffffff0a;
+  color: #f2f3f7;
+}
+.look-option[aria-pressed="true"] {
+  background: #ffffff12;
+  color: #ffffff;
+}
+.look-copy {
+  display: grid;
+  gap: 2px;
+}
+.look-copy strong {
+  font: 600 13px/1.2 var(--mono);
+  letter-spacing: 0.04em;
+}
+.look-copy small {
+  font-size: 11px;
+  color: #777d90;
+}
+/* cada opcao mostra uma amostra do proprio tema */
+.look-chip {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: 7px;
+  border: 1px solid #ffffff22;
+}
+.look-chip-claro { background: linear-gradient(130deg, #f6f6f8 48%, #2554ff); }
+.look-chip-pixel { background: #07060a; background-image: radial-gradient(#a9b8ff 42%, transparent 44%); background-size: 7px 7px; }
+.look-chip-terminal { background: #04100a; box-shadow: inset 0 -3px 0 #39f5a055, inset 0 3px 0 #39f5a022; }
+.look-chip-blueprint { background: #061018; background-image: linear-gradient(#4fd6ff55 1px, transparent 1px), linear-gradient(90deg, #4fd6ff55 1px, transparent 1px); background-size: 6px 6px; }
+.look-chip-brutal { background: #f0ece2; border: 2px solid #0b0b0b; border-radius: 0; box-shadow: 3px 3px 0 #0b0b0b; }
+.look-chip-fluido { background: conic-gradient(from 210deg, #ad78ff, #4fd6ff, #ff48a8, #ad78ff); filter: blur(1px); }
+
 html[data-skin] .theme-picker {
   display: none;
 }
@@ -444,7 +388,7 @@ html[data-skin] #ice-crystal {
   width: 100%;
   height: 100%;
 }
-html[data-skin] .sculpture-stage::before {
+html[data-look="pixel"] .sculpture-stage::before {
   content: "";
   position: absolute;
   inset: 14% 10%;
@@ -531,13 +475,17 @@ html[data-skin] .method-stop:hover {
     gap: 9px;
     padding: 7px 12px;
   }
-  html[data-skin] .skin-switch {
+  .look-picker > summary {
     padding: 0 11px;
     gap: 0;
     height: 34px;
   }
-  html[data-skin] .skin-switch-label {
+  .look-trigger-copy,
+  .look-trigger-chevron {
     display: none;
+  }
+  .look-menu {
+    right: -40px;
   }
 }
 @media (max-width: 700px) {
@@ -576,4 +524,14 @@ html[data-skin] .method-stop:hover {
   html[data-skin] .project-surface::after {
     display: none;
   }
+}
+
+/* esse cinza azulado e fixo no tema Claro e fica fraco em fundo
+   escuro; nos temas alternativos ele segue o tom secundario */
+html[data-skin] .inclub-tech span {
+  color: var(--g-dim);
+}
+
+html[data-skin] .method-heading h2 span {
+  color: var(--g-dim);
 }
