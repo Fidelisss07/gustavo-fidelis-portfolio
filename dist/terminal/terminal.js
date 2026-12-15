@@ -35,6 +35,11 @@
       texto,
     )}</button>`;
 
+  /* os caminhos em conteudo.mjs saem da raiz do site; esta pagina mora
+     em /terminal/, entao precisa subir um nivel */
+  const daRaiz = (caminho) =>
+    /^(https?:)?\/\//.test(caminho) ? caminho : `../${caminho}`;
+
   const linkExterno = (url, texto) =>
     `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(
       texto || url,
@@ -64,7 +69,7 @@
         `<p><strong>${esc(pessoa.nome)}</strong> — ${esc(pessoa.papel)}</p>` +
         `<p class="fraco">${esc(pessoa.local)} · ${esc(pessoa.formacao)}</p>` +
         sobre.paragrafos.map((t) => `<p>${esc(t)}</p>`).join("") +
-        `<p>${linkExterno(dados.pessoa.curriculo, "currículo em PDF")}</p>`
+        `<p>${linkExterno(daRaiz(dados.pessoa.curriculo), "currículo em PDF")}</p>`
       );
     },
 
@@ -306,7 +311,7 @@
     cv() {
       return (
         cabeca("currículo") +
-        `<p>${linkExterno(dados.pessoa.curriculo, "currículo em PDF")}</p>` +
+        `<p>${linkExterno(daRaiz(dados.pessoa.curriculo), "currículo em PDF")}</p>` +
         `<p class="fraco">Abre em outra aba.</p>`
       );
     },
